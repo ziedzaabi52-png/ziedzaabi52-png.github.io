@@ -19,7 +19,9 @@
   "spec": "10mm dynamic LCP driver · 18Ω · 106±3dB · 20Hz–20kHz · transparent shells, silver faceplates",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/nd-leo-crystal.jpg"
+  ]
  },
  {
   "id": "nd-nx2-crystal",
