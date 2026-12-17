@@ -91,7 +91,9 @@
   "spec": "10mm LCP driver, N52 dual magnetic circuit · 32Ω · 20Hz–40kHz · inline mic, blue marbled faceplates",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/jcally-space.jpg"
+  ]
  },
  {
   "id": "fpc-short",
