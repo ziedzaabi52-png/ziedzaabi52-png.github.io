@@ -31,7 +31,9 @@
   "spec": "10mm dynamic composite driver · 19Ω · 101dB · 20Hz–40kHz · detachable braided 2-pin cable, 1.2m",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/nd-nx2-crystal.jpg"
+  ]
  },
  {
   "id": "sgor-sg01",
