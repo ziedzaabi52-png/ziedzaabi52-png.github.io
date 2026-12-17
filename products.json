@@ -127,7 +127,9 @@
   "spec": "Short flat FPC USB-C cable for Thunderbolt 4 / 5 setups",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/fpc-short.jpg"
+  ]
  },
  {
   "id": "phixero-100w",
