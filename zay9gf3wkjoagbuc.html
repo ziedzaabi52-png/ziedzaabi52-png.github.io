@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>plugadgets — Zied Panel</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0f1115;color:#eee;padding:16px;max-width:760px;margin:auto}
+h1{font-size:22px} input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border-radius:8px;border:1px solid #333;background:#1a1d24;color:#eee;box-sizing:border-box}
+button{padding:10px 16px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button.ghost{background:#262a33;color:#eee} button.danger{background:#c0392b;color:#fff}
+.card{background:#171a21;border:1px solid #262a33;border-radius:12px;padding:14px;margin:12px 0}
+.row{display:flex;gap:8px}.row>*{flex:1} .muted{color:#9aa3b2;font-size:14px} label{font-size:13px;color:#9aa3b2}
+#msg{white-space:pre-wrap;background:#12261a;padding:12px;border-radius:8px;display:none;margin:12px 0}
+a{color:#f5b301}
+</style></head><body>
+<h1>🔌 plugadgets — Zied Panel</h1>
+<p class="muted">Add, edit, delete listings. Press <b>Publish</b> and the shop updates in about a minute.</p>
+<div class="card">
+<label>GitHub token (one time — saved only in this browser)</label>
+<input id="token" type="password" placeholder="ghp_…">
+<p class="muted">No token yet? <a target="_blank" href="https://github.com/settings/tokens/new?scopes=repo&description=plugadgets-panel">Tap here</a>, scroll down, Generate token, copy it, paste above. Never share it.</p>
+<button onclick="saveToken()">Save token</button>
+<button class="ghost" onclick="load()">Reload listings</button>
+</div>
+<div id="msg"></div>
+<button onclick="addNew()">＋ Add listing</button>
+<button onclick="publish()">🚀 Publish to plugadgets.com</button>
+<div id="list"></div>
+<button onclick="addNew()">＋ Add listing</button>
+<button onclick="publish()">🚀 Publish to plugadgets.com</button>
+<script>
+const REPO="ziedzaabi52-png/ziedzaabi52-png.github.io";
+let products=[], sha=null;
+const $=id=>document.getElementById(id);
+function msg(t){$("msg").style.display="block";$("msg").textContent=t;}
+function saveToken(){localStorage.setItem("gh_token",$("token").value.trim());msg("Token saved in this browser ✅");}
+$("token").value=localStorage.getItem("gh_token")||"";
+async function load(){
+  const r=await fetch("products.json?v="+Date.now()); products=await r.json(); render();
+  msg("Loaded "+products.length+" listings.");
+}
+function render(){
+  $("list").innerHTML=products.map((p,i)=>`
+  <div class="card">
+    <div class="row"><div><label>Name</label><input value="${(p.name||"").replace(/"/g,"&quot;")}" onchange="products[${i}].name=this.value"></div>
+    <div style="flex:0 0 110px"><label>Price TND</label><input type="number" value="${p.price}" onchange="products[${i}].price=+this.value"></div></div>
+    <div class="row"><div><label>Category</label><select onchange="products[${i}].cat=this.value">
+      <option value="iems" ${p.cat=="iems"?"selected":""}>IEMs</option>
+      <option value="cables" ${p.cat=="cables"?"selected":""}>USB-C cables</option>
+      <option value="adapters" ${p.cat=="adapters"?"selected":""}>Adapters & DACs</option></select></div>
+    <div><label>In stock</label><select onchange="products[${i}].stock=this.value=='1'">
+      <option value="1" ${p.stock!==false?"selected":""}>In stock</option>
+      <option value="0" ${p.stock===false?"selected":""}>Out of stock (hidden)</option></select></div></div>
+    <label>Specs / description</label><textarea rows="2" onchange="products[${i}].spec=this.value">${p.spec||""}</textarea>
+    <button class="danger" onclick="if(confirm('Delete this listing?')){products.splice(${i},1);render();}">Delete</button>
+  </div>`).join("");
+}
+function addNew(){products.unshift({id:"p"+Date.now(),cat:"iems",name:"New product",price:0,spec:"",stock:true});render();window.scrollTo(0,0);}
+async function publish(){
+  const token=($("token").value||"").trim();
+  if(!token){msg("Paste your GitHub token first (top of page).");return;}
+  localStorage.setItem("gh_token",token);
+  msg("Publishing…");
+  const api=`https://api.github.com/repos/${REPO}/contents/products.json`;
+  const h={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+  let cur=await fetch(api,{headers:h});
+  let sha=null; if(cur.ok){sha=(await cur.json()).sha;}
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(products,null,1))));
+  const r=await fetch(api,{method:"PUT",headers:h,body:JSON.stringify({message:"Update listings from Zied Panel",content,sha})});
+  if(r.ok){msg("✅ Published! plugadgets.com updates in about a minute.");}
+  else{const e=await r.json().catch(()=>({}));msg("❌ Publish failed: "+(e.message||r.status)+"\nCheck the token has repo access.");}
+}
+load();
+</script></body></html>
