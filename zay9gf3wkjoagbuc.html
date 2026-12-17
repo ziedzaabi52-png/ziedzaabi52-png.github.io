@@ -102,6 +102,33 @@
     border-radius:var(--radius);padding:16px;margin-bottom:12px}
   .listing.out{opacity:.72}
   .listing-top{display:flex;gap:12px;align-items:flex-start}
+  .thumb{flex:none;width:58px;height:58px;border-radius:12px;object-fit:cover;
+    background:var(--panel2);border:1px solid var(--line)}
+  .thumb-ico{display:grid;place-items:center;font-size:26px}
+  .mini-thumb{flex:none;width:46px;height:46px;border-radius:10px;object-fit:cover;
+    background:var(--panel2);border:1px solid var(--line)}
+  .mini-thumb-ico{display:grid;place-items:center;font-size:21px}
+
+  /* ---------- Photos (Marketplace style) ---------- */
+  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:420px){.photo-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
+  .photo-tile{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;
+    background:var(--panel2);border:1px solid var(--line)}
+  .photo-tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-tile .cover-badge{position:absolute;left:8px;bottom:8px;background:var(--volt);
+    color:var(--volt-ink);font-size:11px;font-weight:900;border-radius:999px;padding:4px 10px}
+  .photo-tile .new-badge{position:absolute;right:8px;bottom:8px;background:rgba(15,17,21,.85);
+    color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px}
+  .photo-tile .rm{position:absolute;top:6px;right:6px;width:34px;height:34px;border:0;
+    border-radius:50%;background:rgba(15,17,21,.85);color:#fff;font-size:17px;
+    font-weight:900;line-height:1;display:grid;place-items:center}
+  .photo-tile .make-cover{position:absolute;inset:0;border:0;background:transparent;padding:0}
+  .add-photo-tile{aspect-ratio:1;border-radius:14px;border:2px dashed var(--line);
+    background:var(--panel);color:var(--muted);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;font-weight:900;font-size:15px;
+    min-height:96px;width:100%}
+  .add-photo-tile .plus{font-size:34px;line-height:1;color:var(--volt)}
+  .add-photo-tile:active{background:var(--panel2)}
   .listing .name{font-weight:800;font-size:16px;line-height:1.35;flex:1;min-width:0}
   .listing .meta{color:var(--muted);font-size:13px;margin-top:3px}
   .listing .price{flex:none;font-weight:900;font-size:17px;color:var(--volt);white-space:nowrap}
@@ -203,6 +230,13 @@
     <p class="screen-sub" id="editSub">Fill this in, press Save, then Publish.</p>
 
     <div class="field">
+      <label>Photos</label>
+      <div class="photo-grid" id="photoGrid"></div>
+      <input id="f-photos" type="file" accept="image/*" multiple hidden onchange="onPhotosPicked(this)">
+      <div class="hint">First photo is the <b>cover</b> customers see. Tap another photo to make it the cover, ✕ removes it. Photos upload when you press Publish.</div>
+    </div>
+
+    <div class="field">
       <label for="f-name">Product name</label>
       <input id="f-name" type="text" placeholder="e.g. ND Leo IEMs — Black, 3.5mm, No Mic" autocomplete="off">
     </div>
@@ -280,7 +314,7 @@
 
     <div class="card">
       <h2>How publishing works</h2>
-      <p>Edits here are <b>not live</b> until you press <b>🚀 Publish</b> (top right). After publishing, plugadgets.com shows the changes in about a minute.</p>
+      <p>Edits here are <b>not live</b> until you press <b>🚀 Publish</b> (top right). Publish also uploads any new listing photos. After publishing, plugadgets.com shows the changes in about a minute.</p>
       <p><a href="./" target="_blank" rel="noopener">Open plugadgets.com ↗</a></p>
     </div>
   </section>
@@ -306,6 +340,10 @@ let loaded = false;
 let dirty = false;
 let filter = "all";
 let editingId = null; /* null = adding new */
+let draftId = null;   /* id for a new listing, so photo paths can use it */
+let editPhotos = [];  /* photo paths in the open Add/Edit form */
+const pendingUploads = {}; /* path -> base64 JPEG, uploaded on Publish */
+const MAX_PHOTOS = 10;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s)
@@ -313,6 +351,14 @@ const esc = s => String(s == null ? "" : s)
 const hasQty = p => typeof p.qty === "number" && isFinite(p.qty);
 const isOut = p => p.stock === false || (hasQty(p) && p.qty <= 0);
 const money = n => (Math.round(n * 100) / 100).toLocaleString("en-US") + " TND";
+const coverOf = p => (Array.isArray(p.imgs) && p.imgs.length) ? p.imgs[0] : null;
+const photoSrc = path => pendingUploads[path] ? "data:image/jpeg;base64," + pendingUploads[path] : path;
+function thumbHtml(p, cls){
+  const cover = coverOf(p);
+  return cover
+    ? '<img class="' + cls + '" src="' + esc(photoSrc(cover)) + '" alt="" loading="lazy">'
+    : '<div class="' + cls + ' ' + cls + '-ico">' + CAT_ICO[p.cat] + '</div>';
+}
 
 function msg(text, kind){
   const el = $("msg");
@@ -350,7 +396,8 @@ function normalize(list){
     price: Number(p.price) || 0,
     spec: p.spec || "",
     stock: p.stock !== false,
-    qty: (typeof p.qty === "number" && isFinite(p.qty)) ? Math.max(0, Math.floor(p.qty)) : null
+    qty: (typeof p.qty === "number" && isFinite(p.qty)) ? Math.max(0, Math.floor(p.qty)) : null,
+    imgs: Array.isArray(p.imgs) ? p.imgs.filter(x => typeof x === "string" && x) : []
   }));
 }
 async function load(){
@@ -436,6 +483,7 @@ function renderDashboard(){
   }
   function miniRow(p, pill){
     return '<div class="mini-row" onclick="openEdit(\'' + p.id + '\')" style="cursor:pointer">'
+      + thumbHtml(p, "mini-thumb")
       + '<div class="grow"><div class="name">' + esc(p.name) + '</div>'
       + '<div class="sub">' + CAT_LABEL[p.cat] + ' · ' + esc(money(p.price)) + '</div></div>'
       + pill + '</div>';
@@ -481,7 +529,7 @@ function renderListings(){
       ? '<div class="val">' + p.qty + '</div>'
       : '<div class="val unset">not set</div>';
     return '<div class="listing' + (out ? " out" : "") + '">'
-      + '<div class="listing-top"><div style="flex:1;min-width:0">'
+      + '<div class="listing-top">' + thumbHtml(p, "thumb") + '<div style="flex:1;min-width:0">'
       +   '<div class="name">' + esc(p.name) + '</div>'
       +   '<div class="meta">' + CAT_ICO[p.cat] + ' ' + CAT_LABEL[p.cat] + '</div></div>'
       +   '<div class="price">' + esc(money(p.price)) + '</div></div>'
@@ -525,6 +573,9 @@ function deleteListing(id){
 /* ---------- Add / Edit ---------- */
 function openAdd(){
   editingId = null;
+  draftId = "p" + Date.now().toString(36);
+  editPhotos = [];
+  renderPhotoGrid();
   $("editTitle").textContent = "Add listing";
   $("editSub").textContent = "Fill this in, press Save, then Publish.";
   $("f-name").value = "";
@@ -540,6 +591,9 @@ function openEdit(id){
   const p = products.find(x => x.id === id);
   if (!p) return;
   editingId = id;
+  draftId = null;
+  editPhotos = Array.isArray(p.imgs) ? p.imgs.slice() : [];
+  renderPhotoGrid();
   $("editTitle").textContent = "Edit listing";
   $("editSub").textContent = "Change what you need, press Save, then Publish.";
   $("f-name").value = p.name;
@@ -568,13 +622,14 @@ function saveEdit(){
     price: price,
     spec: $("f-spec").value.trim(),
     stock: $("f-stock").checked,
-    qty: qty
+    qty: qty,
+    imgs: editPhotos.slice()
   };
   if (editingId){
     const p = products.find(x => x.id === editingId);
     if (p) Object.assign(p, data);
   }else{
-    products.unshift(Object.assign({id: "p" + Date.now().toString(36)}, data));
+    products.unshift(Object.assign({id: draftId || ("p" + Date.now().toString(36))}, data));
   }
   setDirty(true);
   clearMsg();
@@ -587,6 +642,91 @@ function deleteEditing(){
   editingId = null;
   showScreen("listings");
   deleteListing(id);
+}
+
+/* ---------- Photos ---------- */
+function renderPhotoGrid(){
+  const tiles = editPhotos.map((path, i) =>
+    '<div class="photo-tile">'
+    + '<img src="' + esc(photoSrc(path)) + '" alt="Photo ' + (i + 1) + '">'
+    + (i === 0 ? '<span class="cover-badge">★ Cover</span>'
+               : '<button type="button" class="make-cover" aria-label="Make this the cover photo" onclick="makeCover(' + i + ')"></button>')
+    + (pendingUploads[path] ? '<span class="new-badge">new</span>' : '')
+    + '<button type="button" class="rm" aria-label="Remove photo" onclick="removePhoto(' + i + ')">✕</button>'
+    + '</div>'
+  ).join("");
+  const add = editPhotos.length < MAX_PHOTOS
+    ? '<button type="button" class="add-photo-tile" onclick="document.getElementById(\'f-photos\').click()">'
+      + '<span class="plus">＋</span>Add photos</button>'
+    : "";
+  $("photoGrid").innerHTML = tiles + add;
+}
+function makeCover(i){
+  const path = editPhotos.splice(i, 1)[0];
+  editPhotos.unshift(path);
+  renderPhotoGrid();
+}
+function removePhoto(i){
+  editPhotos.splice(i, 1); /* file stays in the repo; only the reference goes */
+  renderPhotoGrid();
+}
+async function onPhotosPicked(input){
+  const files = Array.from(input.files || []);
+  input.value = "";
+  if (!files.length) return;
+  const room = MAX_PHOTOS - editPhotos.length;
+  if (files.length > room) msg("⚠️ Max " + MAX_PHOTOS + " photos per listing — adding the first " + room + ".", "info");
+  const id = editingId || draftId || ("p" + Date.now().toString(36));
+  let added = 0;
+  for (const file of files.slice(0, room)){
+    try{
+      const base64 = await compressPhoto(file);
+      const path = "images/" + id + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + ".jpg";
+      pendingUploads[path] = base64;
+      editPhotos.push(path);
+      added++;
+      renderPhotoGrid();
+    }catch(e){
+      msg("❌ Couldn't read one photo (" + (file.name || "image") + "). Try another one.", "err");
+    }
+  }
+  if (added) msg("📸 " + added + " photo" + (added > 1 ? "s" : "") + " added. Press Save, then Publish to upload.", "ok");
+}
+/* Resize to max 1000px, JPEG ~0.82, return base64 (no data: prefix) */
+async function compressPhoto(file){
+  let bmp = null;
+  try{ bmp = await createImageBitmap(file, {imageOrientation: "from-image"}); }
+  catch(e){ try{ bmp = await createImageBitmap(file); }catch(e2){ bmp = null; } }
+  let w, h, draw;
+  if (bmp){
+    w = bmp.width; h = bmp.height;
+    draw = (ctx, dw, dh) => ctx.drawImage(bmp, 0, 0, dw, dh);
+  }else{
+    const url = URL.createObjectURL(file);
+    try{
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = rej;
+        im.src = url;
+      });
+      w = img.naturalWidth; h = img.naturalHeight;
+      draw = (ctx, dw, dh) => ctx.drawImage(img, 0, 0, dw, dh);
+      return finish(w, h, draw);
+    }finally{ URL.revokeObjectURL(url); }
+  }
+  return finish(w, h, draw);
+  function finish(w0, h0, drawFn){
+    const scale = Math.min(1, 1000 / Math.max(w0, h0));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(w0 * scale));
+    canvas.height = Math.max(1, Math.round(h0 * scale));
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawFn(ctx, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.82).split(",")[1];
+  }
 }
 
 /* ---------- Settings / token ---------- */
@@ -627,8 +767,40 @@ async function publish(){
   btn.textContent = "Publishing…";
   msg("🚀 Publishing to plugadgets.com…", "info");
   try{
-    const api = "https://api.github.com/repos/" + REPO + "/contents/products.json";
     const headers = {Authorization: "Bearer " + token, Accept: "application/vnd.github+json"};
+
+    /* 1) Upload new photos still referenced by a listing */
+    const referenced = new Set();
+    products.forEach(p => (p.imgs || []).forEach(path => referenced.add(path)));
+    editPhotos.forEach(path => referenced.add(path)); /* unsaved form photos too */
+    const toUpload = Object.keys(pendingUploads).filter(path => referenced.has(path));
+    for (let i = 0; i < toUpload.length; i++){
+      const path = toUpload[i];
+      msg("📸 Uploading photo " + (i + 1) + "/" + toUpload.length + "…", "info");
+      btn.textContent = "Photo " + (i + 1) + "/" + toUpload.length + "…";
+      const imgApi = "https://api.github.com/repos/" + REPO + "/contents/"
+        + path.split("/").map(encodeURIComponent).join("/");
+      const up = await fetch(imgApi, {method: "PUT", headers: headers, body: JSON.stringify({
+        message: "Add listing photo " + path,
+        content: pendingUploads[path]
+      })});
+      if (!up.ok){
+        const e = await up.json().catch(() => ({}));
+        /* 422 = file already there (e.g. earlier publish got this far) — fine */
+        if (up.status !== 422)
+          throw new Error("photo upload failed: " + (e.message || ("HTTP " + up.status)));
+      }
+      delete pendingUploads[path];
+    }
+    /* Drop pending photos no listing references anymore */
+    Object.keys(pendingUploads).forEach(path => {
+      if (!referenced.has(path)) delete pendingUploads[path];
+    });
+
+    /* 2) Publish the listings themselves */
+    msg("🚀 Publishing listings…", "info");
+    btn.textContent = "Publishing…";
+    const api = "https://api.github.com/repos/" + REPO + "/contents/products.json";
     let sha = null;
     const cur = await fetch(api, {headers: headers});
     if (cur.ok) sha = (await cur.json()).sha;
