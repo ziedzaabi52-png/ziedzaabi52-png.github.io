@@ -96,6 +96,26 @@
   ]
  },
  {
+  "id": "celest-wyvern-qing",
+  "cat": "iems",
+  "name": "Celest Wyvern Qing IEMs — Green, Mic",
+  "price": 120,
+  "spec": "Wired in-ear monitors, green version with microphone",
+  "stock": true,
+  "qty": null,
+  "imgs": []
+ },
+ {
+  "id": "cca-cra-black",
+  "cat": "iems",
+  "name": "CCA CRA IEMs — Black, Mic",
+  "price": 80,
+  "spec": "Wired in-ear monitors, black version with microphone",
+  "stock": true,
+  "qty": null,
+  "imgs": []
+ },
+ {
   "id": "fpc-short",
   "cat": "cables",
   "name": "Thunderbolt 4 & 5 Flat FPC Short Cable",
