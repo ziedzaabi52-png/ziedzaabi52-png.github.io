@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <title>plugadgets — Owner Panel</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%20-0.5%2025%2025%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M16.5%207H8.5V13H16.5V7Z%22%20stroke%3D%22%23111%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M13.25%2015C13.25%2014.5858%2012.9142%2014.25%2012.5%2014.25C12.0858%2014.25%2011.75%2014.5858%2011.75%2015H13.25ZM11.75%2019C11.75%2019.4142%2012.0858%2019.75%2012.5%2019.75C12.9142%2019.75%2013.25%2019.4142%2013.25%2019H11.75ZM13.75%207C13.75%207.41421%2014.0858%207.75%2014.5%207.75C14.9142%207.75%2015.25%207.41421%2015.25%207H13.75ZM14.5%205H15.25C15.25%204.58579%2014.9142%204.25%2014.5%204.25V5ZM10.5%205V4.25C10.0858%204.25%209.75%204.58579%209.75%205H10.5ZM9.75%207C9.75%207.41421%2010.0858%207.75%2010.5%207.75C10.9142%207.75%2011.25%207.41421%2011.25%207H9.75ZM14.25%2013C14.25%2012.5858%2013.9142%2012.25%2013.5%2012.25C13.0858%2012.25%2012.75%2012.5858%2012.75%2013H14.25ZM13.5%2015V15.75C13.9142%2015.75%2014.25%2015.4142%2014.25%2015H13.5ZM11.5%2015H10.75C10.75%2015.4142%2011.0858%2015.75%2011.5%2015.75V15ZM12.25%2013C12.25%2012.5858%2011.9142%2012.25%2011.5%2012.25C11.0858%2012.25%2010.75%2012.5858%2010.75%2013H12.25ZM11.75%2015V19H13.25V15H11.75ZM15.25%207V5H13.75V7H15.25ZM14.5%204.25H10.5V5.75H14.5V4.25ZM9.75%205V7H11.25V5H9.75ZM12.75%2013V15H14.25V13H12.75ZM13.5%2014.25H11.5V15.75H13.5V14.25ZM12.25%2015V13H10.75V15H12.25Z%22%20fill%3D%22%23111%22/%3E%3C/svg%3E">
-<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
   :root{
     color-scheme:dark;
@@ -879,13 +879,6 @@ load();
     try{localStorage.setItem("theme",next);}catch(e){}
     sync();
   });
-  try{
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(ev){
-      if(!localStorage.getItem("theme")){
-        document.documentElement.setAttribute("data-theme",ev.matches?"dark":"light");sync();
-      }
-    });
-  }catch(e){}
   sync();
 })();
 </script>

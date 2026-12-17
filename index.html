@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
   :root{
     color-scheme:light;
@@ -96,6 +96,31 @@
   /* ---------- Hero / brand lockup ---------- */
   .hero{padding:40px 0 6px;text-align:center}
   .brand-lockup{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .hero-logo{
+    --logo-rx:0deg;--logo-ry:0deg;--logo-mx:0px;--logo-my:0px;--logo-rot:0deg;--logo-scale:1;
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+    text-decoration:none;color:inherit;cursor:pointer;border-radius:30px;
+    padding:8px 22px 4px;-webkit-tap-highlight-color:transparent;
+    transform:translate(var(--logo-mx),var(--logo-my)) perspective(900px) rotateX(var(--logo-rx)) rotateY(var(--logo-ry));
+    transform-style:preserve-3d;will-change:transform;
+    transition:transform .35s cubic-bezier(.2,.75,.25,1.15);
+  }
+  .hero-logo:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  .hero-logo .hero-mark,.hero-logo h1{transition:transform .35s cubic-bezier(.2,.75,.25,1.15),box-shadow .3s ease,filter .3s ease}
+  .hero-logo .hero-mark{
+    transform:translate(calc(var(--logo-mx) * -1.7),calc(var(--logo-my) * -1.7)) rotate(var(--logo-rot)) scale(var(--logo-scale));
+  }
+  .hero-logo h1{
+    transform:translate(calc(var(--logo-mx) * .8),calc(var(--logo-my) * .8));
+  }
+  @media (hover:hover) and (pointer:fine){
+    .hero-logo.is-hover{--logo-scale:1.06;transition-duration:.12s}
+    .hero-logo.is-hover .hero-mark{box-shadow:0 22px 42px -14px rgba(140,180,30,.8),0 0 0 6px rgba(200,230,74,.18)}
+    .hero-logo.is-hover h1 .wm-g::before,.hero-logo.is-hover h1 .wm-g::after{animation-duration:.85s}
+    .hero-logo.is-hover h1 .wm-g{filter:drop-shadow(0 0 10px rgba(127,174,18,.65))}
+    html[data-theme="dark"] .hero-logo.is-hover h1 .wm-g{filter:drop-shadow(0 0 12px rgba(200,230,74,.75))}
+  }
+  .hero-logo:focus-visible h1 .wm-g{filter:drop-shadow(0 0 10px rgba(127,174,18,.65))}
   .hero-mark{
     width:66px;height:66px;border-radius:19px;background:var(--ink);color:var(--volt);
     display:grid;place-items:center;box-shadow:0 16px 34px -14px rgba(140,180,30,.55);
@@ -463,6 +488,7 @@
     .hero h1 .wm-g::after{clip-path:inset(0 0 0 50%)}
     .reveal{opacity:1;transform:none}
     .hero{transform:none}
+    .hero-logo,.hero-logo .hero-mark,.hero-logo h1{transform:none!important;transition:none!important}
     .card:hover,.card:hover .tile .photo{transform:none}
   }
 
@@ -474,7 +500,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="plugadgets.com home">
+    <a class="logo" href="#top" aria-label="Plugadgets — back to main menu">
       <span class="mark" aria-hidden="true"><svg viewBox="0 -0.5 25 25" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.5 7H8.5V13H16.5V7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.25 15C13.25 14.5858 12.9142 14.25 12.5 14.25C12.0858 14.25 11.75 14.5858 11.75 15H13.25ZM11.75 19C11.75 19.4142 12.0858 19.75 12.5 19.75C12.9142 19.75 13.25 19.4142 13.25 19H11.75ZM13.75 7C13.75 7.41421 14.0858 7.75 14.5 7.75C14.9142 7.75 15.25 7.41421 15.25 7H13.75ZM14.5 5H15.25C15.25 4.58579 14.9142 4.25 14.5 4.25V5ZM10.5 5V4.25C10.0858 4.25 9.75 4.58579 9.75 5H10.5ZM9.75 7C9.75 7.41421 10.0858 7.75 10.5 7.75C10.9142 7.75 11.25 7.41421 11.25 7H9.75ZM14.25 13C14.25 12.5858 13.9142 12.25 13.5 12.25C13.0858 12.25 12.75 12.5858 12.75 13H14.25ZM13.5 15V15.75C13.9142 15.75 14.25 15.4142 14.25 15H13.5ZM11.5 15H10.75C10.75 15.4142 11.0858 15.75 11.5 15.75V15ZM12.25 13C12.25 12.5858 11.9142 12.25 11.5 12.25C11.0858 12.25 10.75 12.5858 10.75 13H12.25ZM11.75 15V19H13.25V15H11.75ZM15.25 7V5H13.75V7H15.25ZM14.5 4.25H10.5V5.75H14.5V4.25ZM9.75 5V7H11.25V5H9.75ZM12.75 13V15H14.25V13H12.75ZM13.5 14.25H11.5V15.75H13.5V14.25ZM12.25 15V13H10.75V15H12.25Z" fill="currentColor"/></svg></span>
       <span>plugadgets<em>.com</em></span>
     </a>
@@ -496,8 +522,10 @@
 <main class="wrap" id="top">
   <section class="hero">
     <div class="brand-lockup">
+      <a class="hero-logo" id="heroLogo" href="#top" aria-label="Plugadgets — back to main menu">
       <span class="hero-mark" aria-hidden="true"><svg viewBox="0 -0.5 25 25" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.5 7H8.5V13H16.5V7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.25 15C13.25 14.5858 12.9142 14.25 12.5 14.25C12.0858 14.25 11.75 14.5858 11.75 15H13.25ZM11.75 19C11.75 19.4142 12.0858 19.75 12.5 19.75C12.9142 19.75 13.25 19.4142 13.25 19H11.75ZM13.75 7C13.75 7.41421 14.0858 7.75 14.5 7.75C14.9142 7.75 15.25 7.41421 15.25 7H13.75ZM14.5 5H15.25C15.25 4.58579 14.9142 4.25 14.5 4.25V5ZM10.5 5V4.25C10.0858 4.25 9.75 4.58579 9.75 5H10.5ZM9.75 7C9.75 7.41421 10.0858 7.75 10.5 7.75C10.9142 7.75 11.25 7.41421 11.25 7H9.75ZM14.25 13C14.25 12.5858 13.9142 12.25 13.5 12.25C13.0858 12.25 12.75 12.5858 12.75 13H14.25ZM13.5 15V15.75C13.9142 15.75 14.25 15.4142 14.25 15H13.5ZM11.5 15H10.75C10.75 15.4142 11.0858 15.75 11.5 15.75V15ZM12.25 13C12.25 12.5858 11.9142 12.25 11.5 12.25C11.0858 12.25 10.75 12.5858 10.75 13H12.25ZM11.75 15V19H13.25V15H11.75ZM15.25 7V5H13.75V7H15.25ZM14.5 4.25H10.5V5.75H14.5V4.25ZM9.75 5V7H11.25V5H9.75ZM12.75 13V15H14.25V13H12.75ZM13.5 14.25H11.5V15.75H13.5V14.25ZM12.25 15V13H10.75V15H12.25Z" fill="currentColor"/></svg></span>
       <h1 class="wordmark" aria-label="Plugadgets"><span class="wm-plu" aria-hidden="true">Plu</span><span class="wm-g" aria-hidden="true">g</span><span class="wm-adgets grad" aria-hidden="true">adgets</span></h1>
+      </a>
       <p class="sub-logo">Gear that just plugs in</p>
     </div>
   </section>
@@ -1099,6 +1127,19 @@
     }
     enteredFromHome = false;
   }
+  function resetHome(){
+    searchInput.value = "";
+    setFilter("all");
+    enteredFromHome = false;
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    if (detailId) closePage(false);
+    document.title = HOME_TITLE;
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0, behavior:reducedMotion ? "auto" : "smooth"});
+  }
+  document.querySelectorAll(".hero-logo, header .logo").forEach(function(logo){
+    logo.addEventListener("click", function(ev){ ev.preventDefault(); resetHome(); });
+  });
   function syncFromHash(){
     var m = location.hash.match(/^#product\/(.+)$/);
     if (m){
@@ -1184,13 +1225,6 @@
     try{localStorage.setItem("theme",next);}catch(e){}
     sync();
   });
-  try{
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(ev){
-      if(!localStorage.getItem("theme")){
-        document.documentElement.setAttribute("data-theme",ev.matches?"dark":"light");sync();
-      }
-    });
-  }catch(e){}
   sync();
 })();
 </script>
@@ -1367,6 +1401,35 @@
   }else bgStart();
 
   if(reduced||!fine) return;
+
+  /* Hero logo: magnetic pull + tilt, icon/wordmark layers move opposite */
+  var heroLogo=document.getElementById("heroLogo");
+  if(heroLogo){
+    var logoTick=false, logoEvent=null;
+    function applyLogo(){
+      logoTick=false; var ev=logoEvent; if(!ev) return;
+      var r=heroLogo.getBoundingClientRect();
+      var nx=(ev.clientX-r.left)/r.width-0.5, ny=(ev.clientY-r.top)/r.height-0.5;
+      heroLogo.classList.add("is-hover");
+      heroLogo.style.setProperty("--logo-ry",(nx*11).toFixed(2)+"deg");
+      heroLogo.style.setProperty("--logo-rx",(-ny*9).toFixed(2)+"deg");
+      heroLogo.style.setProperty("--logo-mx",(nx*13).toFixed(1)+"px");
+      heroLogo.style.setProperty("--logo-my",(ny*9).toFixed(1)+"px");
+      heroLogo.style.setProperty("--logo-rot",(nx*11).toFixed(2)+"deg");
+    }
+    heroLogo.addEventListener("pointermove",function(ev){
+      if(ev.pointerType&&ev.pointerType!=="mouse"&&ev.pointerType!=="pen") return;
+      logoEvent=ev;
+      if(!logoTick){ logoTick=true; requestAnimationFrame(applyLogo); }
+    },{passive:true});
+    heroLogo.addEventListener("pointerleave",function(){
+      logoEvent=null;
+      heroLogo.classList.remove("is-hover");
+      ["--logo-rx","--logo-ry","--logo-mx","--logo-my","--logo-rot"].forEach(function(v){
+        heroLogo.style.removeProperty(v);
+      });
+    });
+  }
 
   /* Card tilt + glare + photo parallax, magnetic buttons — one rAF-throttled handler */
   var lastEvent=null,moveTick=false,tiltCard=null,magEl=null;
