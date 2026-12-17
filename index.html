@@ -314,7 +314,7 @@
   .detail-scrim{position:fixed;inset:0;background:rgba(5,10,15,.55);z-index:62;
     opacity:0;pointer-events:none;transition:opacity .25s ease}
   .detail-scrim.open{opacity:1;pointer-events:auto}
-  .detail{position:fixed;top:0;right:0;bottom:0;z-index:63;width:min(480px,100vw);
+  .detail{position:fixed;top:0;right:0;bottom:0;z-index:63;width:min(720px,100vw);
     background:var(--bg);color:var(--ink);box-shadow:var(--shadow);
     overflow-y:auto;overscroll-behavior:contain;
     transform:translateX(105%);visibility:hidden;
@@ -333,7 +333,11 @@
   .detail-close{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
     width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
   .detail-close .material-symbols-rounded{font-size:22px}
-  .detail-wrap{padding:18px 18px 40px;display:flex;flex-direction:column;gap:20px}
+  .detail-wrap{padding:22px 22px 28px;display:grid;grid-template-columns:1fr;gap:22px}
+  @media (min-width:640px){.detail-wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;padding:26px 28px 32px}.detail-photo{position:sticky;top:86px}}
+  .detail-foot{position:sticky;bottom:0;z-index:2;display:flex;flex-direction:column;gap:10px;padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .detail-foot-price{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.15rem}
+  .detail-foot-price small{color:var(--muted);font-size:.8rem}
   .detail-photo{position:relative;aspect-ratio:1/1;background:#fff;border:1px solid var(--line);
     border-radius:22px;overflow:hidden}
   .detail-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
@@ -346,12 +350,13 @@
     letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .detail-price{font-family:"IBM Plex Mono",monospace;font-size:1.7rem;font-weight:600;margin:12px 0}
   .detail-price small{font-size:.85rem;color:var(--muted)}
-  .detail-specs{margin:18px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
-  .detail-specs li{display:flex;gap:10px;line-height:1.5;color:var(--muted);font-size:.98rem}
+  .detail-specs{margin:14px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+  .detail-specs li{display:flex;gap:10px;line-height:1.5;color:var(--ink);font-size:.95rem;padding:11px 14px}
+  .detail-specs li:nth-child(even){background:var(--surface2)}
   .detail-specs li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;
     background:var(--volt);margin-top:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
   .detail-specs-title{font-weight:900;margin:22px 0 0;font-size:1.02rem}
-  .detail-actions{display:flex;flex-direction:column;gap:11px;margin-top:22px}
+  .detail-actions{display:flex;flex-direction:column;gap:10px}
   .detail-row{display:flex;gap:11px;align-items:stretch}
   .detail-row .qty{margin:0;padding:4px}
   .detail-row .qty button{width:44px;height:44px;font-size:1.15rem}
@@ -904,8 +909,12 @@
           '<h1 id="detailName">'+esc(p.name)+'</h1>' +
           '<div>'+piecesBadge(p)+'</div>' +
           '<div class="detail-price">'+p.price+' <small>TND</small></div>' +
-          '<p class="detail-specs-title">Specs</p>' +
+          '<p class="detail-specs-title">Full specs</p>' +
           '<ul class="detail-specs">' + specs.map(function(x){return '<li>'+esc(x)+'</li>';}).join("") + '</ul>' +
+        '</div>' +
+      '</div>' +
+      '<div class="detail-foot">' +
+        '<div class="detail-foot-price">'+(p.price*detailQty)+' <small>TND'+(detailQty>1?' total ('+detailQty+' × '+p.price+')':'')+'</small></div>' +
           '<div class="detail-actions">' +
             '<div class="detail-row">' +
               '<span class="qty">' +
@@ -918,7 +927,6 @@
             '<a class="wa-btn" href="'+waLink(p, detailQty)+'" target="_blank" rel="noopener">' +
               '<span class="material-symbols-rounded" aria-hidden="true">chat</span>Buy on WhatsApp</a>' +
           '</div>' +
-        '</div>' +
       '</div>';
     document.getElementById("detailBack").addEventListener("click", function(){ closeDetail(true); });
     document.getElementById("detailClose").addEventListener("click", function(){ closeDetail(true); });
