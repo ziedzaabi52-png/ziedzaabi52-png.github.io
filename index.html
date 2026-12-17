@@ -705,7 +705,10 @@
   render(); renderCart();
   fetch("products.json?v="+Date.now()).then(function(r){return r.json();}).then(function(d){
     if (Array.isArray(d)&&d.length){ PRODUCTS=d; render(); renderCart();
-      document.getElementById("metaCount").textContent = PRODUCTS.length + " products"; }
+      document.getElementById("metaCount").textContent = PRODUCTS.length + " products";
+      tabs.forEach(function(tab){ var f=tab.getAttribute("data-filter");
+        var n=f==="all"?PRODUCTS.length:PRODUCTS.filter(function(x){return x.cat===f;}).length;
+        var el=tab.querySelector(".n"); if(el) el.textContent=n; }); }
   }).catch(function(){});
 })();
 </script>

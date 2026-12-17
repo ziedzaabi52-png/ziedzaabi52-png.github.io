@@ -103,7 +103,9 @@
   "spec": "Wired in-ear monitors, green version with microphone",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/celest-wyvern-qing.jpg"
+  ]
  },
  {
   "id": "cca-cra-black",
@@ -113,7 +115,9 @@
   "spec": "Wired in-ear monitors, black version with microphone",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/cca-cra-black.jpg"
+  ]
  },
  {
   "id": "fpc-short",
