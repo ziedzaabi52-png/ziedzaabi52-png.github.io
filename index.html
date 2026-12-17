@@ -19,6 +19,7 @@
     --blue:#1d6fe0; --blue-bg:#dcecfb;
     --orange:#e86a1c; --orange-bg:#fde8d8;
     --teal:#0d8a7a; --teal-bg:#d7f0ea;
+    --purple:#7c3aed; --purple-bg:#ece2fd;
     --shadow:0 10px 28px rgba(13,22,31,.10);
     --radius:18px;
   }
@@ -30,6 +31,7 @@
       --blue:#6db1ff; --blue-bg:#17324f;
       --orange:#ff9a55; --orange-bg:#3d2716;
       --teal:#3ecbb5; --teal-bg:#12332d;
+    --purple:#b794ff; --purple-bg:#2a1d47;
       --shadow:0 10px 28px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
@@ -152,6 +154,7 @@
   .tile.iems{background:var(--blue-bg);color:var(--blue)}
   .tile.cables{background:var(--orange-bg);color:var(--orange)}
   .tile.adapters{background:var(--teal-bg);color:var(--teal)}
+  .tile.dacs{background:var(--purple-bg);color:var(--purple)}
   .tile .cat{
     position:absolute;top:11px;left:11px;font-family:"IBM Plex Mono",monospace;
     font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
@@ -390,7 +393,8 @@
     <nav aria-label="Categories">
       <a href="#shop" data-nav="iems">IEMs</a>
       <a href="#shop" data-nav="cables">USB-C cables</a>
-      <a href="#shop" data-nav="adapters">Adapters &amp; DACs</a>
+      <a href="#shop" data-nav="adapters">USB-C Adapters</a>
+      <a href="#shop" data-nav="dacs">DACs</a>
     </nav>
     <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch theme"><span class="material-symbols-rounded" aria-hidden="true">dark_mode</span></button>
     <button class="cart-btn" id="openCart" type="button" aria-haspopup="dialog">
@@ -417,8 +421,9 @@
     <div class="tabs" role="group" aria-label="Filter by category">
       <button class="tab" type="button" data-filter="all" aria-pressed="true">All</button>
       <button class="tab" type="button" data-filter="iems" aria-pressed="false">IEMs</button>
-      <button class="tab" type="button" data-filter="cables" aria-pressed="false">USB-C cables</button>
-      <button class="tab" type="button" data-filter="adapters" aria-pressed="false">Adapters &amp; DACs</button>
+      <button class="tab" type="button" data-filter="cables" aria-pressed="false">USB-C Cables</button>
+      <button class="tab" type="button" data-filter="adapters" aria-pressed="false">USB-C Adapters</button>
+      <button class="tab" type="button" data-filter="dacs" aria-pressed="false">DACs</button>
     </div>
     <div class="tools">
       <div class="search">
@@ -519,24 +524,25 @@
     {id:"ugourd-tb5", cat:"cables", name:"UGOURD Thunderbolt 5 Cable — 80Gbps, 16K", price:80,
      spec:"Thunderbolt 5 · 80Gbps data · 16K video support", stock:true, qty:null, imgs:[]},
 
-    /* ---- Adapters & DACs ---- */
+    /* ---- USB-C Adapters ---- */
     {id:"foldable-stand", cat:"adapters", name:"Foldable Phone Stand — USB-C Adapter", price:20,
      spec:"Foldable phone stand with USB-C adapter", stock:true, qty:null, imgs:[]},
     {id:"phixero-lightning", cat:"adapters", name:"Phixero Lightning USB-C Adapter", price:40,
      spec:"Lightning to USB-C adapter for charging and data", stock:true, qty:null, imgs:[]},
-    {id:"dac-usbc-35", cat:"adapters", name:"DAC Dongle — USB-C to 3.5mm", price:60,
+    {id:"dac-usbc-35", cat:"dacs", name:"DAC Dongle — USB-C to 3.5mm", price:60,
      spec:"USB-C DAC dongle with 3.5mm headphone jack — plug your IEMs into USB-C phones", stock:true, qty:null, imgs:[]},
-    {id:"dac-he-longzhong", cat:"adapters", name:"DAC Dongle — He Longzhong Dui", price:70,
+    {id:"dac-he-longzhong", cat:"dacs", name:"DAC Dongle — He Longzhong Dui", price:70,
      spec:"USB-C DAC dongle for wired earphones and IEMs", stock:true, qty:null, imgs:[]}
   ];
 
   var PRODUCTS = PRODUCTS_FALLBACK;
-  var CAT_LABEL = {iems:"IEMs", cables:"USB-C cable", adapters:"Adapter / DAC"};
+  var CAT_LABEL = {iems:"IEMs", cables:"USB-C cable", adapters:"USB-C Adapters", dacs:"DACs"};
 
   var ICONS = {
     iems:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14c-6 3-9 9-8 16 1 8 7 13 14 13 6 0 10-4 10-10 0-5-3-8-7-10l-3-7c-1-2-4-3-6-2z"/><path d="M20 27c2-1 5 0 6 2"/><path d="M30 43c1 6 5 9 11 10 5 1 9-1 11-5"/><circle cx="19" cy="31" r="2.4" fill="currentColor" stroke="none"/></svg>',
     cables:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="6" width="16" height="10" rx="3"/><path d="M32 16v8c0 6-9 6-9 12s9 6 9 12v4"/><path d="M23 52h18M27 52v6M37 52v6"/><path d="M20 52v-2a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v2"/></svg>',
-    adapters:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="24" width="24" height="16" rx="4"/><path d="M38 32h8"/><rect x="46" y="27" width="8" height="10" rx="2"/><path d="M14 32H8"/><circle cx="26" cy="32" r="3"/></svg>'
+    adapters:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="24" width="24" height="16" rx="4"/><path d="M38 32h8"/><rect x="46" y="27" width="8" height="10" rx="2"/><path d="M14 32H8"/><circle cx="26" cy="32" r="3"/></svg>',
+    dacs:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="26" width="10" height="12" rx="3"/><path d="M18 32h8"/><rect x="26" y="23" width="18" height="18" rx="4"/><path d="M31 36v-8M36 36V26M41 36v-6"/><path d="M44 32h6"/><circle cx="54" cy="32" r="3"/></svg>'
   };
 
   var grid = document.getElementById("grid");
@@ -598,7 +604,7 @@
 
   function render(){
     var list = visibleProducts();
-    var label = activeFilter==="all" ? "all products" : CAT_LABEL[activeFilter]==="IEMs" ? "IEMs" : activeFilter==="cables" ? "USB-C cables" : "adapters & DACs";
+    var label = activeFilter==="all" ? "all products" : activeFilter==="cables" ? "USB-C cables" : CAT_LABEL[activeFilter];
     resultLine.innerHTML = "Showing <strong>"+list.length+"</strong> of "+PRODUCTS.length+" — "+label+
       (searchInput.value.trim() ? ' matching “'+esc(searchInput.value.trim())+'”' : "");
 
@@ -886,7 +892,7 @@
 
   /* ---------- Product page (Linsoul-style) ---------- */
   var detail = document.getElementById("productPage");
-  var CAT_PLURAL = {iems:"IEMs", cables:"USB-C cables", adapters:"Adapters & DACs"};
+  var CAT_PLURAL = {iems:"IEMs", cables:"USB-C Cables", adapters:"USB-C Adapters", dacs:"DACs"};
   var detailId = null, detailQty = 1, detailPhoto = 0;
   var savedScroll = 0, enteredFromHome = false;
   var HOME_TITLE = document.title;

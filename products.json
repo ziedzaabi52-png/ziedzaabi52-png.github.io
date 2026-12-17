@@ -229,7 +229,7 @@
  },
  {
   "id": "dac-usbc-35",
-  "cat": "adapters",
+  "cat": "dacs",
   "name": "DAC Dongle — USB-C to 3.5mm",
   "price": 60,
   "spec": "USB-C to 3.5mm DAC dongle · Plug wired IEMs and earphones into USB-C phones · Digital-to-analogue audio conversion · Braided short cable · Metal connectors",
@@ -241,7 +241,7 @@
  },
  {
   "id": "dac-he-longzhong",
-  "cat": "adapters",
+  "cat": "dacs",
   "name": "DAC Dongle — He Longzhong Dui",
   "price": 70,
   "spec": "USB-C to 3.5mm DAC dongle · KT02F20 DAC chip · Output up to 27mW @32Ω · SNR 105dB · THD+N 0.01% · Up to 24-bit/192kHz PCM (manufacturer spec) · 120mm cable · Harmonic Empire Long Zhong Dui",
@@ -253,7 +253,7 @@
  },
  {
   "id": "jcally-jms-dac",
-  "cat": "adapters",
+  "cat": "dacs",
   "name": "Jcally JMS DAC — USB-C to 3.5mm",
   "price": 50,
   "spec": "USB-C to 3.5mm DAC dongle · HD digital DAC chip · Output 17.5mW @32Ω · SNR ≥87dB · THD+N ≤0.02% · Playback up to 24-bit/48kHz · Headset microphone support (CTIA) · For 16–300Ω earphones and IEMs · Jcally JMS",

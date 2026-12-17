@@ -105,7 +105,7 @@
   .pill.low{background:var(--pill-low-bg);color:var(--orange)}
   .pill.out{background:var(--pill-out-bg);color:var(--red)}
   .pill.ok{background:var(--pill-ok-bg);color:var(--green)}
-  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
   @media (max-width:620px){.cat-grid{grid-template-columns:1fr}}
   .cat-box{background:var(--panel2);border-radius:12px;padding:14px}
   .cat-box .num{font-size:24px;font-weight:900}
@@ -290,7 +290,8 @@
       <select id="f-cat">
         <option value="iems">🎧 IEMs</option>
         <option value="cables">🔌 USB-C cables</option>
-        <option value="adapters">🎛️ Adapters &amp; DACs</option>
+        <option value="adapters">🎛️ USB-C Adapters</option>
+        <option value="dacs">🎚️ DACs</option>
       </select>
     </div>
 
@@ -364,8 +365,8 @@
 <script>
 "use strict";
 const REPO = "ziedzaabi52-png/ziedzaabi52-png.github.io";
-const CAT_LABEL = {iems:"IEMs", cables:"USB-C cables", adapters:"Adapters & DACs"};
-const CAT_ICO = {iems:"🎧", cables:"🔌", adapters:"🎛️"};
+const CAT_LABEL = {iems:"IEMs", cables:"USB-C cables", adapters:"USB-C Adapters", dacs:"DACs"};
+const CAT_ICO = {iems:"🎧", cables:"🔌", adapters:"🎛️", dacs:"🎚️"};
 
 let products = [];
 let loaded = false;
@@ -525,7 +526,7 @@ function renderDashboard(){
 /* ---------- Listings ---------- */
 const FILTERS = [
   ["all","All"], ["iems","🎧 IEMs"], ["cables","🔌 Cables"],
-  ["adapters","🎛️ Adapters"], ["low","⏳ Low / out"], ["unset","⚠️ Qty not set"]
+  ["adapters","🎛️ USB-C Adapters"], ["dacs","🎚️ DACs"], ["low","⏳ Low / out"], ["unset","⚠️ Qty not set"]
 ];
 function setFilter(f){ filter = f; renderListings(); }
 function renderChips(){
