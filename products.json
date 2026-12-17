@@ -67,7 +67,9 @@
   "spec": "10mm dual-magnet dynamic driver · 22Ω · 102dB/mW · USB Type-C plug with microphone",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/cvj-kira-aureus.jpg"
+  ]
  },
  {
   "id": "zhulinniao-z2",
