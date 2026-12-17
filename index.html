@@ -170,6 +170,19 @@
   }
   .add:hover{background:var(--volt);color:var(--volt-ink)}
   .add.added{background:var(--volt);color:var(--volt-ink)}
+  .pieces{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;
+    border-radius:999px;padding:5px 11px;background:var(--surface2,var(--line));color:var(--muted)}
+  .pieces::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .pieces.low{background:#fff1d6;color:#8a5a00}
+  .pieces.low::before{background:#e69a00}
+  .pieces.out{background:#ffe1e1;color:#a11}
+  .pieces.out::before{background:#d33}
+  @media (prefers-color-scheme: dark){
+    .pieces.low{background:#3a2a08;color:#ffb84d}
+    .pieces.out{background:#3a1414;color:#ff8a8a}
+  }
+  .add:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+  .card.out .tile{opacity:.55}
   .empty{
     grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--muted);
     border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface);
@@ -358,47 +371,47 @@
   var PRODUCTS_FALLBACK = [
     /* ---- IEMs ---- */
     {id:"nd-leo-black", cat:"iems", name:"ND Leo IEMs — Black, 3.5mm, No Mic", price:70,
-     spec:"10mm dynamic LCP driver · 18Ω · 106±3dB · 20Hz–20kHz · detachable 0.75mm 2-pin OFC cable"},
+     spec:"10mm dynamic LCP driver · 18Ω · 106±3dB · 20Hz–20kHz · detachable 0.75mm 2-pin OFC cable", stock:true, qty:null},
     {id:"nd-leo-crystal", cat:"iems", name:"ND Leo IEMs — Crystal, 3.5mm, No Mic", price:70,
-     spec:"10mm dynamic LCP driver · 18Ω · 106±3dB · 20Hz–20kHz · transparent shells, silver faceplates"},
+     spec:"10mm dynamic LCP driver · 18Ω · 106±3dB · 20Hz–20kHz · transparent shells, silver faceplates", stock:true, qty:null},
     {id:"nd-nx2-crystal", cat:"iems", name:"ND NX2 IEMs — Crystal, 3.5mm, No Mic", price:70,
-     spec:"10mm dynamic composite driver · 19Ω · 101dB · 20Hz–40kHz · detachable braided 2-pin cable, 1.2m"},
+     spec:"10mm dynamic composite driver · 19Ω · 101dB · 20Hz–40kHz · detachable braided 2-pin cable, 1.2m", stock:true, qty:null},
     {id:"sgor-sg01", cat:"iems", name:"SGOR SG01 IEMs", price:65,
-     spec:"Budget in-ear monitors — ask for the full spec sheet before ordering"},
+     spec:"Budget in-ear monitors — ask for the full spec sheet before ordering", stock:true, qty:null},
     {id:"cvj-kira-abyssia", cat:"iems", name:"CVJ Kira Abyssia IEMs — 3.5mm, No Mic", price:130,
-     spec:"10mm dual-magnet dynamic driver · 22Ω · 102dB/mW · 20Hz–20kHz · detachable 0.78mm 2-pin cable"},
+     spec:"10mm dual-magnet dynamic driver · 22Ω · 102dB/mW · 20Hz–20kHz · detachable 0.78mm 2-pin cable", stock:true, qty:null},
     {id:"cvj-kira-aureus", cat:"iems", name:"CVJ Kira Aureus IEMs — USB-C, Mic", price:140,
-     spec:"10mm dual-magnet dynamic driver · 22Ω · 102dB/mW · USB Type-C plug with microphone"},
+     spec:"10mm dual-magnet dynamic driver · 22Ω · 102dB/mW · USB Type-C plug with microphone", stock:true, qty:null},
     {id:"zhulinniao-z2", cat:"iems", name:"Zhulinniao Z2 2026 IEMs", price:140,
-     spec:"10mm dynamic DLC diaphragm driver · 32Ω · 108dB · 20Hz–20kHz"},
+     spec:"10mm dynamic DLC diaphragm driver · 32Ω · 108dB · 20Hz–20kHz", stock:true, qty:null},
     {id:"jcally-space", cat:"iems", name:"Jcally Space IEMs — 3.5mm, Mic", price:160,
-     spec:"10mm LCP driver, N52 dual magnetic circuit · 32Ω · 20Hz–40kHz · inline mic, blue marbled faceplates"},
+     spec:"10mm LCP driver, N52 dual magnetic circuit · 32Ω · 20Hz–40kHz · inline mic, blue marbled faceplates", stock:true, qty:null},
 
     /* ---- USB-C cables ---- */
     {id:"fpc-short", cat:"cables", name:"Thunderbolt 4 & 5 Flat FPC Short Cable", price:30,
-     spec:"Short flat FPC USB-C cable for Thunderbolt 4 / 5 setups"},
+     spec:"Short flat FPC USB-C cable for Thunderbolt 4 / 5 setups", stock:true, qty:null},
     {id:"phixero-100w", cat:"cables", name:"Phixero USB-C Cable — 100W, 2m", price:50,
-     spec:"100W fast charging · 2 metre USB-C to USB-C cable"},
+     spec:"100W fast charging · 2 metre USB-C to USB-C cable", stock:true, qty:null},
     {id:"essager-magnetic", cat:"cables", name:"Essager USB-C Magnetic Cable — 240W, 2m", price:60,
-     spec:"240W charging · magnetic snap-on connector · 2 metres"},
+     spec:"240W charging · magnetic snap-on connector · 2 metres", stock:true, qty:null},
     {id:"vention-oled", cat:"cables", name:"Vention USB-C Cable OLED — 240W", price:60,
-     spec:"240W fast charging · built-in OLED power display"},
+     spec:"240W fast charging · built-in OLED power display", stock:true, qty:null},
     {id:"tb4-240w", cat:"cables", name:"Thunderbolt 4 USB-C Cable — 240W, 8K", price:70,
-     spec:"Thunderbolt 4 · 240W charging · 8K video support"},
+     spec:"Thunderbolt 4 · 240W charging · 8K video support", stock:true, qty:null},
     {id:"tb5-flat", cat:"cables", name:"Flat Thunderbolt 5 USB-C Cable — 240W", price:75,
-     spec:"Thunderbolt 5 flat cable · 240W charging"},
+     spec:"Thunderbolt 5 flat cable · 240W charging", stock:true, qty:null},
     {id:"ugourd-tb5", cat:"cables", name:"UGOURD Thunderbolt 5 Cable — 80Gbps, 16K", price:80,
-     spec:"Thunderbolt 5 · 80Gbps data · 16K video support"},
+     spec:"Thunderbolt 5 · 80Gbps data · 16K video support", stock:true, qty:null},
 
     /* ---- Adapters & DACs ---- */
     {id:"foldable-stand", cat:"adapters", name:"Foldable Phone Stand — USB-C Adapter", price:20,
-     spec:"Foldable phone stand with USB-C adapter"},
+     spec:"Foldable phone stand with USB-C adapter", stock:true, qty:null},
     {id:"phixero-lightning", cat:"adapters", name:"Phixero Lightning USB-C Adapter", price:40,
-     spec:"Lightning to USB-C adapter for charging and data"},
+     spec:"Lightning to USB-C adapter for charging and data", stock:true, qty:null},
     {id:"dac-usbc-35", cat:"adapters", name:"DAC Dongle — USB-C to 3.5mm", price:60,
-     spec:"USB-C DAC dongle with 3.5mm headphone jack — plug your IEMs into USB-C phones"},
+     spec:"USB-C DAC dongle with 3.5mm headphone jack — plug your IEMs into USB-C phones", stock:true, qty:null},
     {id:"dac-he-longzhong", cat:"adapters", name:"DAC Dongle — He Longzhong Dui", price:70,
-     spec:"USB-C DAC dongle for wired earphones and IEMs"}
+     spec:"USB-C DAC dongle for wired earphones and IEMs", stock:true, qty:null}
   ];
 
   var PRODUCTS = PRODUCTS_FALLBACK;
@@ -437,7 +450,6 @@
   function visibleProducts(){
     var q = searchInput.value.trim().toLowerCase();
     var list = PRODUCTS.filter(function(p){
-      if (p.stock===false) return false;
       if (activeFilter!=="all" && p.cat!==activeFilter) return false;
       if (q && (p.name+" "+p.spec+" "+CAT_LABEL[p.cat]).toLowerCase().indexOf(q)===-1) return false;
       return true;
@@ -460,16 +472,23 @@
       return;
     }
     grid.innerHTML = list.map(function(p){
+      var hasQty = typeof p.qty === "number" && isFinite(p.qty);
+      var out = p.stock===false || (hasQty && p.qty<=0);
       var inCart = cart[p.id] ? " added" : "";
-      var btnLabel = cart[p.id] ? "Added ✓ ("+cart[p.id]+")" : "Add to list";
-      return '<article class="card">' +
+      var btnLabel = out ? "Out of stock" : cart[p.id] ? "Added ✓ ("+cart[p.id]+")" : "Add to list";
+      var pieces = "";
+      if (out) pieces = '<span class="pieces out">Out of stock</span>';
+      else if (hasQty && p.qty<=2) pieces = '<span class="pieces low">Only '+p.qty+(p.qty===1?" piece":" pieces")+' left</span>';
+      else if (hasQty) pieces = '<span class="pieces">'+p.qty+' pieces left</span>';
+      return '<article class="card'+(out?" out":"")+'">' +
         '<div class="tile '+p.cat+'"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+ICONS[p.cat]+'</div>' +
         '<div class="card-body">' +
           '<h2>'+esc(p.name)+'</h2>' +
           '<p class="spec">'+esc(p.spec)+'</p>' +
+          (pieces ? '<div>'+pieces+'</div>' : '') +
           '<div class="card-foot">' +
             '<span class="price">'+p.price+' <small>TND</small></span>' +
-            '<button class="add'+inCart+'" type="button" data-add="'+p.id+'" aria-label="Add '+esc(p.name)+' to order list">'+btnLabel+'</button>' +
+            '<button class="add'+inCart+'" type="button" data-add="'+p.id+'"'+(out?' disabled aria-disabled="true"':'')+' aria-label="'+(out?esc(p.name)+' is out of stock':'Add '+esc(p.name)+' to order list')+'">'+btnLabel+'</button>' +
           '</div>' +
         '</div></article>';
     }).join("");
@@ -547,7 +566,13 @@
   grid.addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest("[data-add]") : null;
     if (!btn) return;
+    if (btn.disabled) return;
     var id = btn.getAttribute("data-add");
+    var prod = byId(id);
+    if (prod && typeof prod.qty === "number" && (cart[id]||0) >= prod.qty){
+      showToast("Only "+prod.qty+(prod.qty===1?" piece":" pieces")+" left");
+      return;
+    }
     cart[id] = (cart[id]||0) + 1;
     renderCart(); render();
     showToast(byId(id).name.split(" — ")[0] + " added to your order list");
@@ -556,7 +581,10 @@
   drawerItems.addEventListener("click", function(ev){
     var inc = ev.target.closest ? ev.target.closest("[data-inc]") : null;
     var dec = ev.target.closest ? ev.target.closest("[data-dec]") : null;
-    if (inc){ var i=inc.getAttribute("data-inc"); cart[i]=(cart[i]||0)+1; }
+    if (inc){ var i=inc.getAttribute("data-inc"); var ip=byId(i);
+      if (ip && typeof ip.qty === "number" && (cart[i]||0) >= ip.qty){
+        showToast("Only "+ip.qty+(ip.qty===1?" piece":" pieces")+" left");
+      } else cart[i]=(cart[i]||0)+1; }
     if (dec){ var d=dec.getAttribute("data-dec"); cart[d]=(cart[d]||0)-1; if (cart[d]<=0) delete cart[d]; }
     if (inc||dec){ renderCart(); render(); }
   });
@@ -609,7 +637,7 @@
   render(); renderCart();
   fetch("products.json?v="+Date.now()).then(function(r){return r.json();}).then(function(d){
     if (Array.isArray(d)&&d.length){ PRODUCTS=d; render(); renderCart();
-      document.getElementById("metaCount").textContent = PRODUCTS.filter(function(p){return p.stock!==false;}).length + " products"; }
+      document.getElementById("metaCount").textContent = PRODUCTS.length + " products"; }
   }).catch(function(){});
 })();
 </script>

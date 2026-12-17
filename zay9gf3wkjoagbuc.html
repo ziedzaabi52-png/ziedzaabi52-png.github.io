@@ -1,73 +1,662 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>plugadgets — Zied Panel</title>
+<title>plugadgets — Owner Panel</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#0f1115;color:#eee;padding:16px;max-width:760px;margin:auto}
-h1{font-size:22px} input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border-radius:8px;border:1px solid #333;background:#1a1d24;color:#eee;box-sizing:border-box}
-button{padding:10px 16px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
-button.ghost{background:#262a33;color:#eee} button.danger{background:#c0392b;color:#fff}
-.card{background:#171a21;border:1px solid #262a33;border-radius:12px;padding:14px;margin:12px 0}
-.row{display:flex;gap:8px}.row>*{flex:1} .muted{color:#9aa3b2;font-size:14px} label{font-size:13px;color:#9aa3b2}
-#msg{white-space:pre-wrap;background:#12261a;padding:12px;border-radius:8px;display:none;margin:12px 0}
-a{color:#f5b301}
-</style></head><body>
-<h1>🔌 plugadgets — Zied Panel</h1>
-<p class="muted">Add, edit, delete listings. Press <b>Publish</b> and the shop updates in about a minute.</p>
-<div class="card">
-<label>GitHub token (one time — saved only in this browser)</label>
-<input id="token" type="password" placeholder="ghp_…">
-<p class="muted">No token yet? <a target="_blank" href="https://github.com/settings/tokens/new?scopes=repo&description=plugadgets-panel">Tap here</a>, scroll down, Generate token, copy it, paste above. Never share it.</p>
-<button onclick="saveToken()">Save token</button>
-<button class="ghost" onclick="load()">Reload listings</button>
-</div>
-<div id="msg"></div>
-<button onclick="addNew()">＋ Add listing</button>
-<button onclick="publish()">🚀 Publish to plugadgets.com</button>
-<div id="list"></div>
-<button onclick="addNew()">＋ Add listing</button>
-<button onclick="publish()">🚀 Publish to plugadgets.com</button>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222c; --line:#2a2f3a;
+    --ink:#f2f4f8; --muted:#9aa3b2; --volt:#f5b301; --volt-ink:#171200;
+    --green:#2fbf71; --red:#ff5a5a; --orange:#ff9f43; --blue:#5aa9ff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding-bottom:96px}
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{font:inherit}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:40;background:rgba(15,17,21,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .header-in{max-width:900px;margin:auto;padding:12px 16px;
+    display:flex;align-items:center;gap:12px}
+  .logo{font-size:20px;font-weight:900;letter-spacing:-.02em;flex:1;min-width:0}
+  .logo small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  .publish-btn{flex:none;border:0;border-radius:12px;background:var(--volt);
+    color:var(--volt-ink);font-weight:900;font-size:16px;
+    padding:14px 20px;min-height:52px}
+  .publish-btn:disabled{opacity:.55;cursor:wait}
+  .dirty-dot{display:none;background:var(--red);color:#fff;font-size:11px;
+    font-weight:800;border-radius:999px;padding:3px 9px;vertical-align:middle}
+  .dirty-dot.show{display:inline-block}
+
+  main{max-width:900px;margin:auto;padding:18px 16px 8px}
+  .screen{display:none}
+  .screen.active{display:block}
+  h1.screen-title{font-size:26px;margin:4px 0 4px;letter-spacing:-.02em}
+  .screen-sub{color:var(--muted);margin:0 0 18px;line-height:1.5}
+
+  /* ---------- Message / toast ---------- */
+  #msg{display:none;white-space:pre-wrap;line-height:1.5;border-radius:12px;
+    padding:14px 16px;margin:0 0 16px;font-weight:600}
+  #msg.ok{display:block;background:#12261a;border:1px solid #1f4d33}
+  #msg.err{display:block;background:#2b1414;border:1px solid #5c2323}
+  #msg.info{display:block;background:#14202e;border:1px solid #24405c}
+
+  /* ---------- Dashboard ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+  @media (max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px}
+  .stat .num{font-size:32px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+  .stat .lbl{color:var(--muted);font-size:13px;font-weight:700;margin-top:2px}
+  .stat.warn .num{color:var(--orange)}
+  .stat.bad .num{color:var(--red)}
+  .stat.good .num{color:var(--green)}
+  .stat.money .num{color:var(--volt);font-size:26px}
+  .card{background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px;margin-bottom:14px}
+  .card h2{margin:0 0 6px;font-size:18px}
+  .card p{color:var(--muted);line-height:1.55;margin:6px 0}
+  .alert{border-color:#5c4423;background:#241b0d}
+  .alert h2{color:var(--orange)}
+  .mini-row{display:flex;align-items:center;gap:10px;padding:11px 0;
+    border-top:1px solid var(--line)}
+  .mini-row:first-of-type{border-top:0}
+  .mini-row .grow{flex:1;min-width:0}
+  .mini-row .name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mini-row .sub{color:var(--muted);font-size:13px}
+  .pill{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;
+    background:var(--panel2);color:var(--muted)}
+  .pill.low{background:#33230d;color:var(--orange)}
+  .pill.out{background:#331414;color:var(--red)}
+  .pill.ok{background:#12301f;color:var(--green)}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:620px){.cat-grid{grid-template-columns:1fr}}
+  .cat-box{background:var(--panel2);border-radius:12px;padding:14px}
+  .cat-box .num{font-size:24px;font-weight:900}
+  .cat-box .lbl{color:var(--muted);font-size:13px;font-weight:700}
+  .cat-box .sub{color:var(--muted);font-size:13px;margin-top:4px}
+
+  /* ---------- Buttons ---------- */
+  .btn{border:0;border-radius:12px;background:var(--volt);color:var(--volt-ink);
+    font-weight:900;font-size:16px;padding:14px 20px;min-height:52px;width:100%}
+  .btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+  .btn.danger{background:#3a1717;color:var(--red);border:1px solid #5c2323}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  @media (max-width:480px){.btn-row{grid-template-columns:1fr}}
+
+  /* ---------- Listings ---------- */
+  .search{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font-size:16px;min-height:54px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:999px;padding:11px 16px;font-weight:800;min-height:46px}
+  .chip.active{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}
+  .listing{background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px;margin-bottom:12px}
+  .listing.out{opacity:.72}
+  .listing-top{display:flex;gap:12px;align-items:flex-start}
+  .listing .name{font-weight:800;font-size:16px;line-height:1.35;flex:1;min-width:0}
+  .listing .meta{color:var(--muted);font-size:13px;margin-top:3px}
+  .listing .price{flex:none;font-weight:900;font-size:17px;color:var(--volt);white-space:nowrap}
+  .qty-row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .qty-label{font-weight:800;color:var(--muted);font-size:14px}
+  .stepper{display:flex;align-items:center;gap:0;background:var(--panel2);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .stepper button{width:52px;height:52px;border:0;background:transparent;
+    color:var(--ink);font-size:24px;font-weight:900}
+  .stepper button:active{background:var(--line)}
+  .stepper .val{min-width:56px;text-align:center;font-size:19px;font-weight:900}
+  .stepper .val.unset{color:var(--orange);font-size:15px}
+  .listing-actions{display:flex;gap:10px;margin-top:14px}
+  .listing-actions button{flex:1;border-radius:12px;min-height:50px;
+    font-weight:900;font-size:15px;border:1px solid var(--line)}
+  .edit-btn{background:var(--panel2);color:var(--ink)}
+  .del-btn{background:#3a1717;color:var(--red);border-color:#5c2323 !important}
+  .empty{text-align:center;color:var(--muted);padding:44px 20px;
+    border:1px dashed var(--line);border-radius:var(--radius);line-height:1.6}
+  .empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+
+  /* ---------- Form ---------- */
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:800;margin-bottom:7px;font-size:15px}
+  .field .hint{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.5}
+  .field input,.field select,.field textarea{width:100%;padding:15px 16px;
+    border-radius:12px;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);font-size:16px;min-height:54px}
+  .field textarea{min-height:96px;resize:vertical;line-height:1.5}
+  .field-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.field-2col{grid-template-columns:1fr}}
+  .switch-row{display:flex;align-items:center;gap:14px;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:16px}
+  .switch-row .grow{flex:1}
+  .switch-row .t{font-weight:800}
+  .switch-row .s{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.45}
+  .switch{position:relative;flex:none;width:64px;height:38px}
+  .switch input{opacity:0;width:100%;height:100%;margin:0;position:absolute;inset:0;cursor:pointer}
+  .switch .track{position:absolute;inset:0;background:var(--panel2);
+    border:1px solid var(--line);border-radius:999px;pointer-events:none;transition:background .15s}
+  .switch .track::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;
+    border-radius:50%;background:var(--muted);transition:left .15s,background .15s}
+  .switch input:checked + .track{background:#12301f;border-color:#1f4d33}
+  .switch input:checked + .track::after{left:30px;background:var(--green)}
+
+  /* ---------- Settings ---------- */
+  a{color:var(--volt)}
+  .steps{margin:10px 0;padding-left:22px;color:var(--muted);line-height:1.7}
+  .token-state{font-weight:800}
+  .token-state.yes{color:var(--green)}
+  .token-state.no{color:var(--orange)}
+
+  /* ---------- Bottom nav ---------- */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(18,20,26,.97);border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom)}
+  .nav-in{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+  .nav-btn{border:0;background:transparent;color:var(--muted);
+    padding:10px 4px 12px;min-height:68px;font-weight:800;font-size:13px;
+    display:flex;flex-direction:column;align-items:center;gap:3px}
+  .nav-btn .ico{font-size:22px;line-height:1}
+  .nav-btn.active{color:var(--volt)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <div class="logo">🔌 plugadgets
+      <small>OWNER PANEL <span class="dirty-dot" id="dirtyDot">● NOT PUBLISHED</span></small>
+    </div>
+    <button class="publish-btn" id="publishTop" onclick="publish()">🚀 Publish</button>
+  </div>
+</header>
+
+<main>
+  <div id="msg" role="status" aria-live="polite"></div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="screen" id="screen-dashboard">
+    <h1 class="screen-title">Dashboard</h1>
+    <p class="screen-sub">Your shop at a glance. Change anything, then press <b>Publish</b> — plugadgets.com updates in about a minute.</p>
+    <div id="dashBody"><div class="empty"><strong>Loading your listings…</strong>One moment.</div></div>
+  </section>
+
+  <!-- ============ LISTINGS ============ -->
+  <section class="screen" id="screen-listings">
+    <h1 class="screen-title">Listings</h1>
+    <p class="screen-sub">Use <b>−</b> and <b>+</b> to update pieces left after a sale. Then press <b>Publish</b>.</p>
+    <input class="search" id="search" type="search" placeholder="🔎 Search listings…" aria-label="Search listings" oninput="renderListings()">
+    <div class="chips" id="chips"></div>
+    <div id="listBody"></div>
+    <button class="btn" onclick="openAdd()">＋ Add new listing</button>
+  </section>
+
+  <!-- ============ ADD / EDIT ============ -->
+  <section class="screen" id="screen-edit">
+    <h1 class="screen-title" id="editTitle">Add listing</h1>
+    <p class="screen-sub" id="editSub">Fill this in, press Save, then Publish.</p>
+
+    <div class="field">
+      <label for="f-name">Product name</label>
+      <input id="f-name" type="text" placeholder="e.g. ND Leo IEMs — Black, 3.5mm, No Mic" autocomplete="off">
+    </div>
+
+    <div class="field-2col">
+      <div class="field">
+        <label for="f-price">Price (TND)</label>
+        <input id="f-price" type="number" inputmode="decimal" min="0" step="1" placeholder="70">
+      </div>
+      <div class="field">
+        <label for="f-qty">Pieces left</label>
+        <input id="f-qty" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 5">
+        <div class="hint">How many you have. Leave empty if you don't want to show a number on the shop.</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-cat">Category</label>
+      <select id="f-cat">
+        <option value="iems">🎧 IEMs</option>
+        <option value="cables">🔌 USB-C cables</option>
+        <option value="adapters">🎛️ Adapters &amp; DACs</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-spec">Specs / description</label>
+      <textarea id="f-spec" placeholder="e.g. 10mm dynamic driver · 18Ω · detachable cable"></textarea>
+    </div>
+
+    <div class="field">
+      <div class="switch-row">
+        <div class="grow">
+          <div class="t">In stock</div>
+          <div class="s">Off = shop shows “Out of stock” and customers can't add it. (Pieces left = 0 does the same.)</div>
+        </div>
+        <label class="switch">
+          <input id="f-stock" type="checkbox" checked aria-label="In stock">
+          <span class="track"></span>
+        </label>
+      </div>
+    </div>
+
+    <button class="btn" onclick="saveEdit()">💾 Save listing</button>
+    <div class="btn-row">
+      <button class="btn ghost" onclick="showScreen('listings')">← Back, don't save</button>
+      <button class="btn danger" id="editDelete" onclick="deleteEditing()">🗑 Delete listing</button>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="screen" id="screen-settings">
+    <h1 class="screen-title">Settings</h1>
+    <p class="screen-sub">One-time setup so Publish can update your shop.</p>
+
+    <div class="card">
+      <h2>GitHub token</h2>
+      <p>Status: <span class="token-state no" id="tokenState">not saved yet</span></p>
+      <p>The token is your key for publishing. It's saved <b>only in this browser</b> — never share it with anyone.</p>
+      <ol class="steps">
+        <li><a target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo&description=plugadgets-panel">Tap here to create a token</a> (sign in to GitHub if asked).</li>
+        <li>Scroll to the bottom, press <b>Generate token</b>.</li>
+        <li>Copy the token (starts with <b>ghp_</b>) and paste it below.</li>
+      </ol>
+      <div class="field">
+        <label for="token">Paste token here</label>
+        <input id="token" type="password" placeholder="ghp_…" autocomplete="off">
+      </div>
+      <button class="btn" onclick="saveToken()">Save token</button>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="removeToken()">Remove token</button>
+        <button class="btn ghost" onclick="reloadListings()">↻ Reload listings</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How publishing works</h2>
+      <p>Edits here are <b>not live</b> until you press <b>🚀 Publish</b> (top right). After publishing, plugadgets.com shows the changes in about a minute.</p>
+      <p><a href="./" target="_blank" rel="noopener">Open plugadgets.com ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <div class="nav-in">
+    <button class="nav-btn" data-screen="dashboard" onclick="showScreen('dashboard')"><span class="ico">📊</span>Dashboard</button>
+    <button class="nav-btn" data-screen="listings" onclick="showScreen('listings')"><span class="ico">🛍️</span>Listings</button>
+    <button class="nav-btn" data-screen="edit" onclick="openAdd()"><span class="ico">➕</span>Add</button>
+    <button class="nav-btn" data-screen="settings" onclick="showScreen('settings')"><span class="ico">⚙️</span>Settings</button>
+  </div>
+</nav>
+
 <script>
-const REPO="ziedzaabi52-png/ziedzaabi52-png.github.io";
-let products=[], sha=null;
-const $=id=>document.getElementById(id);
-function msg(t){$("msg").style.display="block";$("msg").textContent=t;}
-function saveToken(){localStorage.setItem("gh_token",$("token").value.trim());msg("Token saved in this browser ✅");}
-$("token").value=localStorage.getItem("gh_token")||"";
+"use strict";
+const REPO = "ziedzaabi52-png/ziedzaabi52-png.github.io";
+const CAT_LABEL = {iems:"IEMs", cables:"USB-C cables", adapters:"Adapters & DACs"};
+const CAT_ICO = {iems:"🎧", cables:"🔌", adapters:"🎛️"};
+
+let products = [];
+let loaded = false;
+let dirty = false;
+let filter = "all";
+let editingId = null; /* null = adding new */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const hasQty = p => typeof p.qty === "number" && isFinite(p.qty);
+const isOut = p => p.stock === false || (hasQty(p) && p.qty <= 0);
+const money = n => (Math.round(n * 100) / 100).toLocaleString("en-US") + " TND";
+
+function msg(text, kind){
+  const el = $("msg");
+  el.textContent = text;
+  el.className = kind || "info";
+  el.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function clearMsg(){ $("msg").className = ""; $("msg").textContent = ""; }
+
+function setDirty(v){
+  dirty = v;
+  $("dirtyDot").className = "dirty-dot" + (v ? " show" : "");
+}
+window.addEventListener("beforeunload", e => {
+  if (dirty){ e.preventDefault(); e.returnValue = ""; }
+});
+
+/* ---------- Screens ---------- */
+function showScreen(name){
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.toggle("active", s.id === "screen-" + name));
+  document.querySelectorAll(".nav-btn").forEach(b =>
+    b.classList.toggle("active", b.dataset.screen === name));
+  window.scrollTo(0, 0);
+  if (name === "dashboard") renderDashboard();
+  if (name === "listings") renderListings();
+}
+
+/* ---------- Load ---------- */
+function normalize(list){
+  return list.map(p => ({
+    id: p.id || ("p" + Math.random().toString(36).slice(2, 10)),
+    cat: CAT_LABEL[p.cat] ? p.cat : "iems",
+    name: p.name || "",
+    price: Number(p.price) || 0,
+    spec: p.spec || "",
+    stock: p.stock !== false,
+    qty: (typeof p.qty === "number" && isFinite(p.qty)) ? Math.max(0, Math.floor(p.qty)) : null
+  }));
+}
 async function load(){
-  const r=await fetch("products.json?v="+Date.now()); products=await r.json(); render();
-  msg("Loaded "+products.length+" listings.");
+  try{
+    const r = await fetch("products.json?v=" + Date.now());
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    products = normalize(await r.json());
+    loaded = true;
+    setDirty(false);
+    renderDashboard();
+    renderListings();
+  }catch(e){
+    msg("❌ Couldn't load your listings (" + e.message + "). Check your connection and tap Settings → Reload listings.", "err");
+  }
 }
-function render(){
-  $("list").innerHTML=products.map((p,i)=>`
-  <div class="card">
-    <div class="row"><div><label>Name</label><input value="${(p.name||"").replace(/"/g,"&quot;")}" onchange="products[${i}].name=this.value"></div>
-    <div style="flex:0 0 110px"><label>Price TND</label><input type="number" value="${p.price}" onchange="products[${i}].price=+this.value"></div></div>
-    <div class="row"><div><label>Category</label><select onchange="products[${i}].cat=this.value">
-      <option value="iems" ${p.cat=="iems"?"selected":""}>IEMs</option>
-      <option value="cables" ${p.cat=="cables"?"selected":""}>USB-C cables</option>
-      <option value="adapters" ${p.cat=="adapters"?"selected":""}>Adapters & DACs</option></select></div>
-    <div><label>In stock</label><select onchange="products[${i}].stock=this.value=='1'">
-      <option value="1" ${p.stock!==false?"selected":""}>In stock</option>
-      <option value="0" ${p.stock===false?"selected":""}>Out of stock (hidden)</option></select></div></div>
-    <label>Specs / description</label><textarea rows="2" onchange="products[${i}].spec=this.value">${p.spec||""}</textarea>
-    <button class="danger" onclick="if(confirm('Delete this listing?')){products.splice(${i},1);render();}">Delete</button>
-  </div>`).join("");
+function reloadListings(){
+  if (dirty && !confirm("You have changes that are NOT published yet. Reloading will lose them. Continue?")) return;
+  clearMsg();
+  load().then(() => { if (loaded) msg("✅ Listings reloaded from the shop.", "ok"); });
 }
-function addNew(){products.unshift({id:"p"+Date.now(),cat:"iems",name:"New product",price:0,spec:"",stock:true});render();window.scrollTo(0,0);}
+
+/* ---------- Dashboard ---------- */
+function renderDashboard(){
+  const el = $("dashBody");
+  if (!loaded){ el.innerHTML = '<div class="empty"><strong>Loading your listings…</strong>One moment.</div>'; return; }
+
+  const total = products.length;
+  const out = products.filter(isOut);
+  const inStock = total - out.length;
+  const withQty = products.filter(hasQty);
+  const unset = products.filter(p => !hasQty(p));
+  const pieces = withQty.reduce((s,p) => s + p.qty, 0);
+  const value = withQty.reduce((s,p) => s + p.qty * p.price, 0);
+  const low = products.filter(p => hasQty(p) && p.qty <= 2)
+                      .sort((a,b) => a.qty - b.qty);
+
+  let html = '<div class="stats">'
+    + stat(total, "Total listings", "")
+    + stat(inStock, "In stock", "good")
+    + stat(out.length, "Out of stock", out.length ? "bad" : "")
+    + stat(pieces, "Total pieces" + (unset.length ? " (known)" : ""), "")
+    + stat(low.length, "Low stock (≤ 2 left)", low.length ? "warn" : "")
+    + '<div class="stat money"><div class="num">' + esc(money(value)) + '</div>'
+    +   '<div class="lbl">Stock value' + (unset.length ? " (known pieces only)" : "") + '</div></div>'
+    + '</div>';
+
+  if (unset.length){
+    html += '<div class="card alert"><h2>⚠️ Pieces left not set for ' + unset.length + ' listing' + (unset.length>1?"s":"") + '</h2>'
+      + '<p>Customers only see “pieces left” after you set it. Tap a listing below, or use the + button in Listings, then Publish.</p>'
+      + unset.slice(0, 8).map(p => miniRow(p, '<span class="pill low">not set</span>')).join("")
+      + (unset.length > 8 ? '<p>…and ' + (unset.length - 8) + ' more in Listings.</p>' : "")
+      + '<button class="btn" style="margin-top:10px" onclick="setFilter(\'unset\');showScreen(\'listings\')">Set pieces left →</button></div>';
+  }
+
+  if (low.length){
+    html += '<div class="card"><h2>⏳ Running low</h2>'
+      + low.map(p => miniRow(p, p.qty === 0
+          ? '<span class="pill out">Out of stock</span>'
+          : '<span class="pill low">Only ' + p.qty + ' left</span>')).join("")
+      + '</div>';
+  }
+
+  html += '<div class="card"><h2>Categories</h2><div class="cat-grid">'
+    + Object.keys(CAT_LABEL).map(cat => {
+        const list = products.filter(p => p.cat === cat);
+        const pcs = list.filter(hasQty).reduce((s,p) => s + p.qty, 0);
+        const unsetN = list.filter(p => !hasQty(p)).length;
+        return '<div class="cat-box"><div class="num">' + CAT_ICO[cat] + ' ' + list.length + '</div>'
+          + '<div class="lbl">' + CAT_LABEL[cat] + '</div>'
+          + '<div class="sub">' + pcs + ' pieces known' + (unsetN ? ' · ' + unsetN + ' not set' : '') + '</div></div>';
+      }).join("")
+    + '</div></div>';
+
+  html += '<div class="btn-row">'
+    + '<button class="btn ghost" onclick="showScreen(\'listings\')">🛍️ See all listings</button>'
+    + '<button class="btn" onclick="openAdd()">＋ Add new listing</button></div>';
+
+  el.innerHTML = html;
+
+  function stat(num, lbl, cls){
+    return '<div class="stat ' + cls + '"><div class="num">' + num + '</div>'
+      + '<div class="lbl">' + lbl + '</div></div>';
+  }
+  function miniRow(p, pill){
+    return '<div class="mini-row" onclick="openEdit(\'' + p.id + '\')" style="cursor:pointer">'
+      + '<div class="grow"><div class="name">' + esc(p.name) + '</div>'
+      + '<div class="sub">' + CAT_LABEL[p.cat] + ' · ' + esc(money(p.price)) + '</div></div>'
+      + pill + '</div>';
+  }
+}
+
+/* ---------- Listings ---------- */
+const FILTERS = [
+  ["all","All"], ["iems","🎧 IEMs"], ["cables","🔌 Cables"],
+  ["adapters","🎛️ Adapters"], ["low","⏳ Low / out"], ["unset","⚠️ Qty not set"]
+];
+function setFilter(f){ filter = f; renderListings(); }
+function renderChips(){
+  $("chips").innerHTML = FILTERS.map(([f,label]) =>
+    '<button class="chip' + (filter===f ? " active" : "") + '" onclick="setFilter(\'' + f + '\')">' + label + '</button>'
+  ).join("");
+}
+function visibleListings(){
+  const q = $("search").value.trim().toLowerCase();
+  return products.filter(p => {
+    if (filter === "low" && !(isOut(p) || (hasQty(p) && p.qty <= 2))) return false;
+    if (filter === "unset" && hasQty(p)) return false;
+    if (CAT_LABEL[filter] && p.cat !== filter) return false;
+    if (q && (p.name + " " + p.spec + " " + CAT_LABEL[p.cat]).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+}
+function renderListings(){
+  renderChips();
+  const el = $("listBody");
+  if (!loaded){ el.innerHTML = '<div class="empty"><strong>Loading…</strong></div>'; return; }
+  const list = visibleListings();
+  if (!list.length){
+    el.innerHTML = '<div class="empty"><strong>Nothing here.</strong>Try another search or filter.</div>';
+    return;
+  }
+  el.innerHTML = list.map(p => {
+    const out = isOut(p);
+    const status = out ? '<span class="pill out">Out of stock</span>'
+      : (hasQty(p) && p.qty <= 2) ? '<span class="pill low">Only ' + p.qty + ' left</span>'
+      : '<span class="pill ok">In stock</span>';
+    const qtyVal = hasQty(p)
+      ? '<div class="val">' + p.qty + '</div>'
+      : '<div class="val unset">not set</div>';
+    return '<div class="listing' + (out ? " out" : "") + '">'
+      + '<div class="listing-top"><div style="flex:1;min-width:0">'
+      +   '<div class="name">' + esc(p.name) + '</div>'
+      +   '<div class="meta">' + CAT_ICO[p.cat] + ' ' + CAT_LABEL[p.cat] + '</div></div>'
+      +   '<div class="price">' + esc(money(p.price)) + '</div></div>'
+      + '<div class="qty-row"><span class="qty-label">Pieces left</span>'
+      +   '<div class="stepper">'
+      +     '<button aria-label="One less" onclick="stepQty(\'' + p.id + '\',-1)">−</button>'
+      +     qtyVal
+      +     '<button aria-label="One more" onclick="stepQty(\'' + p.id + '\',1)">+</button>'
+      +   '</div>' + status + '</div>'
+      + '<div class="listing-actions">'
+      +   '<button class="edit-btn" onclick="openEdit(\'' + p.id + '\')">✏️ Edit</button>'
+      +   '<button class="del-btn" onclick="deleteListing(\'' + p.id + '\')">🗑 Delete</button>'
+      + '</div></div>';
+  }).join("");
+}
+function stepQty(id, delta){
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (!hasQty(p)){
+    if (delta < 0){ openEdit(id); return; }
+    p.qty = 1;
+  }else{
+    p.qty = Math.max(0, p.qty + delta);
+  }
+  if (p.qty > 0 && p.stock === false) p.stock = true;
+  setDirty(true);
+  renderListings();
+  renderDashboard();
+}
+function deleteListing(id){
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm("Delete “" + p.name + "”?\n\nIt disappears from the shop after you Publish.")) return;
+  products = products.filter(x => x.id !== id);
+  setDirty(true);
+  renderListings();
+  renderDashboard();
+  msg("🗑 Deleted. Press Publish to update the shop.", "info");
+}
+
+/* ---------- Add / Edit ---------- */
+function openAdd(){
+  editingId = null;
+  $("editTitle").textContent = "Add listing";
+  $("editSub").textContent = "Fill this in, press Save, then Publish.";
+  $("f-name").value = "";
+  $("f-price").value = "";
+  $("f-qty").value = "";
+  $("f-cat").value = "iems";
+  $("f-spec").value = "";
+  $("f-stock").checked = true;
+  $("editDelete").style.display = "none";
+  showScreen("edit");
+}
+function openEdit(id){
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  $("editTitle").textContent = "Edit listing";
+  $("editSub").textContent = "Change what you need, press Save, then Publish.";
+  $("f-name").value = p.name;
+  $("f-price").value = p.price;
+  $("f-qty").value = hasQty(p) ? p.qty : "";
+  $("f-cat").value = p.cat;
+  $("f-spec").value = p.spec;
+  $("f-stock").checked = p.stock !== false;
+  $("editDelete").style.display = "";
+  showScreen("edit");
+}
+function saveEdit(){
+  const name = $("f-name").value.trim();
+  const price = Number($("f-price").value);
+  const qtyRaw = $("f-qty").value.trim();
+  if (!name){ msg("⚠️ Write the product name first.", "err"); $("f-name").focus(); return; }
+  if (!isFinite(price) || price < 0){ msg("⚠️ Price must be a number (TND).", "err"); $("f-price").focus(); return; }
+  let qty = null;
+  if (qtyRaw !== ""){
+    qty = Math.floor(Number(qtyRaw));
+    if (!isFinite(qty) || qty < 0){ msg("⚠️ Pieces left must be 0 or more — or leave it empty.", "err"); $("f-qty").focus(); return; }
+  }
+  const data = {
+    cat: $("f-cat").value,
+    name: name,
+    price: price,
+    spec: $("f-spec").value.trim(),
+    stock: $("f-stock").checked,
+    qty: qty
+  };
+  if (editingId){
+    const p = products.find(x => x.id === editingId);
+    if (p) Object.assign(p, data);
+  }else{
+    products.unshift(Object.assign({id: "p" + Date.now().toString(36)}, data));
+  }
+  setDirty(true);
+  clearMsg();
+  showScreen("listings");
+  msg("💾 Saved here. Press 🚀 Publish (top right) to put it on plugadgets.com.", "ok");
+}
+function deleteEditing(){
+  if (!editingId) return;
+  const id = editingId;
+  editingId = null;
+  showScreen("listings");
+  deleteListing(id);
+}
+
+/* ---------- Settings / token ---------- */
+function refreshTokenState(){
+  const has = !!(localStorage.getItem("gh_token") || "").trim();
+  const el = $("tokenState");
+  el.textContent = has ? "saved in this browser ✅" : "not saved yet";
+  el.className = "token-state " + (has ? "yes" : "no");
+}
+function saveToken(){
+  const t = $("token").value.trim();
+  if (!t){ msg("⚠️ Paste the token first.", "err"); return; }
+  localStorage.setItem("gh_token", t);
+  refreshTokenState();
+  msg("✅ Token saved in this browser. You can Publish now.", "ok");
+}
+function removeToken(){
+  localStorage.removeItem("gh_token");
+  $("token").value = "";
+  refreshTokenState();
+  msg("Token removed from this browser.", "info");
+}
+
+/* ---------- Publish (GitHub API, same flow as before) ---------- */
 async function publish(){
-  const token=($("token").value||"").trim();
-  if(!token){msg("Paste your GitHub token first (top of page).");return;}
-  localStorage.setItem("gh_token",token);
-  msg("Publishing…");
-  const api=`https://api.github.com/repos/${REPO}/contents/products.json`;
-  const h={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
-  let cur=await fetch(api,{headers:h});
-  let sha=null; if(cur.ok){sha=(await cur.json()).sha;}
-  const content=btoa(unescape(encodeURIComponent(JSON.stringify(products,null,1))));
-  const r=await fetch(api,{method:"PUT",headers:h,body:JSON.stringify({message:"Update listings from Zied Panel",content,sha})});
-  if(r.ok){msg("✅ Published! plugadgets.com updates in about a minute.");}
-  else{const e=await r.json().catch(()=>({}));msg("❌ Publish failed: "+(e.message||r.status)+"\nCheck the token has repo access.");}
+  if (!loaded){ msg("⏳ Listings are still loading — try again in a second.", "info"); return; }
+  const token = ($("token").value.trim() || localStorage.getItem("gh_token") || "").trim();
+  if (!token){
+    showScreen("settings");
+    msg("🔑 One-time setup: create a GitHub token and paste it here, then Publish works.", "info");
+    return;
+  }
+  localStorage.setItem("gh_token", token);
+  refreshTokenState();
+
+  const btn = $("publishTop");
+  btn.disabled = true;
+  btn.textContent = "Publishing…";
+  msg("🚀 Publishing to plugadgets.com…", "info");
+  try{
+    const api = "https://api.github.com/repos/" + REPO + "/contents/products.json";
+    const headers = {Authorization: "Bearer " + token, Accept: "application/vnd.github+json"};
+    let sha = null;
+    const cur = await fetch(api, {headers: headers});
+    if (cur.ok) sha = (await cur.json()).sha;
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(normalize(products), null, 1))));
+    const body = {message: "Update listings from owner panel", content: content};
+    if (sha) body.sha = sha;
+    const r = await fetch(api, {method: "PUT", headers: headers, body: JSON.stringify(body)});
+    if (r.ok){
+      setDirty(false);
+      msg("✅ Published! plugadgets.com updates in about a minute.", "ok");
+    }else{
+      const e = await r.json().catch(() => ({}));
+      msg("❌ Publish failed: " + (e.message || ("HTTP " + r.status))
+        + "\nCheck the token in Settings (it needs repo access). Your edits are still here — nothing was lost.", "err");
+    }
+  }catch(e){
+    msg("❌ Publish failed: " + e.message + "\nCheck your connection. Your edits are still here — nothing was lost.", "err");
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "🚀 Publish";
+  }
 }
+
+/* ---------- Start ---------- */
+$("token").value = localStorage.getItem("gh_token") || "";
+refreshTokenState();
+showScreen("dashboard");
 load();
-</script></body></html>
+</script>
+</body>
+</html>
