@@ -1071,7 +1071,7 @@
     renderDetail();
     detail.hidden = false;
     document.body.classList.add("product-open");
-    document.title = byId(id).name + " — Plugadgets";
+    document.title = "Plugadgets | " + byId(id).name;
     window.scrollTo(0,0);
     if (location.hash !== "#product/"+id) location.hash = "product/"+id;
   }
