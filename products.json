@@ -235,7 +235,9 @@
   "spec": "USB-C DAC dongle with 3.5mm headphone jack — plug your IEMs into USB-C phones",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/dac-usbc-35.jpg"
+  ]
  },
  {
   "id": "dac-he-longzhong",
