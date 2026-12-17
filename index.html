@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>plugadgets.com — IEMs, USB-C Cables &amp; Adapters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f4; --surface:#ffffff; --surface2:#e3e9ee;
+    --ink:#0d161f; --muted:#5b6b78; --line:#d3dde4;
+    --volt:#c8e64a; --volt-ink:#16210a;
+    --blue:#1d6fe0; --blue-bg:#dcecfb;
+    --orange:#e86a1c; --orange-bg:#fde8d8;
+    --teal:#0d8a7a; --teal-bg:#d7f0ea;
+    --shadow:0 10px 28px rgba(13,22,31,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1117; --surface:#141e27; --surface2:#1b2833;
+      --ink:#eef4f8; --muted:#9db0bf; --line:#263642;
+      --volt:#c8e64a; --volt-ink:#16210a;
+      --blue:#6db1ff; --blue-bg:#17324f;
+      --orange:#ff9a55; --orange-bg:#3d2716;
+      --teal:#3ecbb5; --teal-bg:#12332d;
+      --shadow:0 10px 28px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.28rem;letter-spacing:-.02em;min-height:40px}
+  .logo .mark{
+    width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--volt);
+    display:grid;place-items:center;flex:none;
+  }
+  @media (prefers-color-scheme: dark){ .logo .mark{background:var(--volt);color:var(--volt-ink)} }
+  .logo .mark svg{width:22px;height:22px}
+  .logo em{font-style:normal;color:var(--muted);font-weight:600}
+  @media (max-width:720px){
+    header nav{display:none}
+    header .bar{flex-wrap:nowrap;justify-content:space-between;gap:10px}
+    header .logo{font-size:1.02rem;gap:8px;min-width:0}
+    header .logo .mark{width:34px;height:34px;border-radius:10px}
+    header .cart-btn{padding:9px 12px;font-size:.85rem;gap:6px;flex:none}
+  }
+  nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav a{
+    text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);
+    padding:9px 12px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center;
+  }
+  nav a:hover{color:var(--ink);background:var(--surface2)}
+  .cart-btn{
+    display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;
+    background:var(--volt);color:var(--volt-ink);font-weight:800;font-size:.92rem;
+    padding:10px 16px;min-height:42px;
+  }
+  .cart-btn svg{width:18px;height:18px}
+  .cart-count{
+    background:var(--volt-ink);color:var(--volt);border-radius:999px;
+    min-width:22px;height:22px;display:grid;place-items:center;
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;padding:0 6px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:44px 0 8px}
+  .hero h1{
+    margin:0;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.02;
+    letter-spacing:-.03em;font-weight:900;max-width:15ch;
+  }
+  .hero h1 .hl{background:var(--volt);color:var(--volt-ink);padding:0 .14em;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero p{margin:16px 0 0;color:var(--muted);font-size:1.06rem;line-height:1.55;max-width:56ch}
+  .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .hero-meta span{
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;
+    border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{padding:30px 0 6px;display:flex;flex-direction:column;gap:14px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-size:.94rem;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .tab:hover{border-color:var(--muted)}
+  .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tab .n{font-family:"IBM Plex Mono",monospace;font-size:.76rem;opacity:.65;margin-left:6px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap}
+  .search{position:relative;flex:1 1 220px;max-width:420px}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+  .search input{
+    width:100%;min-height:46px;border:1px solid var(--line);border-radius:13px;
+    background:var(--surface);color:var(--ink);padding:11px 14px 11px 40px;font-size:.96rem;
+  }
+  .search input:focus-visible,.sort select:focus-visible,.tab:focus-visible,.cart-btn:focus-visible,.add:focus-visible,.qty button:focus-visible,.drawer button:focus-visible{
+    outline:3px solid var(--blue);outline-offset:2px;
+  }
+  .sort select{
+    min-height:46px;border:1px solid var(--line);border-radius:13px;
+    background:var(--surface);color:var(--ink);padding:11px 14px;font-weight:600;font-size:.94rem;
+  }
+  .result-line{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+  .result-line strong{color:var(--ink)}
+
+  /* ---------- Grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));
+    gap:16px;padding:18px 0 10px;
+  }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr 1fr;gap:11px} }
+  @media (max-width:380px){ .grid{grid-template-columns:1fr} }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  @media (hover:hover){ .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)} }
+  .tile{height:128px;display:grid;place-items:center;position:relative}
+  @media (max-width:560px){ .tile{height:104px} }
+  .tile svg{width:74px;height:74px}
+  .tile.iems{background:var(--blue-bg);color:var(--blue)}
+  .tile.cables{background:var(--orange-bg);color:var(--orange)}
+  .tile.adapters{background:var(--teal-bg);color:var(--teal)}
+  .tile .cat{
+    position:absolute;top:11px;left:11px;font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;
+  }
+  .card-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card h2{margin:0;font-size:1.02rem;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+  .spec{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+  @media (max-width:560px){
+    .card-body{padding:13px 13px 14px}
+    .add{padding:11px 12px;font-size:.84rem}
+    .price{font-size:1.05rem}
+  }
+  .price{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.14rem;white-space:nowrap}
+  .price small{font-size:.72rem;color:var(--muted);font-weight:500}
+  .add{
+    border:0;border-radius:11px;background:var(--ink);color:var(--bg);
+    font-weight:800;font-size:.88rem;padding:11px 16px;min-height:42px;white-space:nowrap;
+    transition:background .15s,color .15s;
+  }
+  .add:hover{background:var(--volt);color:var(--volt-ink)}
+  .add.added{background:var(--volt);color:var(--volt-ink)}
+  .empty{
+    grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--muted);
+    border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface);
+  }
+  .empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:6px}
+
+  /* ---------- How to order / footer ---------- */
+  .how{
+    margin:34px 0 0;background:var(--ink);color:var(--bg);border-radius:22px;
+    padding:30px 28px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;
+  }
+  @media (prefers-color-scheme: dark){ .how{background:var(--surface2);color:var(--ink)} }
+  @media (max-width:720px){ .how{grid-template-columns:1fr;padding:24px 20px} }
+  .how h2{margin:0 0 10px;font-size:1.55rem;letter-spacing:-.02em;font-weight:900}
+  .how p{margin:0;line-height:1.6;opacity:.82;font-size:.98rem}
+  .steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.45;font-size:.95rem}
+  .steps .num{
+    flex:none;width:27px;height:27px;border-radius:50%;background:var(--volt);color:var(--volt-ink);
+    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;
+  }
+  footer{padding:30px 0 42px;color:var(--muted);font-size:.88rem;line-height:1.6}
+  footer .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+  footer strong{color:var(--ink)}
+
+  /* ---------- Cart drawer ---------- */
+  .scrim{
+    position:fixed;inset:0;background:rgba(5,10,15,.55);z-index:60;
+    opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  .scrim.open{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(410px,94vw);
+    background:var(--surface);color:var(--ink);box-shadow:var(--shadow);
+    transform:translateX(105%);transition:transform .24s ease;
+    display:flex;flex-direction:column;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .drawer-head h2{margin:0;font-size:1.15rem;font-weight:900;letter-spacing:-.01em}
+  .close{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.05rem;
+  }
+  .drawer-items{flex:1;overflow-y:auto;padding:8px 20px}
+  .line-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .line-item .info{flex:1;min-width:0}
+  .line-item .name{font-weight:700;font-size:.94rem;line-height:1.35}
+  .line-item .unit{color:var(--muted);font-size:.82rem;font-family:"IBM Plex Mono",monospace;margin-top:3px}
+  .qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:9px}
+  .qty button{
+    width:34px;height:34px;border:0;border-radius:50%;background:var(--surface2);color:var(--ink);
+    font-size:1rem;font-weight:800;display:grid;place-items:center;
+  }
+  .qty .q{min-width:28px;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem}
+  .line-total{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap;padding-top:2px}
+  .drawer-empty{text-align:center;color:var(--muted);padding:48px 10px;line-height:1.6}
+  .drawer-empty strong{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:5px}
+  .drawer-foot{border-top:1px solid var(--line);padding:18px 20px 20px}
+  .total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .total-row .lbl{font-weight:700}
+  .total-row .amt{font-family:"IBM Plex Mono",monospace;font-size:1.35rem;font-weight:600}
+  .drawer-note{color:var(--muted);font-size:.85rem;line-height:1.55;margin:0 0 14px}
+  .copy-btn{
+    width:100%;border:0;border-radius:13px;background:var(--volt);color:var(--volt-ink);
+    font-weight:900;font-size:1rem;padding:15px;min-height:52px;
+  }
+  .copy-btn:disabled{opacity:.45;cursor:not-allowed}
+  .clear-btn{
+    width:100%;border:0;background:none;color:var(--muted);font-weight:600;
+    padding:11px;min-height:42px;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);z-index:70;background:var(--ink);color:var(--bg);
+    font-weight:700;font-size:.92rem;border-radius:999px;padding:12px 20px;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="plugadgets.com home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8z"/><path d="M12 17v5"/></svg>
+      </span>
+      <span>plugadgets<em>.com</em></span>
+    </a>
+    <nav aria-label="Categories">
+      <a href="#shop" data-nav="iems">IEMs</a>
+      <a href="#shop" data-nav="cables">USB-C cables</a>
+      <a href="#shop" data-nav="adapters">Adapters &amp; DACs</a>
+    </nav>
+    <button class="cart-btn" id="openCart" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
+      Order list
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <h1>IEMs, USB-C cables <span class="hl">&amp; adapters.</span></h1>
+    <p>Straightforward audio and charging gear, priced in Tunisian dinars. Pick what you need, build your order list, and send it over to confirm availability and delivery.</p>
+    <div class="hero-meta">
+      <span id="metaCount">19 products</span>
+      <span>Prices in TND</span>
+      <span>3.5mm &amp; USB-C audio</span>
+      <span>Up to 240W charging</span>
+    </div>
+  </section>
+
+  <section class="controls" id="shop" aria-label="Product filters">
+    <div class="tabs" role="group" aria-label="Filter by category">
+      <button class="tab" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="tab" type="button" data-filter="iems" aria-pressed="false">IEMs</button>
+      <button class="tab" type="button" data-filter="cables" aria-pressed="false">USB-C cables</button>
+      <button class="tab" type="button" data-filter="adapters" aria-pressed="false">Adapters &amp; DACs</button>
+    </div>
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="Search ND Leo, Thunderbolt, DAC…" aria-label="Search products">
+      </div>
+      <label class="sort">
+        <select id="sort" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </label>
+    </div>
+    <p class="result-line" id="resultLine" aria-live="polite"></p>
+  </section>
+
+  <section class="grid" id="grid" aria-label="Products"></section>
+
+  <section class="how" aria-label="How to order">
+    <div>
+      <h2>How to order</h2>
+      <p>There's no checkout to wrestle with. Build your list here, copy it, and send it to the seller — availability and delivery get confirmed with you directly before anything is final.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="num">1</span><span>Add the IEMs, cables, or adapters you want to your order list.</span></li>
+      <li><span class="num">2</span><span>Open the order list and tap <strong>Copy order</strong> — items and total included.</span></li>
+      <li><span class="num">3</span><span>Paste it into your message to the seller to confirm stock and delivery.</span></li>
+    </ol>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span><strong>plugadgets.com</strong> — IEMs, USB-C cables, adapters &amp; DACs.</span>
+      <span>All prices in TND. Confirm availability before ordering.</span>
+    </div>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your order list</h2>
+    <button class="close" id="closeCart" type="button" aria-label="Close order list">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span class="lbl">Total</span><span class="amt" id="cartTotal">0 TND</span></div>
+    <p class="drawer-note">Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.</p>
+    <button class="copy-btn" id="copyOrder" type="button" disabled>Copy order</button>
+    <button class="clear-btn" id="clearCart" type="button">Clear list</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Real products & prices (TND) from the seller's inventory backup,
+     state 2026-12-14. Duplicate listings of the same product are shown once. */
+  var PRODUCTS = [
+    /* ---- IEMs ---- */
+    {id:"nd-leo-black", cat:"iems", name:"ND Leo IEMs — Black, 3.5mm, No Mic", price:70,
+     spec:"10mm dynamic LCP driver · 18Ω · 106±3dB · 20Hz–20kHz · detachable 0.75mm 2-pin OFC cable"},
+    {id:"nd-leo-crystal", cat:"iems", name:"ND Leo IEMs — Crystal, 3.5mm, No Mic", price:70,
+     spec:"10mm dynamic LCP driver · 18Ω · 106±3dB · 20Hz–20kHz · transparent shells, silver faceplates"},
+    {id:"nd-nx2-crystal", cat:"iems", name:"ND NX2 IEMs — Crystal, 3.5mm, No Mic", price:70,
+     spec:"10mm dynamic composite driver · 19Ω · 101dB · 20Hz–40kHz · detachable braided 2-pin cable, 1.2m"},
+    {id:"sgor-sg01", cat:"iems", name:"SGOR SG01 IEMs", price:65,
+     spec:"Budget in-ear monitors — ask for the full spec sheet before ordering"},
+    {id:"cvj-kira-abyssia", cat:"iems", name:"CVJ Kira Abyssia IEMs — 3.5mm, No Mic", price:130,
+     spec:"10mm dual-magnet dynamic driver · 22Ω · 102dB/mW · 20Hz–20kHz · detachable 0.78mm 2-pin cable"},
+    {id:"cvj-kira-aureus", cat:"iems", name:"CVJ Kira Aureus IEMs — USB-C, Mic", price:140,
+     spec:"10mm dual-magnet dynamic driver · 22Ω · 102dB/mW · USB Type-C plug with microphone"},
+    {id:"zhulinniao-z2", cat:"iems", name:"Zhulinniao Z2 2026 IEMs", price:140,
+     spec:"10mm dynamic DLC diaphragm driver · 32Ω · 108dB · 20Hz–20kHz"},
+    {id:"jcally-space", cat:"iems", name:"Jcally Space IEMs — 3.5mm, Mic", price:160,
+     spec:"10mm LCP driver, N52 dual magnetic circuit · 32Ω · 20Hz–40kHz · inline mic, blue marbled faceplates"},
+
+    /* ---- USB-C cables ---- */
+    {id:"fpc-short", cat:"cables", name:"Thunderbolt 4 & 5 Flat FPC Short Cable", price:30,
+     spec:"Short flat FPC USB-C cable for Thunderbolt 4 / 5 setups"},
+    {id:"phixero-100w", cat:"cables", name:"Phixero USB-C Cable — 100W, 2m", price:50,
+     spec:"100W fast charging · 2 metre USB-C to USB-C cable"},
+    {id:"essager-magnetic", cat:"cables", name:"Essager USB-C Magnetic Cable — 240W, 2m", price:60,
+     spec:"240W charging · magnetic snap-on connector · 2 metres"},
+    {id:"vention-oled", cat:"cables", name:"Vention USB-C Cable OLED — 240W", price:60,
+     spec:"240W fast charging · built-in OLED power display"},
+    {id:"tb4-240w", cat:"cables", name:"Thunderbolt 4 USB-C Cable — 240W, 8K", price:70,
+     spec:"Thunderbolt 4 · 240W charging · 8K video support"},
+    {id:"tb5-flat", cat:"cables", name:"Flat Thunderbolt 5 USB-C Cable — 240W", price:75,
+     spec:"Thunderbolt 5 flat cable · 240W charging"},
+    {id:"ugourd-tb5", cat:"cables", name:"UGOURD Thunderbolt 5 Cable — 80Gbps, 16K", price:80,
+     spec:"Thunderbolt 5 · 80Gbps data · 16K video support"},
+
+    /* ---- Adapters & DACs ---- */
+    {id:"foldable-stand", cat:"adapters", name:"Foldable Phone Stand — USB-C Adapter", price:20,
+     spec:"Foldable phone stand with USB-C adapter"},
+    {id:"phixero-lightning", cat:"adapters", name:"Phixero Lightning USB-C Adapter", price:40,
+     spec:"Lightning to USB-C adapter for charging and data"},
+    {id:"dac-usbc-35", cat:"adapters", name:"DAC Dongle — USB-C to 3.5mm", price:60,
+     spec:"USB-C DAC dongle with 3.5mm headphone jack — plug your IEMs into USB-C phones"},
+    {id:"dac-he-longzhong", cat:"adapters", name:"DAC Dongle — He Longzhong Dui", price:70,
+     spec:"USB-C DAC dongle for wired earphones and IEMs"}
+  ];
+
+  var CAT_LABEL = {iems:"IEMs", cables:"USB-C cable", adapters:"Adapter / DAC"};
+
+  var ICONS = {
+    iems:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14c-6 3-9 9-8 16 1 8 7 13 14 13 6 0 10-4 10-10 0-5-3-8-7-10l-3-7c-1-2-4-3-6-2z"/><path d="M20 27c2-1 5 0 6 2"/><path d="M30 43c1 6 5 9 11 10 5 1 9-1 11-5"/><circle cx="19" cy="31" r="2.4" fill="currentColor" stroke="none"/></svg>',
+    cables:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="6" width="16" height="10" rx="3"/><path d="M32 16v8c0 6-9 6-9 12s9 6 9 12v4"/><path d="M23 52h18M27 52v6M37 52v6"/><path d="M20 52v-2a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v2"/></svg>',
+    adapters:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="24" width="24" height="16" rx="4"/><path d="M38 32h8"/><rect x="46" y="27" width="8" height="10" rx="2"/><path d="M14 32H8"/><circle cx="26" cy="32" r="3"/></svg>'
+  };
+
+  var grid = document.getElementById("grid");
+  var resultLine = document.getElementById("resultLine");
+  var searchInput = document.getElementById("search");
+  var sortSelect = document.getElementById("sort");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var activeFilter = "all";
+  var cart = {}; /* id -> qty, in-memory only */
+
+  function byId(id){
+    for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i];
+    return null;
+  }
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  /* Tab counts + hero count */
+  tabs.forEach(function(tab){
+    var f = tab.getAttribute("data-filter");
+    var n = f==="all" ? PRODUCTS.length : PRODUCTS.filter(function(p){return p.cat===f;}).length;
+    tab.innerHTML += '<span class="n">'+n+'</span>';
+  });
+  document.getElementById("metaCount").textContent = PRODUCTS.length + " products";
+
+  function visibleProducts(){
+    var q = searchInput.value.trim().toLowerCase();
+    var list = PRODUCTS.filter(function(p){
+      if (activeFilter!=="all" && p.cat!==activeFilter) return false;
+      if (q && (p.name+" "+p.spec+" "+CAT_LABEL[p.cat]).toLowerCase().indexOf(q)===-1) return false;
+      return true;
+    });
+    var mode = sortSelect.value;
+    if (mode==="low")  list.sort(function(a,b){return a.price-b.price;});
+    if (mode==="high") list.sort(function(a,b){return b.price-a.price;});
+    if (mode==="name") list.sort(function(a,b){return a.name.localeCompare(b.name);});
+    return list;
+  }
+
+  function render(){
+    var list = visibleProducts();
+    var label = activeFilter==="all" ? "all products" : CAT_LABEL[activeFilter]==="IEMs" ? "IEMs" : activeFilter==="cables" ? "USB-C cables" : "adapters & DACs";
+    resultLine.innerHTML = "Showing <strong>"+list.length+"</strong> of "+PRODUCTS.length+" — "+label+
+      (searchInput.value.trim() ? ' matching “'+esc(searchInput.value.trim())+'”' : "");
+
+    if (!list.length){
+      grid.innerHTML = '<div class="empty"><strong>Nothing matches that search.</strong>Try a different name, or clear the filter to see everything.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(p){
+      var inCart = cart[p.id] ? " added" : "";
+      var btnLabel = cart[p.id] ? "Added ✓ ("+cart[p.id]+")" : "Add to list";
+      return '<article class="card">' +
+        '<div class="tile '+p.cat+'"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+ICONS[p.cat]+'</div>' +
+        '<div class="card-body">' +
+          '<h2>'+esc(p.name)+'</h2>' +
+          '<p class="spec">'+esc(p.spec)+'</p>' +
+          '<div class="card-foot">' +
+            '<span class="price">'+p.price+' <small>TND</small></span>' +
+            '<button class="add'+inCart+'" type="button" data-add="'+p.id+'" aria-label="Add '+esc(p.name)+' to order list">'+btnLabel+'</button>' +
+          '</div>' +
+        '</div></article>';
+    }).join("");
+  }
+
+  function setFilter(f){
+    activeFilter = f;
+    tabs.forEach(function(t){ t.setAttribute("aria-pressed", t.getAttribute("data-filter")===f ? "true" : "false"); });
+    render();
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){ setFilter(tab.getAttribute("data-filter")); });
+  });
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    a.addEventListener("click", function(){ setFilter(a.getAttribute("data-nav")); });
+  });
+  searchInput.addEventListener("input", render);
+  sortSelect.addEventListener("change", render);
+
+  /* ---------- Cart ---------- */
+  var drawer = document.getElementById("drawer");
+  var scrim = document.getElementById("scrim");
+  var drawerItems = document.getElementById("drawerItems");
+  var cartCount = document.getElementById("cartCount");
+  var cartTotal = document.getElementById("cartTotal");
+  var copyBtn = document.getElementById("copyOrder");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function cartEntries(){
+    return Object.keys(cart).filter(function(id){return cart[id]>0;}).map(function(id){
+      return {product:byId(id), qty:cart[id]};
+    });
+  }
+  function cartSum(){
+    return cartEntries().reduce(function(s,e){return s+e.product.price*e.qty;},0);
+  }
+  function cartQty(){
+    return cartEntries().reduce(function(s,e){return s+e.qty;},0);
+  }
+
+  function renderCart(){
+    var entries = cartEntries();
+    cartCount.textContent = cartQty();
+    cartTotal.textContent = cartSum() + " TND";
+    copyBtn.disabled = entries.length===0;
+    if (!entries.length){
+      drawerItems.innerHTML = '<div class="drawer-empty"><strong>Your list is empty.</strong>Add an IEM, cable, or adapter and it will show up here with the total.</div>';
+      return;
+    }
+    drawerItems.innerHTML = entries.map(function(e){
+      var p = e.product;
+      return '<div class="line-item">' +
+        '<div class="info">' +
+          '<div class="name">'+esc(p.name)+'</div>' +
+          '<div class="unit">'+p.price+' TND each</div>' +
+          '<span class="qty">' +
+            '<button type="button" data-dec="'+p.id+'" aria-label="Remove one '+esc(p.name)+'">−</button>' +
+            '<span class="q">'+e.qty+'</span>' +
+            '<button type="button" data-inc="'+p.id+'" aria-label="Add one more '+esc(p.name)+'">+</button>' +
+          '</span>' +
+        '</div>' +
+        '<div class="line-total">'+(p.price*e.qty)+' TND</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+
+  grid.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-add]") : null;
+    if (!btn) return;
+    var id = btn.getAttribute("data-add");
+    cart[id] = (cart[id]||0) + 1;
+    renderCart(); render();
+    showToast(byId(id).name.split(" — ")[0] + " added to your order list");
+  });
+
+  drawerItems.addEventListener("click", function(ev){
+    var inc = ev.target.closest ? ev.target.closest("[data-inc]") : null;
+    var dec = ev.target.closest ? ev.target.closest("[data-dec]") : null;
+    if (inc){ var i=inc.getAttribute("data-inc"); cart[i]=(cart[i]||0)+1; }
+    if (dec){ var d=dec.getAttribute("data-dec"); cart[d]=(cart[d]||0)-1; if (cart[d]<=0) delete cart[d]; }
+    if (inc||dec){ renderCart(); render(); }
+  });
+
+  function openDrawer(){
+    drawer.classList.add("open"); scrim.classList.add("open");
+    drawer.setAttribute("aria-hidden","false");
+    document.getElementById("closeCart").focus();
+  }
+  function closeDrawer(){
+    drawer.classList.remove("open"); scrim.classList.remove("open");
+    drawer.setAttribute("aria-hidden","true");
+    document.getElementById("openCart").focus();
+  }
+  document.getElementById("openCart").addEventListener("click", openDrawer);
+  document.getElementById("closeCart").addEventListener("click", closeDrawer);
+  scrim.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function(ev){
+    if (ev.key==="Escape" && drawer.classList.contains("open")) closeDrawer();
+  });
+
+  document.getElementById("clearCart").addEventListener("click", function(){
+    cart = {}; renderCart(); render();
+    showToast("Order list cleared");
+  });
+
+  copyBtn.addEventListener("click", function(){
+    var entries = cartEntries();
+    if (!entries.length) return;
+    var lines = ["Hello, I'd like to order from plugadgets.com:", ""];
+    entries.forEach(function(e){
+      lines.push("• " + e.product.name + " × " + e.qty + " — " + (e.product.price*e.qty) + " TND");
+    });
+    lines.push("", "Total: " + cartSum() + " TND", "", "Please confirm availability and delivery. Thanks!");
+    var text = lines.join("\n");
+    function done(){ showToast("Order copied — paste it into your message to the seller"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ showToast("Copy didn't work here — your list and total are shown above"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  render();
+  renderCart();
+})();
+</script>
+</body>
+</html>
