@@ -9,8 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
   :root{
+    color-scheme:light;
     --bg:#eef1f4; --surface:#ffffff; --surface2:#e3e9ee;
     --ink:#0d161f; --muted:#5b6b78; --line:#d3dde4;
     --volt:#c8e64a; --volt-ink:#16210a;
@@ -20,8 +22,8 @@
     --shadow:0 10px 28px rgba(13,22,31,.10);
     --radius:18px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
+  html[data-theme="dark"]{
+      color-scheme:dark;
       --bg:#0b1117; --surface:#141e27; --surface2:#1b2833;
       --ink:#eef4f8; --muted:#9db0bf; --line:#263642;
       --volt:#c8e64a; --volt-ink:#16210a;
@@ -29,7 +31,6 @@
       --orange:#ff9a55; --orange-bg:#3d2716;
       --teal:#3ecbb5; --teal-bg:#12332d;
       --shadow:0 10px 28px rgba(0,0,0,.45);
-    }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -58,7 +59,7 @@
     width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--volt);
     display:grid;place-items:center;flex:none;
   }
-  @media (prefers-color-scheme: dark){ .logo .mark{background:var(--volt);color:var(--volt-ink)} }
+  html[data-theme="dark"] .logo .mark{background:var(--volt);color:var(--volt-ink)}
   .logo .mark svg{width:22px;height:22px}
   .logo em{font-style:normal;color:var(--muted);font-weight:600}
   @media (max-width:720px){
@@ -80,6 +81,10 @@
     padding:10px 16px;min-height:42px;
   }
   .cart-btn svg{width:18px;height:18px}
+  .theme-btn{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:20px;line-height:1;
+    display:grid;place-items:center;padding:0}
+  .theme-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .cart-count{
     background:var(--volt-ink);color:var(--volt);border-radius:999px;
     min-width:22px;height:22px;display:grid;place-items:center;
@@ -177,10 +182,8 @@
   .pieces.low::before{background:#e69a00}
   .pieces.out{background:#ffe1e1;color:#a11}
   .pieces.out::before{background:#d33}
-  @media (prefers-color-scheme: dark){
-    .pieces.low{background:#3a2a08;color:#ffb84d}
-    .pieces.out{background:#3a1414;color:#ff8a8a}
-  }
+  html[data-theme="dark"] .pieces.low{background:#3a2a08;color:#ffb84d}
+  html[data-theme="dark"] .pieces.out{background:#3a1414;color:#ff8a8a}
   .add:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
   .card.out .tile{opacity:.55}
   .tile.has-photo{height:190px;background:var(--surface2,var(--line))}
@@ -209,7 +212,7 @@
     margin:34px 0 0;background:var(--ink);color:var(--bg);border-radius:22px;
     padding:30px 28px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;
   }
-  @media (prefers-color-scheme: dark){ .how{background:var(--surface2);color:var(--ink)} }
+  html[data-theme="dark"] .how{background:var(--surface2);color:var(--ink)}
   @media (max-width:720px){ .how{grid-template-columns:1fr;padding:24px 20px} }
   .how h2{margin:0 0 10px;font-size:1.55rem;letter-spacing:-.02em;font-weight:900}
   .how p{margin:0;line-height:1.6;opacity:.82;font-size:.98rem}
@@ -293,6 +296,7 @@
       <a href="#shop" data-nav="cables">USB-C cables</a>
       <a href="#shop" data-nav="adapters">Adapters &amp; DACs</a>
     </nav>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch theme">🌙</button>
     <button class="cart-btn" id="openCart" type="button" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
       Order list
@@ -701,6 +705,32 @@
     if (Array.isArray(d)&&d.length){ PRODUCTS=d; render(); renderCart();
       document.getElementById("metaCount").textContent = PRODUCTS.length + " products"; }
   }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("themeToggle");
+  if(!btn) return;
+  function sync(){
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    btn.textContent=dark?"\u2600\uFE0F":"\uD83C\uDF19";
+    btn.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
+    btn.title=dark?"Light mode":"Dark mode";
+  }
+  btn.addEventListener("click",function(){
+    var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem("theme",next);}catch(e){}
+    sync();
+  });
+  try{
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(ev){
+      if(!localStorage.getItem("theme")){
+        document.documentElement.setAttribute("data-theme",ev.matches?"dark":"light");sync();
+      }
+    });
+  }catch(e){}
+  sync();
 })();
 </script>
 </body>
