@@ -247,6 +247,20 @@
   "spec": "USB-C DAC dongle for wired earphones and IEMs",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/dac-he-longzhong.jpg"
+  ]
+ },
+ {
+  "id": "jcally-jms-dac",
+  "cat": "adapters",
+  "name": "Jcally JMS DAC — USB-C to 3.5mm",
+  "price": 50,
+  "spec": "USB-C DAC dongle with 3.5mm headphone jack",
+  "stock": true,
+  "qty": null,
+  "imgs": [
+   "images/jcally-jms-dac.jpg"
+  ]
  }
 ]
