@@ -7,7 +7,9 @@
   "spec": "10mm dynamic LCP driver · 18Ω · 106±3dB · 20Hz–20kHz · detachable 0.75mm 2-pin OFC cable",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/nd-leo-black.jpg"
+  ]
  },
  {
   "id": "nd-leo-crystal",
