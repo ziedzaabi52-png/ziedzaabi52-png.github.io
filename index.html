@@ -253,6 +253,21 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .pieces.out::before{background:#d33}
   html[data-theme="dark"] .pieces.low{background:#3a2a08;color:#ffb84d}
   html[data-theme="dark"] .pieces.out{background:#3a1414;color:#ff8a8a}
+  .pieces-overlay{position:absolute;top:11px;right:11px;z-index:2;pointer-events:none;
+    max-width:58%;white-space:nowrap;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);box-shadow:0 2px 10px rgba(15,17,21,.16)}
+  .pieces-overlay::before{background:#2e9e4f}
+  .pieces-overlay.low{background:#fff1d6;color:#8a5a00;border-color:#f0d9a8}
+  .pieces-overlay.out{background:#ffe1e1;color:#a11;border-color:#f3bcbc}
+  html[data-theme="dark"] .pieces-overlay{box-shadow:0 2px 10px rgba(0,0,0,.45)}
+  html[data-theme="dark"] .pieces-overlay.low{background:#3a2a08;color:#ffb84d;border-color:#5c4512}
+  html[data-theme="dark"] .pieces-overlay.out{background:#3a1414;color:#ff8a8a;border-color:#5c2222}
+  .tile .cat{max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:560px){
+    .pieces-overlay{top:8px;right:8px;font-size:.68rem;padding:4px 8px;gap:5px}
+    .pieces-overlay::before{width:7px;height:7px}
+    .tile .cat{top:8px;left:8px;font-size:.58rem;padding:4px 7px}
+  }
   .add:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
   .card.out .tile{opacity:.55}
   .tile.has-photo{height:auto;aspect-ratio:1/1;background:#fff}
@@ -698,6 +713,13 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     if (hasQty) return '<span class="pieces">'+p.qty+' pieces left</span>';
     return '<span class="pieces">In stock</span>';
   }
+  function cardPiecesBadge(p){
+    var hasQty = typeof p.qty === "number" && isFinite(p.qty);
+    if (p.stock===false || (hasQty && p.qty<=0)) return '<span class="pieces pieces-overlay out">Out of stock</span>';
+    if (!hasQty) return "";
+    if (p.qty<=2) return '<span class="pieces pieces-overlay low">Only '+p.qty+' left</span>';
+    return '<span class="pieces pieces-overlay">'+p.qty+' pcs left</span>';
+  }
   function isOut(p){
     return p.stock===false || (typeof p.qty==="number" && isFinite(p.qty) && p.qty<=0);
   }
@@ -750,16 +772,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       } else {
         cardAction = '<button class="add" type="button" data-add="'+p.id+'" aria-label="Add '+esc(p.name)+' to order list">Add to list</button>';
       }
-      var pieces = "";
-      if (out) pieces = '<span class="pieces out">Out of stock</span>';
-      else if (hasQty && p.qty<=2) pieces = '<span class="pieces low">Only '+p.qty+(p.qty===1?" piece":" pieces")+' left</span>';
-      else if (hasQty) pieces = '<span class="pieces">'+p.qty+' pieces left</span>';
       var imgs = Array.isArray(p.imgs) ? p.imgs.filter(function(x){return typeof x==="string" && x;}) : [];
       var tile;
       if (imgs.length){
         var idx = ((photoIndex[p.id]||0) % imgs.length + imgs.length) % imgs.length;
         tile = '<div class="tile has-photo" data-photo-tile="'+p.id+'">' +
-          '<span class="cat">'+CAT_LABEL[p.cat]+'</span>' +
+          '<span class="cat">'+CAT_LABEL[p.cat]+'</span>' + cardPiecesBadge(p) +
           '<img class="photo" src="'+esc(imgs[idx])+'" alt="'+esc(p.name)+'" loading="lazy">' +
           (imgs.length>1 ?
             '<button class="photo-nav prev" type="button" data-photo-nav="-1" data-photo-id="'+p.id+'" aria-label="Previous photo of '+esc(p.name)+'">‹</button>' +
@@ -770,13 +788,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           : '') +
         '</div>';
       } else {
-        tile = '<div class="tile '+p.cat+'"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+ICONS[p.cat]+'</div>';
+        tile = '<div class="tile '+p.cat+'"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+cardPiecesBadge(p)+ICONS[p.cat]+'</div>';
       }
       return '<article class="card'+(out?" out":"")+'" data-card="'+p.id+'" data-cat="'+p.cat+'" tabindex="0" role="link" aria-label="View '+esc(p.name)+'">' +
         tile +
         '<div class="card-body">' +
           '<h2>'+esc(p.name)+'</h2>' +
-          (pieces ? '<div>'+pieces+'</div>' : '') +
           '<div class="card-foot">' +
             '<span class="price">'+p.price+' <small>TND</small></span>' +
             '<span class="card-actions">' +
@@ -1022,8 +1039,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     var imgs = Array.isArray(p.imgs) ? p.imgs.filter(function(x){return typeof x==="string" && x;}) : [];
     var out = isOut(p);
     var tile = imgs.length
-      ? '<div class="tile has-photo"><span class="cat">'+CAT_LABEL[p.cat]+'</span><img class="photo" src="'+esc(imgs[0])+'" alt="'+esc(p.name)+'" loading="lazy"></div>'
-      : '<div class="tile '+p.cat+'"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+ICONS[p.cat]+'</div>';
+      ? '<div class="tile has-photo"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+cardPiecesBadge(p)+'<img class="photo" src="'+esc(imgs[0])+'" alt="'+esc(p.name)+'" loading="lazy"></div>'
+      : '<div class="tile '+p.cat+'"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+cardPiecesBadge(p)+ICONS[p.cat]+'</div>';
     return '<article class="card'+(out?" out":"")+'" data-related="'+p.id+'" data-cat="'+p.cat+'" tabindex="0" role="link" aria-label="View '+esc(p.name)+'">' +
       tile + '<div class="card-body"><h2>'+esc(p.name)+'</h2>' +
       '<div class="card-foot"><span class="price">'+p.price+' <small>TND</small></span></div>' +
