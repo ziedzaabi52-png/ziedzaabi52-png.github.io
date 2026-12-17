@@ -55,7 +55,9 @@
   "spec": "10mm dual-magnet dynamic driver · 22Ω · 102dB/mW · 20Hz–20kHz · detachable 0.78mm 2-pin cable",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/cvj-kira-abyssia.jpg"
+  ]
  },
  {
   "id": "cvj-kira-aureus",
