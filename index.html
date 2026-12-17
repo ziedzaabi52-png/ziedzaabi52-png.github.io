@@ -123,7 +123,7 @@
     width:100%;min-height:46px;border:1px solid var(--line);border-radius:13px;
     background:var(--surface);color:var(--ink);padding:11px 14px 11px 40px;font-size:.96rem;
   }
-  .search input:focus-visible,.sort select:focus-visible,.tab:focus-visible,.cart-btn:focus-visible,.add:focus-visible,.qty button:focus-visible,.drawer button:focus-visible{
+  .search input:focus-visible,.sort select:focus-visible,.tab:focus-visible,.cart-btn:focus-visible,.add:focus-visible,.qty button:focus-visible,.drawer button:focus-visible,.wa-mini:focus-visible{
     outline:3px solid var(--blue);outline-offset:2px;
   }
   .sort select{
@@ -175,6 +175,18 @@
   }
   .add:hover{background:var(--volt);color:var(--volt-ink)}
   .add.added{background:var(--volt);color:var(--volt-ink)}
+  .card-actions{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .card-qty{margin-top:0;padding:3px;background:var(--volt);border-color:transparent;color:var(--volt-ink)}
+  .card-qty button{width:34px;height:34px;background:rgba(0,0,0,.12);color:var(--volt-ink)}
+  .card-qty button:hover{background:rgba(0,0,0,.22)}
+  .card-qty .q{min-width:26px}
+  .card-qty .undo-btn{background:transparent}
+  .card-qty .undo-btn .material-symbols-rounded{font-size:21px}
+  @media (max-width:560px){
+    .card-qty button{width:31px;height:31px}
+    .card-qty .q{min-width:22px}
+    .wa-mini{width:38px;height:38px}
+  }
   .pieces{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;
     border-radius:999px;padding:5px 11px;background:var(--surface2,var(--line));color:var(--muted)}
   .pieces::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
@@ -256,6 +268,13 @@
     font-size:1rem;font-weight:800;display:grid;place-items:center;
   }
   .qty .q{min-width:28px;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem}
+  .line-actions{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .line-actions .qty{margin-top:0}
+  .drawer-undo{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
+    border-radius:999px;background:var(--surface);color:var(--muted);font-weight:700;
+    font-size:.82rem;padding:7px 12px 7px 9px;min-height:40px}
+  .drawer-undo:hover{color:var(--ink);background:var(--surface2)}
+  .drawer-undo .material-symbols-rounded{font-size:19px}
   .line-total{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap;padding-top:2px}
   .drawer-empty{text-align:center;color:var(--muted);padding:48px 10px;line-height:1.6}
   .drawer-empty strong{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:5px}
@@ -562,8 +581,20 @@
     grid.innerHTML = list.map(function(p){
       var hasQty = typeof p.qty === "number" && isFinite(p.qty);
       var out = p.stock===false || (hasQty && p.qty<=0);
-      var inCart = cart[p.id] ? " added" : "";
-      var btnLabel = out ? "Out of stock" : cart[p.id] ? "Added ✓ ("+cart[p.id]+")" : "Add to list";
+      var cartCountForCard = cart[p.id] || 0;
+      var cardAction;
+      if (out){
+        cardAction = '<button class="add" type="button" disabled aria-disabled="true" aria-label="'+esc(p.name)+' is out of stock">Out of stock</button>';
+      } else if (cartCountForCard > 0){
+        cardAction = '<span class="qty card-qty" aria-label="'+cartCountForCard+' × '+esc(p.name)+' in your order list">' +
+          '<button type="button" data-card-dec="'+p.id+'" aria-label="Remove one '+esc(p.name)+' from order list">−</button>' +
+          '<span class="q" aria-live="polite">'+cartCountForCard+'</span>' +
+          '<button type="button" data-card-inc="'+p.id+'" aria-label="Add one more '+esc(p.name)+' to order list">+</button>' +
+          '<button class="undo-btn" type="button" data-card-remove="'+p.id+'" aria-label="Undo — remove '+esc(p.name)+' from order list" title="Undo / remove"><span class="material-symbols-rounded" aria-hidden="true">undo</span></button>' +
+        '</span>';
+      } else {
+        cardAction = '<button class="add" type="button" data-add="'+p.id+'" aria-label="Add '+esc(p.name)+' to order list">Add to list</button>';
+      }
       var pieces = "";
       if (out) pieces = '<span class="pieces out">Out of stock</span>';
       else if (hasQty && p.qty<=2) pieces = '<span class="pieces low">Only '+p.qty+(p.qty===1?" piece":" pieces")+' left</span>';
@@ -594,9 +625,9 @@
           (pieces ? '<div>'+pieces+'</div>' : '') +
           '<div class="card-foot">' +
             '<span class="price">'+p.price+' <small>TND</small></span>' +
-            '<span style="display:inline-flex;gap:8px;align-items:center">' +
+            '<span class="card-actions">' +
             '<a class="wa-mini" href="'+waLink(p,1)+'" target="_blank" rel="noopener" aria-label="Buy '+esc(p.name)+' on WhatsApp"><span class="material-symbols-rounded" aria-hidden="true">chat</span></a>' +
-            '<button class="add'+inCart+'" type="button" data-add="'+p.id+'"'+(out?' disabled aria-disabled="true"':'')+' aria-label="'+(out?esc(p.name)+' is out of stock':'Add '+esc(p.name)+' to order list')+'">'+btnLabel+'</button></span>' +
+            cardAction + '</span>' +
           '</div>' +
         '</div></article>';
     }).join("");
@@ -660,11 +691,12 @@
         '<div class="info">' +
           '<div class="name">'+esc(p.name)+'</div>' +
           '<div class="unit">'+p.price+' TND each</div>' +
-          '<span class="qty">' +
+          '<span class="line-actions"><span class="qty">' +
             '<button type="button" data-dec="'+p.id+'" aria-label="Remove one '+esc(p.name)+'">−</button>' +
             '<span class="q">'+e.qty+'</span>' +
             '<button type="button" data-inc="'+p.id+'" aria-label="Add one more '+esc(p.name)+'">+</button>' +
           '</span>' +
+          '<button class="drawer-undo" type="button" data-remove="'+p.id+'" aria-label="Undo — remove '+esc(p.name)+' from order list" title="Undo / remove"><span class="material-symbols-rounded" aria-hidden="true">undo</span>Remove</button></span>' +
         '</div>' +
         '<div class="line-total">'+(p.price*e.qty)+' TND</div>' +
       '</div>';
@@ -693,6 +725,34 @@
       return;
     }
     if (ev.target.closest && ev.target.closest("a")) return;
+    var removeBtn = ev.target.closest ? ev.target.closest("[data-card-remove]") : null;
+    if (removeBtn){
+      var rid = removeBtn.getAttribute("data-card-remove");
+      delete cart[rid];
+      renderCart(); render();
+      showToast(byId(rid).name.split(" — ")[0] + " removed from your order list");
+      return;
+    }
+    var decBtn = ev.target.closest ? ev.target.closest("[data-card-dec]") : null;
+    if (decBtn){
+      var did = decBtn.getAttribute("data-card-dec");
+      cart[did] = (cart[did]||0) - 1;
+      if (cart[did] <= 0) delete cart[did];
+      renderCart(); render();
+      return;
+    }
+    var incBtn = ev.target.closest ? ev.target.closest("[data-card-inc]") : null;
+    if (incBtn){
+      var iid = incBtn.getAttribute("data-card-inc");
+      var iprod = byId(iid);
+      if (iprod && typeof iprod.qty === "number" && (cart[iid]||0) >= iprod.qty){
+        showToast("Only "+iprod.qty+(iprod.qty===1?" piece":" pieces")+" left");
+        return;
+      }
+      cart[iid] = (cart[iid]||0) + 1;
+      renderCart(); render();
+      return;
+    }
     var btn = ev.target.closest ? ev.target.closest("[data-add]") : null;
     if (!btn){
       var card = ev.target.closest ? ev.target.closest("[data-card]") : null;
@@ -737,6 +797,11 @@
   drawerItems.addEventListener("click", function(ev){
     var inc = ev.target.closest ? ev.target.closest("[data-inc]") : null;
     var dec = ev.target.closest ? ev.target.closest("[data-dec]") : null;
+    var rem = ev.target.closest ? ev.target.closest("[data-remove]") : null;
+    if (rem){ var r=rem.getAttribute("data-remove"); delete cart[r];
+      renderCart(); render();
+      showToast(byId(r).name.split(" — ")[0] + " removed from your order list");
+      return; }
     if (inc){ var i=inc.getAttribute("data-inc"); var ip=byId(i);
       if (ip && typeof ip.qty === "number" && (cart[i]||0) >= ip.qty){
         showToast("Only "+ip.qty+(ip.qty===1?" piece":" pieces")+" left");
