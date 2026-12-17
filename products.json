@@ -163,7 +163,9 @@
   "spec": "240W fast charging · built-in OLED power display",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/vention-oled.jpg"
+  ]
  },
  {
   "id": "tb4-240w",
@@ -173,7 +175,9 @@
   "spec": "Thunderbolt 4 · 240W charging · 8K video support",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/tb4-240w.jpg"
+  ]
  },
  {
   "id": "tb5-flat",
@@ -183,7 +187,9 @@
   "spec": "Thunderbolt 5 flat cable · 240W charging",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/tb5-flat.jpg"
+  ]
  },
  {
   "id": "ugourd-tb5",
@@ -193,7 +199,9 @@
   "spec": "Thunderbolt 5 · 80Gbps data · 16K video support",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/ugourd-tb5.jpg"
+  ]
  },
  {
   "id": "foldable-stand",
