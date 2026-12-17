@@ -236,7 +236,7 @@
     flex:none;width:27px;height:27px;border-radius:50%;background:var(--volt);color:var(--volt-ink);
     display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;
   }
-  footer{padding:30px 0 42px;color:var(--muted);font-size:.88rem;line-height:1.6}
+  footer{position:relative;z-index:1;padding:30px 0 42px;color:var(--muted);font-size:.88rem;line-height:1.6}
   footer .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
   footer strong{color:var(--ink)}
 
@@ -388,7 +388,7 @@
   main.wrap{position:relative;z-index:1}
   #scrollProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;pointer-events:none;
     background:linear-gradient(90deg,var(--volt),#3ecbb5,var(--blue),var(--purple));transform-origin:0 50%;transform:scaleX(0)}
-  #wireTrail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+  #wireBg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
   .hero{transform:translateY(var(--hero-shift,0px));will-change:transform}
   .hero h1 .hl{background:linear-gradient(100deg,var(--volt) 20%,#8fe388 42%,#3ecbb5 58%,var(--volt) 80%);
     background-size:220% 100%;animation:hlShift 5s ease-in-out infinite}
@@ -423,7 +423,6 @@
     body::before,body::after,.hero h1 .hl{animation:none!important}
     .reveal{opacity:1;transform:none}
     .hero{transform:none}
-    #wireTrail{display:none}
     .card:hover,.card:hover .tile .photo{transform:none}
   }
 
@@ -1216,85 +1215,123 @@
     new MutationObserver(function(){ prep(el); }).observe(el,{childList:true,subtree:true});
   });
 
-  if(reduced||!fine) return;
-
-  /* Animated USB-wire cursor trail: 3 thin cables, rope physics, plug tip */
-  var wireCanvas=document.createElement("canvas"); wireCanvas.id="wireTrail";
-  wireCanvas.setAttribute("aria-hidden","true"); document.body.appendChild(wireCanvas);
-  var wctx=wireCanvas.getContext("2d");
-  var WIRE_N=24, wires=[
-    {seg:7.5,width:1.9,stiff:0.42,off:0,  light:"159,191,31", dark:"200,230,74", alpha:0.85,pts:[]},
-    {seg:7,  width:1.3,stiff:0.30,off:9,  light:"13,138,122", dark:"62,203,181", alpha:0.6, pts:[]},
-    {seg:6.5,width:1,  stiff:0.22,off:-9, light:"91,107,120", dark:"157,176,191",alpha:0.45,pts:[]}
-  ];
-  var wireX=-100,wireY=-100,wirePX=wireX,wirePY=wireY,wireVX=0,wireVY=0;
-  var wireAlpha=0,wireTargetAlpha=0,wireRaf=0,wireInit=false,wireLastMove=0,wireTime=0;
-  function wireResize(){
-    var dpr=Math.min(2,window.devicePixelRatio||1);
-    wireCanvas.width=Math.round(innerWidth*dpr); wireCanvas.height=Math.round(innerHeight*dpr);
-    wctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  wireResize(); window.addEventListener("resize",wireResize);
-  function wireSnap(){
-    wires.forEach(function(w){
-      w.pts=[]; for(var i=0;i<WIRE_N;i++) w.pts.push({x:wireX+w.off*0.4,y:wireY+i*w.seg*0.55});
-    }); wireInit=true;
-  }
-  function wireWake(){ wireTargetAlpha=1; wireLastMove=performance.now(); if(!wireRaf) wireRaf=requestAnimationFrame(wireStep); }
-  function wireFade(){ wireTargetAlpha=0; if(!wireRaf&&wireAlpha>0.01) wireRaf=requestAnimationFrame(wireStep); }
-  function wireCurve(pts){
-    wctx.beginPath(); wctx.moveTo(pts[0].x,pts[0].y);
-    for(var i=0;i<pts.length-1;i++){
-      var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
-      wctx.bezierCurveTo(p1.x+(p2.x-p0.x)/6,p1.y+(p2.y-p0.y)/6,
-                         p2.x-(p3.x-p1.x)/6,p2.y-(p3.y-p1.y)/6,p2.x,p2.y);
+  /* Animated USB-wire background: subtle cable network behind everything */
+  var bgCanvas=document.createElement("canvas"); bgCanvas.id="wireBg";
+  bgCanvas.setAttribute("aria-hidden","true");
+  document.body.insertBefore(bgCanvas,document.body.firstChild);
+  var bctx=bgCanvas.getContext("2d");
+  var bgW=0,bgH=0,bgNodes=[],bgLinks=[],bgRaf=0,bgLast=0,bgScroll=window.scrollY||0;
+  var BG_COLORS={
+    light:["122,150,20","13,138,122","91,107,120"],
+    dark:["200,230,74","62,203,181","157,176,191"]
+  };
+  function bgBuild(){
+    var dpr=Math.min(1.5,window.devicePixelRatio||1);
+    bgW=window.innerWidth; bgH=window.innerHeight;
+    bgCanvas.width=Math.round(bgW*dpr); bgCanvas.height=Math.round(bgH*dpr);
+    bctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=Math.max(12,Math.min(26,Math.round(bgW*bgH/65000)));
+    bgNodes=[];
+    for(var i=0;i<count;i++){
+      bgNodes.push({
+        x:Math.random()*bgW, y:Math.random()*bgH,
+        amp:8+Math.random()*14, per:9000+Math.random()*9000, ph:Math.random()*6.283,
+        depth:0.3+Math.random()*0.7, col:i%3, plug:i%5===0, rot:Math.random()*6.283
+      });
     }
-  }
-  function wireStep(now){
-    wireRaf=0; wireTime=now||performance.now();
-    if(wireTargetAlpha&&wireTime-wireLastMove>1100) wireTargetAlpha=0; /* fade when idle */
-    wireAlpha+=(wireTargetAlpha-wireAlpha)*0.07;
-    if(wireAlpha<0.012&&!wireTargetAlpha){ wctx.clearRect(0,0,innerWidth,innerHeight); wireAlpha=0; return; }
-    wireVX=wireVX*0.82+(wireX-wirePX)*0.18; wireVY=wireVY*0.82+(wireY-wirePY)*0.18;
-    wirePX=wireX; wirePY=wireY;
-    var speed=Math.hypot(wireVX,wireVY);
-    var px=1,py=0; if(speed>0.4){ px=-wireVY/speed; py=wireVX/speed; } /* perpendicular */
-    var dark=document.documentElement.getAttribute("data-theme")==="dark";
-    wctx.clearRect(0,0,innerWidth,innerHeight);
-    wctx.lineCap="round"; wctx.lineJoin="round";
-    wires.forEach(function(w,wi){
-      var head=w.pts[0],txp=wireX+px*w.off,typ=wireY+py*w.off;
-      head.x+=(txp-head.x)*w.stiff; head.y+=(typ-head.y)*w.stiff;
-      for(var i=1;i<WIRE_N;i++){
-        var pt=w.pts[i],prev=w.pts[i-1];
-        var sway=Math.sin(wireTime*0.004-i*0.55+wi*2.1)*Math.min(1,speed*0.12)*(i/WIRE_N)*2.2;
-        pt.x+=(prev.x+px*sway-pt.x)*0.38;
-        pt.y+=(prev.y+py*sway+0.55*(i/WIRE_N)-pt.y)*0.38; /* slight cable sag */
-      }
-      for(var pass=0;pass<2;pass++) for(var j=1;j<WIRE_N;j++){ /* keep segment length: cable, not bunch */
-        var a=w.pts[j-1],b=w.pts[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||0.001;
-        if(d<w.seg){ b.x=a.x+dx/d*w.seg; b.y=a.y+dy/d*w.seg; }
-      }
-      var col=dark?w.dark:w.light,tail=w.pts[WIRE_N-1];
-      var grad=wctx.createLinearGradient(head.x,head.y,tail.x,tail.y);
-      grad.addColorStop(0,"rgba("+col+","+(w.alpha*wireAlpha).toFixed(3)+")");
-      grad.addColorStop(1,"rgba("+col+",0)");
-      wctx.strokeStyle=grad; wctx.lineWidth=w.width; wireCurve(w.pts); wctx.stroke();
-      wctx.fillStyle="rgba("+col+","+(0.7*wireAlpha).toFixed(3)+")"; /* circuit nodes */
-      [8,16].forEach(function(k){ var n=w.pts[k]; wctx.beginPath(); wctx.arc(n.x,n.y,1.7,0,6.283); wctx.fill(); });
+    bgLinks=[];
+    var maxD=Math.min(430,Math.max(240,bgW*0.34));
+    bgNodes.forEach(function(a,i){
+      var near=bgNodes.map(function(b,j){return{j:j,d:Math.hypot(b.x-a.x,b.y-a.y)};})
+        .filter(function(o){return o.j!==i&&o.d<maxD;})
+        .sort(function(u,v){return u.d-v.d;}).slice(0,2);
+      near.forEach(function(o){
+        if(o.j<i) return; /* each wire once */
+        bgLinks.push({a:i,b:o.j,bend:(Math.random()-0.5)*0.36,ph:Math.random()*6.283,
+          fadePer:14000+Math.random()*16000,
+          pulseOff:Math.random(),pulsePer:5200+Math.random()*5200,col:(i+o.j)%3});
+      });
     });
-    /* USB-C plug tip on the main wire, angled with movement */
-    var mh=wires[0].pts[0],ang=speed>0.6?Math.atan2(wireVY,wireVX):-0.6;
-    var pc=dark?"200,230,74":"159,191,31";
-    wctx.save(); wctx.translate(mh.x,mh.y); wctx.rotate(ang);
-    wctx.globalAlpha=wireAlpha; wctx.strokeStyle="rgba("+pc+",0.95)"; wctx.lineWidth=1.4;
-    wctx.beginPath();
-    if(wctx.roundRect) wctx.roundRect(1,-3,11,6,3); else wctx.rect(1,-3,11,6);
-    wctx.stroke();
-    wctx.beginPath(); wctx.moveTo(4.5,0); wctx.lineTo(8.5,0); wctx.stroke(); /* plug tongue */
-    wctx.restore();
-    wireRaf=requestAnimationFrame(wireStep);
   }
+  function bgPos(n,t){
+    var par=-Math.min(1,bgScroll/1400)*34*n.depth; /* gentle scroll parallax */
+    return{
+      x:n.x+Math.sin(t/n.per*6.283+n.ph)*n.amp,
+      y:n.y+Math.cos(t/(n.per*1.27)*6.283+n.ph*1.7)*n.amp*0.75+par
+    };
+  }
+  function bgDraw(t){
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    var cols=dark?BG_COLORS.dark:BG_COLORS.light;
+    var wireA=dark?0.16:0.13;
+    bctx.clearRect(0,0,bgW,bgH);
+    bctx.lineCap="round";
+    var pos=bgNodes.map(function(n){return bgPos(n,t);});
+    bgLinks.forEach(function(L){
+      var A=pos[L.a],B=pos[L.b];
+      var mx=(A.x+B.x)/2,my=(A.y+B.y)/2;
+      var dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1;
+      var sway=Math.sin(t*0.00022+L.ph)*0.05; /* cable sway */
+      var cx=mx+(-dy/len)*len*(L.bend+sway), cy=my+(dx/len)*len*(L.bend+sway);
+      /* wires smoothly connect / fade like a slow signal */
+      var fade=0.35+0.65*(0.5+0.5*Math.sin(t/L.fadePer*6.283+L.ph));
+      bctx.strokeStyle="rgba("+cols[L.col]+","+(wireA*fade).toFixed(3)+")";
+      bctx.lineWidth=1.15;
+      bctx.beginPath(); bctx.moveTo(A.x,A.y);
+      bctx.quadraticCurveTo(cx,cy,B.x,B.y); bctx.stroke();
+      /* signal pulse travelling along the wire */
+      var u=((t/L.pulsePer)+L.pulseOff)%1, v=1-u;
+      var px=v*v*A.x+2*v*u*cx+u*u*B.x, py=v*v*A.y+2*v*u*cy+u*u*B.y;
+      var pa=Math.sin(u*Math.PI)*0.5*fade;
+      bctx.fillStyle="rgba("+cols[L.col]+","+pa.toFixed(3)+")";
+      bctx.beginPath(); bctx.arc(px,py,1.9,0,6.283); bctx.fill();
+    });
+    bgNodes.forEach(function(n,i){
+      var P=pos[i],c=cols[n.col];
+      var breathe=0.5+0.5*Math.sin(t*0.0006+n.ph);
+      bctx.strokeStyle="rgba("+c+","+(0.10+0.10*breathe).toFixed(3)+")";
+      bctx.lineWidth=1;
+      bctx.beginPath(); bctx.arc(P.x,P.y,4.5+2.5*breathe,0,6.283); bctx.stroke();
+      if(n.plug){ /* tiny USB-C plug node */
+        bctx.save(); bctx.translate(P.x,P.y);
+        bctx.rotate(n.rot+Math.sin(t*0.00018+n.ph)*0.35);
+        bctx.strokeStyle="rgba("+c+",0.34)"; bctx.lineWidth=1.1;
+        bctx.beginPath();
+        if(bctx.roundRect) bctx.roundRect(-6,-3,12,6,3); else bctx.rect(-6,-3,12,6);
+        bctx.stroke();
+        bctx.beginPath(); bctx.moveTo(-2.5,0); bctx.lineTo(2.5,0); bctx.stroke();
+        bctx.restore();
+      }else{
+        bctx.fillStyle="rgba("+c+",0.34)";
+        bctx.beginPath(); bctx.arc(P.x,P.y,2,0,6.283); bctx.fill();
+      }
+    });
+  }
+  function bgStep(t){
+    bgRaf=0;
+    if(document.hidden) return;
+    if(t-bgLast>=33){ bgLast=t; bgDraw(t); } /* ~30fps is plenty, saves battery */
+    bgRaf=requestAnimationFrame(bgStep);
+  }
+  function bgStart(){ if(!reduced&&!bgRaf&&!document.hidden) bgRaf=requestAnimationFrame(bgStep); }
+  bgBuild();
+  window.addEventListener("scroll",function(){ bgScroll=window.scrollY||0; },{passive:true});
+  var bgResizeT=0;
+  window.addEventListener("resize",function(){
+    clearTimeout(bgResizeT);
+    bgResizeT=setTimeout(function(){ bgBuild(); if(reduced) bgDraw(0); },180);
+  });
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){ if(bgRaf) cancelAnimationFrame(bgRaf); bgRaf=0; }
+    else bgStart();
+  });
+  if(reduced){
+    bgDraw(0); /* static wires, no motion */
+    new MutationObserver(function(){ bgDraw(0); })
+      .observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  }else bgStart();
+
+  if(reduced||!fine) return;
 
   /* Card tilt + glare + photo parallax, magnetic buttons — one rAF-throttled handler */
   var lastEvent=null,moveTick=false,tiltCard=null,magEl=null;
@@ -1308,7 +1345,6 @@
   function resetMag(){ if(magEl){ magEl.style.transform=""; magEl=null; } }
   function handleMove(){
     moveTick=false; var ev=lastEvent; if(!ev) return;
-    wireX=ev.clientX; wireY=ev.clientY; if(!wireInit) wireSnap(); wireWake();
     var card=ev.target.closest?ev.target.closest(".card"):null;
     if(card!==tiltCard){ resetTilt(); tiltCard=card; }
     if(card){
@@ -1335,9 +1371,9 @@
     lastEvent=ev;
     if(!moveTick){ moveTick=true; requestAnimationFrame(handleMove); }
   },{passive:true});
-  document.addEventListener("pointerleave",function(){ wireFade(); resetTilt(); resetMag(); });
+  document.addEventListener("pointerleave",function(){ resetTilt(); resetMag(); });
   document.addEventListener("mouseout",function(ev){
-    if(!ev.relatedTarget){ wireFade(); resetTilt(); resetMag(); }
+    if(!ev.relatedTarget){ resetTilt(); resetMag(); }
   });
 })();
 </script>
