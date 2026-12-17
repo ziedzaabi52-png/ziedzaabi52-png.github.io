@@ -139,7 +139,9 @@
   "spec": "100W fast charging · 2 metre USB-C to USB-C cable",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/phixero-100w.jpg"
+  ]
  },
  {
   "id": "essager-magnetic",
@@ -149,7 +151,9 @@
   "spec": "240W charging · magnetic snap-on connector · 2 metres",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/essager-magnetic.jpg"
+  ]
  },
  {
   "id": "vention-oled",
