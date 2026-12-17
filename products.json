@@ -211,7 +211,9 @@
   "spec": "Foldable phone stand with USB-C adapter",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/foldable-stand.jpg"
+  ]
  },
  {
   "id": "phixero-lightning",
@@ -221,7 +223,9 @@
   "spec": "Lightning to USB-C adapter for charging and data",
   "stock": true,
   "qty": null,
-  "imgs": []
+  "imgs": [
+   "images/phixero-lightning.jpg"
+  ]
  },
  {
   "id": "dac-usbc-35",
