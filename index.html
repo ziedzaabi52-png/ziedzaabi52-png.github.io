@@ -355,7 +355,7 @@
 
   /* Real products & prices (TND) from the seller's inventory backup,
      state 2026-12-14. Duplicate listings of the same product are shown once. */
-  var PRODUCTS = [
+  var PRODUCTS_FALLBACK = [
     /* ---- IEMs ---- */
     {id:"nd-leo-black", cat:"iems", name:"ND Leo IEMs — Black, 3.5mm, No Mic", price:70,
      spec:"10mm dynamic LCP driver · 18Ω · 106±3dB · 20Hz–20kHz · detachable 0.75mm 2-pin OFC cable"},
@@ -401,6 +401,7 @@
      spec:"USB-C DAC dongle for wired earphones and IEMs"}
   ];
 
+  var PRODUCTS = PRODUCTS_FALLBACK;
   var CAT_LABEL = {iems:"IEMs", cables:"USB-C cable", adapters:"Adapter / DAC"};
 
   var ICONS = {
@@ -436,6 +437,7 @@
   function visibleProducts(){
     var q = searchInput.value.trim().toLowerCase();
     var list = PRODUCTS.filter(function(p){
+      if (p.stock===false) return false;
       if (activeFilter!=="all" && p.cat!==activeFilter) return false;
       if (q && (p.name+" "+p.spec+" "+CAT_LABEL[p.cat]).toLowerCase().indexOf(q)===-1) return false;
       return true;
@@ -604,8 +606,11 @@
     }
   });
 
-  render();
-  renderCart();
+  render(); renderCart();
+  fetch("products.json?v="+Date.now()).then(function(r){return r.json();}).then(function(d){
+    if (Array.isArray(d)&&d.length){ PRODUCTS=d; render(); renderCart();
+      document.getElementById("metaCount").textContent = PRODUCTS.filter(function(p){return p.stock!==false;}).length + " products"; }
+  }).catch(function(){});
 })();
 </script>
 </body>
