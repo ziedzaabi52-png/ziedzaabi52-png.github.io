@@ -244,7 +244,7 @@
   }
   .scrim.open{opacity:1;pointer-events:auto}
   .drawer{
-    position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(410px,94vw);
+    position:fixed;top:0;right:0;bottom:0;z-index:67;width:min(410px,94vw);
     background:var(--surface);color:var(--ink);box-shadow:var(--shadow);
     transform:translateX(105%);transition:transform .24s ease;
     display:flex;flex-direction:column;
@@ -294,7 +294,7 @@
   }
   .toast{
     position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translate(-50%,16px);z-index:70;background:var(--ink);color:var(--bg);
+    transform:translate(-50%,16px);z-index:80;background:var(--ink);color:var(--bg);
     font-weight:700;font-size:.92rem;border-radius:999px;padding:12px 20px;
     opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center;
   }
@@ -310,19 +310,30 @@
     padding:15px;min-height:54px;text-decoration:none}
   .wa-btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
   .drawer-foot .wa-btn{margin-top:10px}
-  /* ---------- Product detail ---------- */
-  .detail{position:fixed;inset:0;z-index:65;background:var(--bg);color:var(--ink);
-    overflow-y:auto;display:none;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  .detail.open{display:block}
-  .detail-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;
-    padding:12px 18px;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  /* ---------- Product detail side drawer ---------- */
+  .detail-scrim{position:fixed;inset:0;background:rgba(5,10,15,.55);z-index:62;
+    opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .detail-scrim.open{opacity:1;pointer-events:auto}
+  .detail{position:fixed;top:0;right:0;bottom:0;z-index:63;width:min(480px,100vw);
+    background:var(--bg);color:var(--ink);box-shadow:var(--shadow);
+    overflow-y:auto;overscroll-behavior:contain;
+    transform:translateX(105%);visibility:hidden;
+    transition:transform .28s ease,visibility 0s linear .28s;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .detail.open{transform:none;visibility:visible;transition:transform .28s ease}
+  @media (prefers-reduced-motion:reduce){
+    .detail,.detail-scrim{transition:none}
+  }
+  .detail-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);
     backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .detail-back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
     background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px 10px 12px;
     font-weight:800;min-height:44px}
-  .detail-wrap{max-width:980px;margin:0 auto;padding:20px 18px 44px;display:grid;
-    grid-template-columns:1fr 1fr;gap:30px;align-items:start}
-  @media (max-width:760px){ .detail-wrap{grid-template-columns:1fr;gap:20px;padding:16px 14px 40px} }
+  .detail-close{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+  .detail-close .material-symbols-rounded{font-size:22px}
+  .detail-wrap{padding:18px 18px 40px;display:flex;flex-direction:column;gap:20px}
   .detail-photo{position:relative;aspect-ratio:1/1;background:#fff;border:1px solid var(--line);
     border-radius:22px;overflow:hidden}
   .detail-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
@@ -447,7 +458,8 @@
     <button class="clear-btn" id="clearCart" type="button">Clear list</button>
   </div>
 </aside>
-<section class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailName" aria-hidden="true"></section>
+<div class="detail-scrim" id="detailScrim"></div>
+<aside class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailName" aria-hidden="true" inert></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -859,6 +871,7 @@
 
   /* ---------- Product detail ---------- */
   var detail = document.getElementById("detail");
+  var detailScrim = document.getElementById("detailScrim");
   var detailId = null, detailQty = 1, detailPhoto = 0;
 
   function renderDetail(){
@@ -870,7 +883,9 @@
     var specs = String(p.spec||"").split("·").map(function(x){return x.trim();}).filter(Boolean);
     detail.innerHTML =
       '<div class="detail-bar"><button class="detail-back" type="button" id="detailBack">' +
-        '<span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>Back to shop</button></div>' +
+        '<span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>Back to shop</button>' +
+        '<button class="detail-close" type="button" id="detailClose" aria-label="Close product details">' +
+        '<span class="material-symbols-rounded" aria-hidden="true">close</span></button></div>' +
       '<div class="detail-wrap">' +
         '<div class="detail-photo" data-detail-tile>' +
           (imgs.length
@@ -906,19 +921,24 @@
         '</div>' +
       '</div>';
     document.getElementById("detailBack").addEventListener("click", function(){ closeDetail(true); });
+    document.getElementById("detailClose").addEventListener("click", function(){ closeDetail(true); });
   }
   function openProduct(id){
     if (!byId(id)) return;
     detailId = id; detailQty = 1; detailPhoto = photoIndex[id]||0;
     renderDetail();
-    detail.classList.add("open"); detail.setAttribute("aria-hidden","false");
+    detail.classList.add("open"); detailScrim.classList.add("open");
+    detail.removeAttribute("inert"); detail.setAttribute("aria-hidden","false");
     document.body.classList.add("locked"); detail.scrollTop = 0;
+    var cb=document.getElementById("detailClose"); if(cb) cb.focus({preventScroll:true});
     if (location.hash !== "#product/"+id) location.hash = "product/"+id;
   }
   function closeDetail(useHistory){
     if (!detail.classList.contains("open")) return;
-    detail.classList.remove("open"); detail.setAttribute("aria-hidden","true");
-    document.body.classList.remove("locked"); detailId = null;
+    detail.classList.remove("open"); detailScrim.classList.remove("open");
+    detail.setAttribute("aria-hidden","true"); detail.setAttribute("inert","");
+    if (!drawer.classList.contains("open")) document.body.classList.remove("locked");
+    detailId = null;
     if (useHistory && location.hash.indexOf("#product/")===0) history.back();
   }
   function syncFromHash(){
@@ -927,20 +947,21 @@
     else closeDetail(false);
   }
   window.addEventListener("hashchange", syncFromHash);
+  detailScrim.addEventListener("click", function(){ closeDetail(true); });
   detail.addEventListener("click", function(ev){
     var nav = ev.target.closest ? ev.target.closest("[data-detail-nav]") : null;
-    if (nav){ detailPhoto += Number(nav.getAttribute("data-detail-nav")); renderDetail(); return; }
+    if (nav){ detailPhoto += Number(nav.getAttribute("data-detail-nav")); renderDetail(); var nb=detail.querySelector("[data-detail-nav=\""+nav.getAttribute("data-detail-nav")+"\"]"); if(nb) nb.focus({preventScroll:true}); return; }
     var dot = ev.target.closest ? ev.target.closest("[data-detail-dot]") : null;
-    if (dot){ detailPhoto = Number(dot.getAttribute("data-detail-dot")); renderDetail(); return; }
+    if (dot){ detailPhoto = Number(dot.getAttribute("data-detail-dot")); renderDetail(); var db=detail.querySelector("[data-detail-dot=\""+dot.getAttribute("data-detail-dot")+"\"]"); if(db) db.focus({preventScroll:true}); return; }
     var p = byId(detailId); if (!p) return;
     if (ev.target.closest && ev.target.closest("[data-detail-inc]")){
       if (typeof p.qty==="number" && detailQty >= p.qty) showToast("Only "+p.qty+(p.qty===1?" piece":" pieces")+" left");
       else detailQty++;
-      renderDetail(); return;
+      renderDetail(); var ib=detail.querySelector("[data-detail-inc]"); if(ib) ib.focus({preventScroll:true}); return;
     }
     if (ev.target.closest && ev.target.closest("[data-detail-dec]")){
       if (detailQty>1) detailQty--;
-      renderDetail(); return;
+      renderDetail(); var decb=detail.querySelector("[data-detail-dec]"); if(decb) decb.focus({preventScroll:true}); return;
     }
     if (ev.target.closest && ev.target.closest("[data-detail-add]")){
       if (typeof p.qty==="number" && (cart[p.id]||0)+detailQty > p.qty){
