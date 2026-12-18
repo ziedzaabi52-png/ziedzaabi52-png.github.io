@@ -1788,7 +1788,6 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     <div class="total-row"><span class="lbl" data-i18n="total">Total</span><span class="amt" id="cartTotal">0 TND</span></div>
     <p class="drawer-note" data-i18n="drawerNote">Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.</p>
     <button class="checkout-btn" id="openCheckout" type="button" data-i18n="checkout">Checkout</button>
-    <button class="copy-btn" id="copyOrder" type="button" disabled data-i18n="copyOrder">Copy order</button>
     <a class="wa-btn" id="waOrder" href="#" target="_blank" rel="noopener" aria-disabled="true"><span class="material-symbols-rounded" aria-hidden="true">chat</span><span data-i18n="sendWa">Send order on WhatsApp</span></a>
     <button class="clear-btn" id="clearCart" type="button" data-i18n="clearList">Clear list</button>
   </div>
@@ -2232,7 +2231,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     var _sum=cartSum(), _del=_sum?5:0;
     if(_cs)_cs.innerHTML=fmtPrice(_sum); if(_cd)_cd.innerHTML=fmtPrice(_del); if(_cdd)_cdd.innerHTML=fmtPrice(0);
     cartTotal.innerHTML = fmtPrice(_sum+_del);
-    copyBtn.disabled = entries.length===0;
+    if(copyBtn) copyBtn.disabled = entries.length===0;
     var waBtn = document.getElementById("waOrder");
     if (waBtn){
       if (entries.length){
@@ -2406,7 +2405,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     lines.push("", "Total: " + cartSum() + " TND", "", "Please confirm availability and delivery. Thanks!");
     return lines.join("\n");
   }
-  copyBtn.addEventListener("click", function(){
+  if(copyBtn) copyBtn.addEventListener("click", function(){
     if (!cartEntries().length) return;
     var text = orderText();
     function done(){ showToast(t("orderCopied")); }
