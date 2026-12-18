@@ -217,7 +217,10 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/vention-oled.jpg"
+   "images/vention-oled.jpg",
+   "images/vention-oled-p1.jpg",
+   "images/vention-oled-p2.jpg",
+   "images/vention-oled-p3.jpg"
   ]
  },
  {
