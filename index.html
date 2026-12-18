@@ -1389,7 +1389,11 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   function applyLang(){
     document.documentElement.lang = LANG;
     document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var n = el.querySelector(".n");
+      el.textContent = t(el.getAttribute("data-i18n"));
+      if (n) el.appendChild(n);
+    });
     document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.getAttribute("data-i18n-ph")); });
     document.querySelectorAll(".lang-drop button").forEach(function(b){
