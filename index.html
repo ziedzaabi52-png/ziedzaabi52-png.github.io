@@ -1890,7 +1890,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     if(lc) lc.textContent = LANG==="ar" ? "عربي" : LANG.toUpperCase();
     try{ if (typeof render === "function") render(); }catch(e){}
     try{ if (typeof renderCart === "function") renderCart(); }catch(e){}
+    var _coKeep=document.querySelector(".co-page.open");
+    if(_coKeep) _coKeep.remove();
     try{ if (typeof detailId !== "undefined" && detailId && typeof renderDetail === "function") renderDetail(); }catch(e){}
+    if(_coKeep){ var _dp=document.getElementById("productPage");
+      if(detailId&&_dp){_dp.appendChild(_coKeep);document.body.classList.add("listing-checkout");}
+      else {var _ft=document.querySelector("main footer"); if(_ft)_ft.parentNode.insertBefore(_coKeep,_ft);} }
     try{
       var co=document.querySelector(".co-page");
       if(co && co.classList.contains("open")){
