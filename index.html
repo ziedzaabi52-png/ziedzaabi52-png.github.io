@@ -1464,6 +1464,13 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .co-mini-item .qb{position:absolute;top:-7px;inset-inline-end:-7px;background:#e11d48;color:#fff;
     min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;font-size:.72rem;font-weight:900;padding:0 5px}
   .co-mini-item .nm{flex:1;font-weight:800;text-transform:uppercase;font-size:.85rem}
+
+  @keyframes cartShake{0%,100%{transform:rotate(0)}15%{transform:rotate(-7deg) scale(1.08)}
+    30%{transform:rotate(6deg) scale(1.1)}45%{transform:rotate(-5deg)}
+    60%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+  .cart-btn.shake{animation:cartShake .65s cubic-bezier(.2,.8,.25,1)}
+  @keyframes countPop{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
+  .cart-btn.shake .count,.cart-btn.shake #cartCount{animation:countPop .65s ease}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0">
 <style>.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}</style>
@@ -2141,6 +2148,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     }).join("");
   }
 
+  function shakeCart(){
+    var b=document.getElementById("openCart");
+    if(!b) return;
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+    setTimeout(function(){ b.classList.remove("shake"); },700);
+  }
   function showToast(msg){
     toast.textContent = msg;
     toast.classList.add("show");
@@ -2206,7 +2219,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     }
     cart[id] = (cart[id]||0) + 1;
     renderCart(); render();
-    showToast(t("addedList",byId(id).name.split(" — ")[0]));
+    shakeCart(); showToast(t("addedList",byId(id).name.split(" — ")[0]));
   });
 
   grid.addEventListener("keydown", function(ev){
@@ -2596,7 +2609,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
         showToast(t("onlyLeft",p.qty)); return;
       }
       cart[p.id] = (cart[p.id]||0) + detailQty;
-      renderCart(); render();
+      renderCart(); render(); shakeCart();
       showToast(t("addedList",p.name.split(" — ")[0]));
       openDrawer();
     }
