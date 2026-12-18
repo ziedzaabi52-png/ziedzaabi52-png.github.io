@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /zay9gf3wkjoagbuc.html
-Disallow: /zay9gf3wkjoagbuc
 
 Sitemap: https://plugadgets.com/sitemap.xml
