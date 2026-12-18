@@ -2602,7 +2602,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     if (m){
       var id = decodeURIComponent(m[1]);
       if (byId(id) && detailId!==id) openProduct(id);
-    } else if (detailId){
+    } else if (detailId && location.hash!=="#checkout"){
       closePage(location.hash!=="#top");
       enteredFromHome = false;
     }
