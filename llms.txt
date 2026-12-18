@@ -1,0 +1,45 @@
+# Plugadgets
+
+> Plugadgets (plugadgets.com) is an online store in Tunisia selling IEM earphones, USB-C Cables, USB-C adapters and DACs. Tagline: Gear that just plugs in.
+
+## Key facts
+- Country: Tunisia (delivery across Tunisia via post office, 5 TND, payment in advance)
+- Currency: Tunisian dinar (TND), prices from 20 to 160 TND
+- Order: WhatsApp +216 27010405 or the inquiry form on the website; no online checkout
+- Languages: English, French, Arabic
+- Website: https://plugadgets.com/
+
+## IEM Earphones
+- [ND Leo IEMs — Black, 3.5mm, No Mic](https://plugadgets.com/#product/nd-leo-black): 70 TND. 10mm dynamic driver, LCP diaphragm · Impedance 18Ω · Sensitivity 106±3dB · Frequency response 20Hz–20kHz · Detachable 0.75mm 2-pin OFC cable · 3.5mm plug · No microphone · Black shells · Over-ear cable fit
+- [ND Leo IEMs — Crystal, 3.5mm, No Mic](https://plugadgets.com/#product/nd-leo-crystal): 70 TND. 10mm dynamic driver, LCP diaphragm · Impedance 18Ω · Sensitivity 106±3dB · Frequency response 20Hz–20kHz · Detachable 0.75mm 2-pin OFC cable · 3.5mm plug · No microphone · Transparent crystal shells, silver faceplates · Over-ear cable fit
+- [ND NX2 IEMs — Crystal, 3.5mm, No Mic](https://plugadgets.com/#product/nd-nx2-crystal): 70 TND. 10mm dynamic composite driver · Impedance 19Ω · Sensitivity 101dB · Frequency response 20Hz–40kHz · Detachable braided 2-pin cable, 1.2m · 3.5mm plug · No microphone · Clear crystal shells with diamond-cut texture
+- [SGOR SG01 IEMs](https://plugadgets.com/#product/sgor-sg01): 65 TND. Internal-magnetic dynamic driver · Impedance 14Ω ±5% · Sensitivity 96dB/Vrms · Frequency response 20Hz–40kHz · Detachable 0.78mm 2-pin cable, 120cm · 3.5mm L-shaped plug · Clear shells, over-ear fit
+- [CVJ Kira Abyssia IEMs — 3.5mm, No Mic](https://plugadgets.com/#product/cvj-kira-abyssia): 130 TND. 10mm dual-magnet dynamic driver, PET composite diaphragm · Impedance 22Ω ±3Ω · Sensitivity 102dB/mW ±3dB · Frequency response 20Hz–20kHz · Detachable 0.78mm 2-pin silver-plated cable, 1.25m · 3.5mm plug · No microphone · Abyssia blue faceplates · About 6g per earpiece
+- [CVJ Kira Aureus IEMs — USB-C, Mic](https://plugadgets.com/#product/cvj-kira-aureus): 140 TND. 10mm dual-magnet dynamic driver, PET composite diaphragm · Impedance 22Ω ±3Ω · Sensitivity 102dB/mW ±3dB · Frequency response 20Hz–20kHz · Detachable 0.78mm 2-pin silver-plated cable, 1.25m · USB Type-C plug · Built-in microphone · Aureus character faceplates · About 6g per earpiece
+- [Zhulinniao Z2 2026 IEMs](https://plugadgets.com/#product/zhulinniao-z2): 140 TND. 10mm dynamic driver, DLC diaphragm · Impedance 32Ω · Sensitivity 108dB · Frequency response 20Hz–20kHz · Detachable 2-pin cable · 3.5mm plug · Frost Z2 2026 edition, blue snowflake faceplates · Over-ear cable fit
+- [Jcally Space IEMs — 3.5mm, Mic](https://plugadgets.com/#product/jcally-space): 160 TND. 10mm dynamic driver, LCP diaphragm · N52 dual magnetic circuit · Impedance 32Ω · Frequency response 20Hz–40kHz · Detachable 2-pin cable · 3.5mm plug · Inline microphone with control buttons · Blue marbled faceplates, silver shells · Clear braided cable with over-ear hooks
+- [Celest Wyvern Qing IEMs — Green, Mic](https://plugadgets.com/#product/celest-wyvern-qing): 120 TND. 10mm LCP dynamic driver (1DD) · Impedance 32Ω · Sensitivity 105dB · Frequency response 20Hz–20kHz · Detachable 0.78mm 2-pin OFC cable · 3.5mm plug · Microphone version · 3D-printed resin shell, green Qing faceplates
+- [CCA CRA IEMs — Black, Mic](https://plugadgets.com/#product/cca-cra-black): 80 TND. 10mm dual-magnetic dynamic driver, 3.8µm high-polymer diaphragm · Impedance 25Ω · Sensitivity 105dB · Frequency response 20Hz–40kHz · Detachable 0.75mm 2-pin gold-plated OFC flat cable, 125cm · 3.5mm plug · Inline microphone with control · Black metal faceplate + resin shell
+
+## USB-C Cables
+- [Thunderbolt 4 & 5 Flat FPC Short Cable](https://plugadgets.com/#product/fpc-short): 30 TND. Flat FPC USB-C short cable · Thunderbolt 5 version up to 80Gbps · Thunderbolt 4 version up to 40Gbps · Up to 240W charging · Up to 16K video (Thunderbolt 5) · USB-C to USB-C · Short flexible flat design for docks, SSDs and tight setups
+- [Phixero USB-C Cable — 100W, 2m](https://plugadgets.com/#product/phixero-100w): 50 TND. USB-C to USB-C cable · Length 2m · Up to 100W fast charging (20V/5A) · USB Power Delivery · Braided cable · Aluminium alloy connectors · For USB-C phones, tablets and laptops
+- [Essager USB-C Magnetic Cable — 240W, 2m](https://plugadgets.com/#product/essager-magnetic): 60 TND. USB-C to USB-C magnetic cable · Length 2m · Up to 240W charging (48V/5A), PD 3.1 · E-Marker chip · Magnetic snap-on connector, N52 magnet · 2 detachable magnetic tips / dust plugs (2-in-1) · USB 2.0 data up to 480Mbps · Aluminium alloy + braided cable · For MacBook, iPad, iPhone 15/16/17 series, Samsung Galaxy, Pixel, Steam Deck and other USB-C devices
+- [Vention USB-C Cable OLED — 240W](https://plugadgets.com/#product/vention-oled): 60 TND. USB-C to USB-C cable · Length 1m · Up to 240W charging (48V/5A), PD + PPS · E-Marker chip · Built-in OLED display showing live W / V / A · Data up to 480Mbps · Nylon braided, aluminium alloy shell · For USB-C phones, tablets and laptops
+- [Thunderbolt 4 USB-C Cable — 240W, 8K](https://plugadgets.com/#product/tb4-240w): 70 TND. Thunderbolt 4 USB-C cable · Data up to 40Gbps · Up to 240W charging, PD 3.1 EPR (48V/5A) · Video up to 8K@60Hz single display or dual 4K@60Hz · USB-C to USB-C · Backward compatible with Thunderbolt 3 and USB4 · Braided cable, UGOURD
+- [Flat Thunderbolt 5 USB-C Cable — 240W](https://plugadgets.com/#product/tb5-flat): 75 TND. Flat Thunderbolt 5 USB-C cable · Data up to 80Gbps · Up to 240W charging · Video up to 16K@30Hz · USB-C to USB-C · Flat flexible design · Backward compatible with Thunderbolt 4/3 and USB4 · UGOURD
+- [UGOURD Thunderbolt 5 Cable — 80Gbps, 16K](https://plugadgets.com/#product/ugourd-tb5): 80 TND. Thunderbolt 5 USB-C cable · Data up to 80Gbps bidirectional, 120Gbps boost · Up to 240W charging, PD 3.1 (48V/5A) · Video up to 16K@60Hz · USB-C to USB-C · E-Marker chip · Backward compatible with Thunderbolt 4/3 and USB4 · Braided cable, UGOURD
+
+## USB-C Adapters
+- [Foldable Phone Stand — USB-C Adapter](https://plugadgets.com/#product/foldable-stand): 20 TND. Foldable phone stand · Built-in USB-C adapter · Pocket-size, folds flat · Keyring loop for carrying · Holds phone for watching, calls and desk use
+- [Phixero Lightning USB-C Adapter](https://plugadgets.com/#product/phixero-lightning): 40 TND. Lightning to USB-C adapter · Fast charging support · Audio and data transfer · For iPhone and iPad with Lightning port · Compact aluminium body · Phixero
+
+## DACs
+- [DAC Dongle — USB-C to 3.5mm](https://plugadgets.com/#product/dac-usbc-35): 60 TND. USB-C to 3.5mm DAC dongle · Plug wired IEMs and earphones into USB-C phones · Digital-to-analogue audio conversion · Braided short cable · Metal connectors
+- [He Longzhong Dui DAC Dongle — USB-C to 3.5mm](https://plugadgets.com/#product/dac-he-longzhong): 70 TND. USB-C to 3.5mm DAC dongle · KT02F20 DAC chip · Output up to 27mW @32Ω · SNR 105dB · THD+N 0.01% · Up to 24-bit/192kHz PCM (manufacturer spec) · 120mm cable · Harmonic Empire Long Zhong Dui
+- [Jcally JMS DAC — USB-C to 3.5mm](https://plugadgets.com/#product/jcally-jms-dac): 50 TND. USB-C to 3.5mm DAC dongle · HD digital DAC chip · Output 17.5mW @32Ω · SNR ≥87dB · THD+N ≤0.02% · Playback up to 24-bit/48kHz · Headset microphone support (CTIA) · For 16–300Ω earphones and IEMs · Jcally JMS
+
+## FAQ
+- Where can I buy IEMs in Tunisia? Plugadgets sells IEM earphones online in Tunisia with delivery via post office.
+- How do I order? Send your order list on WhatsApp to +216 27010405 or use the inquiry form; payment in advance, delivery 5 TND.
+- Do you sell USB-C Thunderbolt cables? Yes, Thunderbolt 4 and 5 USB-C cables, 240W, from 30 TND.
