@@ -248,7 +248,9 @@
   "stock": true,
   "qty": 2,
   "imgs": [
-   "images/tb5-flat.jpg"
+   "images/tb5-flat.jpg",
+   "images/tb5-flat-p1.jpg",
+   "images/tb5-flat-p2.jpg"
   ]
  },
  {
