@@ -1511,6 +1511,27 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .co-dialog button{flex:1;border:0;border-radius:13px;padding:14px;font-weight:900;cursor:pointer;font:inherit}
   .co-dialog .yes{background:linear-gradient(135deg,#c6f04a,#7fae12);color:#16210a}
   .co-dialog .no{background:var(--surface2,#eee);color:var(--ink)}
+
+  .co-dialog{text-align:start;max-width:480px;padding:0;overflow:hidden}
+  .co-dialog .head{background:linear-gradient(135deg,#1c2410,#3d5a08);color:#fff;padding:22px 24px;
+    display:flex;align-items:center;gap:14px}
+  .co-dialog .head .ic{width:52px;height:52px;margin:0;flex:none}
+  .co-dialog .head h3{margin:0;color:#fff}
+  .co-dialog .body{padding:18px 24px 24px;max-height:62vh;overflow-y:auto}
+  .co-line{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .co-line .thumb{position:relative;flex:none}
+  .co-line img{width:54px;height:54px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#fff}
+  .co-line .qb{position:absolute;top:-7px;inset-inline-end:-7px;background:#e11d48;color:#fff;min-width:20px;
+    height:20px;border-radius:999px;display:grid;place-items:center;font-size:.72rem;font-weight:900;padding:0 5px}
+  .co-line .nm{flex:1;font-weight:800;line-height:1.3;font-size:.92rem}
+  .co-line .pr{font-weight:950;white-space:nowrap}
+  .co-totals{background:var(--surface2,#f3f5ec);border-radius:14px;padding:13px 16px;margin:14px 0}
+  .co-totals .r{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+  .co-totals .r.big{color:var(--ink);font-weight:950;font-size:1.08rem;border-top:1px solid var(--line);
+    margin-top:7px;padding-top:10px}
+  .co-cust{display:flex;gap:11px;align-items:flex-start;color:var(--muted);line-height:1.5;font-size:.92rem}
+  .co-cust .material-symbols-rounded{color:#7fae12}
+  .co-dialog .row{padding:0 24px 24px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0">
 <style>.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}</style>
@@ -1740,9 +1761,9 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 
 <div class="co-modal" id="coModal" role="dialog" aria-modal="true">
   <div class="co-dialog">
-    <div class="ic"><span class="material-symbols-rounded" id="coModalIcon">shopping_bag</span></div>
-    <h3 id="coModalTitle">Confirm your order?</h3>
-    <p id="coModalText"></p>
+    <div class="head"><div class="ic"><span class="material-symbols-rounded" id="coModalIcon">shopping_bag</span></div>
+    <h3 id="coModalTitle">Confirm your order?</h3></div>
+    <div class="body" id="coModalText"></div>
     <div class="row"><button type="button" class="no" id="coModalNo">Cancel</button>
     <button type="button" class="yes" id="coModalYes">Yes, confirm</button></div>
   </div>
@@ -2456,9 +2477,15 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       var modal=document.getElementById("coModal");
       document.getElementById("coModalIcon").textContent="shopping_bag";
       document.getElementById("coModalTitle").textContent=t("confirmOrder")+"?";
-      document.getElementById("coModalText").textContent=
-        cartEntries().map(function(e){return "• "+e.product.name+" × "+e.qty+" — "+(e.product.price*e.qty)+" TND";}).join("\n")+
-        "\n"+t("deliveryLbl")+": 5 TND\n"+t("total")+": "+(cartSum()+5)+" TND\n\n"+name+" · "+phone+"\n"+addr;
+      document.getElementById("coModalText").innerHTML=
+        cartEntries().map(function(e){var p=e.product;
+          return '<div class="co-line"><span class="thumb">'+((p.imgs&&p.imgs[0])?'<img src="'+p.imgs[0]+'" alt="">':'')+
+          '<span class="qb">'+e.qty+'</span></span><span class="nm">'+esc(p.name)+'</span>'+
+          '<span class="pr">'+fmtPrice(p.price*e.qty)+'</span></div>';}).join("")+
+        '<div class="co-totals"><div class="r"><span>'+t("subtotal")+'</span><span>'+fmtPrice(cartSum())+'</span></div>'+
+        '<div class="r"><span>'+t("deliveryLbl")+'</span><span>'+fmtPrice(5)+'</span></div>'+
+        '<div class="r big"><span>'+t("total")+'</span><span>'+fmtPrice(cartSum()+5)+'</span></div></div>'+
+        '<div class="co-cust"><span class="material-symbols-rounded">person_pin_circle</span><span><b>'+esc(name)+'</b> · '+esc(phone)+'<br>'+esc(addr)+'</span></div>';
       document.getElementById("coModalNo").style.display="";
       document.getElementById("coModalNo").textContent="✕";
       document.getElementById("coModalYes").textContent="✓ "+t("confirmOrder");
@@ -2484,7 +2511,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
         var modal2=document.getElementById("coModal");
         document.getElementById("coModalIcon").textContent="check_circle";
         document.getElementById("coModalTitle").textContent=t("orderSent");
-        document.getElementById("coModalText").textContent=orderNo+"\n"+t("total")+": "+(cartSum()+5)+" TND";
+        document.getElementById("coModalText").innerHTML='<div class="co-totals"><div class="r big"><span>'+orderNo+'</span><span>'+fmtPrice(cartSum()+5)+'</span></div></div>';
         document.getElementById("coModalNo").style.display="none";
         document.getElementById("coModalYes").textContent="OK";
         document.getElementById("coModalYes").onclick=function(){ modal2.classList.remove("open"); };
