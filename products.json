@@ -233,7 +233,9 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/tb4-240w.jpg"
+   "images/tb4-240w.jpg",
+   "images/tb4-240w-white1.jpg",
+   "images/tb4-240w-white2.jpg"
   ]
  },
  {
