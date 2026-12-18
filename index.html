@@ -2489,7 +2489,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     if(!document.body.classList.contains("listing-checkout"))
       document.body.classList.add("checkout-open");
     if(location.hash!=="#checkout") location.hash="checkout";
-    window.scrollTo(0,0);
+    setTimeout(function(){ coOverlay.scrollIntoView({behavior:"smooth",block:"start"}); },60);
   }
   function closeCheckout(){
     coOverlay.classList.remove("open");
