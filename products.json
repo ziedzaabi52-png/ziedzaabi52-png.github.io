@@ -153,7 +153,9 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/cca-cra-black.jpg"
+   "images/cca-cra-black.jpg",
+   "images/cca-cra-black-p1.jpg",
+   "images/cca-cra-black-p2.jpg"
   ]
  },
  {
