@@ -636,7 +636,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}
 try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
 window.scrollTo(0,0);
@@ -671,7 +671,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     -webkit-font-smoothing:antialiased;
   }
@@ -722,7 +722,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .cart-count{
     background:var(--volt-ink);color:var(--volt);border-radius:999px;
     min-width:22px;height:22px;display:grid;place-items:center;
-    font-family:"Plus Jakarta Sans",sans-serif;font-size:.78rem;padding:0 6px;
+    font-family:"Space Grotesk","Inter",sans-serif;font-size:.78rem;padding:0 6px;
   }
 
   /* ---------- Hero / brand lockup ---------- */
@@ -771,7 +771,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   html[data-theme="dark"] .hero h1 .grad{background-image:linear-gradient(100deg,var(--volt) 10%,#3ecbb5 55%,var(--volt) 90%)}
   .sub-logo{
     display:flex;align-items:center;gap:14px;margin:2px 0 0;
-    font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(.62rem,2.4vw,.82rem);
+    font-family:"Space Grotesk","Inter",sans-serif;font-size:clamp(.62rem,2.4vw,.82rem);
     font-weight:600;letter-spacing:.34em;text-indent:.34em;color:var(--muted);
     text-transform:uppercase;white-space:nowrap;
   }
@@ -781,7 +781,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   }
   .sub-logo::after{background:linear-gradient(90deg,var(--muted),transparent)}
   .hero-locale{
-    margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:.68rem;font-weight:500;
+    margin:0;font-family:"Space Grotesk","Inter",sans-serif;font-size:.68rem;font-weight:500;
     letter-spacing:.26em;text-indent:.26em;color:var(--muted);opacity:.75;text-transform:uppercase;
   }
 
@@ -795,7 +795,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   }
   .tab:hover{border-color:var(--muted)}
   .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .tab .n{font-family:"Plus Jakarta Sans",sans-serif;font-size:.76rem;opacity:.65;margin-left:6px}
+  .tab .n{font-family:"Space Grotesk","Inter",sans-serif;font-size:.76rem;opacity:.65;margin-left:6px}
   .tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;max-width:680px;margin-inline:auto}
   .search{position:relative;flex:1 1 220px;max-width:420px}
   .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
@@ -834,7 +834,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .tile.adapters{background:var(--teal-bg);color:var(--teal)}
   .tile.dacs{background:var(--purple-bg);color:var(--purple)}
   .tile .cat{
-    position:absolute;top:11px;left:11px;font-family:"Plus Jakarta Sans",sans-serif;
+    position:absolute;top:11px;left:11px;font-family:"Space Grotesk","Inter",sans-serif;
     font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
     background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;
   }
@@ -852,7 +852,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   @media (max-width:480px){
     .card-foot{min-height:102px}
   }
-  .price{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:1.14rem;white-space:nowrap}
+  .price{font-family:"Space Grotesk","Inter",sans-serif;font-weight:600;font-size:1.14rem;white-space:nowrap}
   .price small{font-size:.72rem;color:var(--muted);font-weight:500}
   .add{
     border:0;border-radius:11px;background:var(--ink);color:var(--bg);
@@ -932,7 +932,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.45;font-size:.95rem}
   .steps .num{
     flex:none;width:27px;height:27px;border-radius:50%;background:var(--volt);color:var(--volt-ink);
-    display:grid;place-items:center;font-family:"Plus Jakarta Sans",sans-serif;font-size:.8rem;font-weight:600;
+    display:grid;place-items:center;font-family:"Space Grotesk","Inter",sans-serif;font-size:.8rem;font-weight:600;
   }
   footer{position:relative;z-index:1;padding:30px 0 42px;color:var(--muted);font-size:.88rem;line-height:1.6}
   footer .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
@@ -962,13 +962,13 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .line-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:flex-start}
   .line-item .info{flex:1;min-width:0}
   .line-item .name{font-weight:700;font-size:.94rem;line-height:1.35}
-  .line-item .unit{color:var(--muted);font-size:.82rem;font-family:"Plus Jakarta Sans",sans-serif;margin-top:3px}
+  .line-item .unit{color:var(--muted);font-size:.82rem;font-family:"Space Grotesk","Inter",sans-serif;margin-top:3px}
   .qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:9px}
   .qty button{
     width:34px;height:34px;border:0;border-radius:50%;background:var(--surface2);color:var(--ink);
     font-size:1rem;font-weight:800;display:grid;place-items:center;
   }
-  .qty .q{min-width:28px;text-align:center;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:.9rem}
+  .qty .q{min-width:28px;text-align:center;font-family:"Space Grotesk","Inter",sans-serif;font-weight:600;font-size:.9rem}
   .line-actions{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
   .line-actions .qty{margin-top:0}
   .drawer-undo{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
@@ -976,13 +976,13 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     font-size:.82rem;padding:7px 12px 7px 9px;min-height:40px}
   .drawer-undo:hover{color:var(--ink);background:var(--surface2)}
   .drawer-undo .material-symbols-rounded{font-size:19px}
-  .line-total{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;white-space:nowrap;padding-top:2px}
+  .line-total{font-family:"Space Grotesk","Inter",sans-serif;font-weight:600;white-space:nowrap;padding-top:2px}
   .drawer-empty{text-align:center;color:var(--muted);padding:48px 10px;line-height:1.6}
   .drawer-empty strong{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:5px}
   .drawer-foot{border-top:1px solid var(--line);padding:18px 20px 20px}
   .total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
   .total-row .lbl{font-weight:700}
-  .total-row .amt{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.35rem;font-weight:600}
+  .total-row .amt{font-family:"Space Grotesk","Inter",sans-serif;font-size:1.35rem;font-weight:600}
   .drawer-note{color:var(--muted);font-size:.85rem;line-height:1.55;margin:0 0 14px}
   .copy-btn{
     width:100%;border:0;border-radius:13px;background:var(--volt);color:var(--volt-ink);
@@ -1035,9 +1035,9 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .thumbs button img{width:100%;height:100%;object-fit:contain;display:block}
   .thumbs button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--volt)}
   .detail-info h1{margin:8px 0 8px;font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.14;letter-spacing:-.02em;font-weight:900}
-  .detail-cat{font-family:"Plus Jakarta Sans",sans-serif;font-size:.72rem;font-weight:600;
+  .detail-cat{font-family:"Space Grotesk","Inter",sans-serif;font-size:.72rem;font-weight:600;
     letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .detail-price{font-family:"Plus Jakarta Sans",sans-serif;font-size:2rem;font-weight:600;margin:16px 0 4px}
+  .detail-price{font-family:"Space Grotesk","Inter",sans-serif;font-size:2rem;font-weight:600;margin:16px 0 4px}
   .detail-price small{font-size:.9rem;color:var(--muted)}
   .highlights{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
   .highlights li{display:flex;gap:9px;align-items:flex-start;line-height:1.5;color:var(--ink);font-size:.97rem}
@@ -1071,7 +1071,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       margin:26px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));
       background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);
       -webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-    .detail-foot-price{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:1.08rem;white-space:nowrap}
+    .detail-foot-price{font-family:"Space Grotesk","Inter",sans-serif;font-weight:600;font-size:1.08rem;white-space:nowrap}
     .detail-foot-price small{color:var(--muted);font-size:.75rem}
     .detail-foot .detail-add{min-height:50px;padding:12px 10px;font-size:.92rem}
     .detail-foot .wa-btn{width:auto;flex:none;min-height:50px;padding:12px 14px;font-size:.92rem}
@@ -1210,10 +1210,10 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   @media (max-width:560px){.grid.list-view .tile{width:104px;min-height:104px}}
 
   html[lang="ar"] body, html[lang="ar"] button, html[lang="ar"] input, html[lang="ar"] select, html[lang="ar"] textarea{
-    font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif;
+    font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
   }
   html[lang="ar"] .price, html[lang="ar"] .detail-price, html[lang="ar"] .detail-foot-price{
-    font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif;
+    font-family:"IBM Plex Sans Arabic","Space Grotesk","Inter",sans-serif;
   }
 
   .grid.list-view .pieces-overlay{font-size:.65rem;padding:3px 7px;max-width:calc(100% - 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;top:7px}
@@ -1553,10 +1553,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 
   .drawer-sum{padding:2px 0 8px}
   .drawer-sum .r{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted);font-weight:600}
-  .drawer-sum .r .v{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink)}
+  .drawer-sum .r .v{font-family:"Space Grotesk","Inter",sans-serif;color:var(--ink)}
   .drawer-sum .r.disc .v{color:#e11d48}
 
   .hero-logo,.hero h1,.logo{font-family:"Archivo",system-ui,sans-serif}
+
+  h2,h3,.price,.detail-price,.total-row .amt,.cat-head h2{font-family:"Space Grotesk","Inter",sans-serif;letter-spacing:-.01em}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0">
 <style>.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}</style>
