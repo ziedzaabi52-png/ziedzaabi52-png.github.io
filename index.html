@@ -1248,6 +1248,23 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     .grid.list-view .card h2{font-size:1rem}
     .grid.list-view .card-spec{font-size:.8rem;-webkit-line-clamp:2}
   }
+
+  .inq-status{font-size:1rem}
+  .inq-status.ok{color:#128a4c;background:rgba(47,191,113,.14);border:1px solid rgba(47,191,113,.45);
+    border-radius:14px;padding:14px 16px}
+  .inq-status.err{color:#d92d20;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);
+    border-radius:14px;padding:14px 16px}
+  .inq-success{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+    padding:20px;background:rgba(10,14,6,.55);backdrop-filter:blur(4px)}
+  .inq-success.open{display:flex}
+  .inq-success-box{background:var(--surface,#fff);color:var(--ink);border-radius:24px;padding:32px 28px;
+    max-width:380px;width:100%;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);
+    animation:screenIn .3s cubic-bezier(.2,.8,.25,1)}
+  .inq-success-box .big-ico{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;
+    display:grid;place-items:center;background:linear-gradient(135deg,#c6f04a,#7fae12);color:#16210a}
+  .inq-success-box .big-ico .material-symbols-rounded{font-size:40px}
+  .inq-success-box h3{margin:0 0 8px;font-size:1.3rem}
+  .inq-success-box p{margin:0 0 20px;color:var(--muted);line-height:1.55}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0">
 <style>.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}</style>
@@ -1393,6 +1410,14 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="inq-success" id="inqSuccess" role="dialog" aria-modal="true">
+  <div class="inq-success-box">
+    <div class="big-ico"><span class="material-symbols-rounded" aria-hidden="true">check</span></div>
+    <h3 id="inqSuccessTitle">Inquiry sent!</h3>
+    <p id="inqSuccessText">The seller will contact you soon.</p>
+    <button class="add" type="button" id="inqSuccessOk" style="width:100%">OK</button>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -2399,14 +2424,19 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
         phone=document.getElementById(pre+"Phone").value.trim(),
         message=document.getElementById(pre+"Msg").value.trim(),
         status=document.getElementById(pre+"Status");
-    if(!name||!phone||!message){ status.textContent=inqMsg("fill"); return; }
-    status.textContent=inqMsg("sending");
+    if(!name||!phone||!message){ status.className="inq-status err"; status.textContent=inqMsg("fill"); return; }
+    status.className="inq-status"; status.textContent=inqMsg("sending");
     fetch(INQUIRY_API+"/inquiry",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({name:name,phone:phone,message:message,product:product||""})})
     .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
-    .then(function(){ status.textContent=inqMsg("sent");
-      document.getElementById(pre+"Msg").value=""; })
-    .catch(function(){ status.textContent=inqMsg("fail"); });
+    .then(function(){ status.className="inq-status ok"; status.textContent=inqMsg("sent");
+      document.getElementById(pre+"Msg").value="";
+      document.getElementById("inqModal").classList.remove("open");
+      var parts=inqMsg("sent").replace("✅ ","").split(/[!！]/);
+      document.getElementById("inqSuccessTitle").textContent=(parts[0]||"")+"!";
+      document.getElementById("inqSuccessText").textContent=(parts[1]||"").trim();
+      document.getElementById("inqSuccess").classList.add("open"); })
+    .catch(function(){ status.className="inq-status err"; status.textContent=inqMsg("fail"); });
   }
   document.getElementById("inqForm").addEventListener("submit",function(e){e.preventDefault();sendInquiry("inq","");});
   document.getElementById("inqForm2").addEventListener("submit",function(e){e.preventDefault();sendInquiry("inq2",inqProductName);});
@@ -2418,6 +2448,10 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   });
   document.getElementById("inqClose").addEventListener("click",function(){
     document.getElementById("inqModal").classList.remove("open"); });
+  document.getElementById("inqSuccessOk").addEventListener("click",function(){
+    document.getElementById("inqSuccess").classList.remove("open"); });
+  document.getElementById("inqSuccess").addEventListener("click",function(e){
+    if(e.target===this) this.classList.remove("open"); });
   document.getElementById("inqModal").addEventListener("click",function(e){
     if(e.target===this) this.classList.remove("open"); });
 </script>
