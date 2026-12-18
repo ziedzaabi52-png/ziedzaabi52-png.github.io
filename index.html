@@ -1891,6 +1891,16 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     try{ if (typeof render === "function") render(); }catch(e){}
     try{ if (typeof renderCart === "function") renderCart(); }catch(e){}
     try{ if (typeof detailId !== "undefined" && detailId && typeof renderDetail === "function") renderDetail(); }catch(e){}
+    try{
+      var co=document.querySelector(".co-page");
+      if(co && co.classList.contains("open")){
+        if(detailId){ var dp=document.getElementById("productPage"); if(dp) dp.appendChild(co); document.body.classList.add("listing-checkout"); }
+        co.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
+        co.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
+        var cb=document.getElementById("coContinue"); if(cb) cb.innerHTML=t("continueBtn")+" ›";
+        if(typeof renderCheckout==="function") renderCheckout();
+      }
+    }catch(e){}
   }
   document.querySelectorAll(".lang-drop button").forEach(function(b){
     b.addEventListener("click", function(){
