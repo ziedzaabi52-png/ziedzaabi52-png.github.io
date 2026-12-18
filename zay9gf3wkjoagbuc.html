@@ -220,6 +220,17 @@
     display:flex;flex-direction:column;align-items:center;gap:3px}
   .nav-btn .ico{font-size:22px;line-height:1}
   .nav-btn.active{color:var(--volt)}
+
+  .inq-card2{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+  .inq-card2.unread{border-left:5px solid var(--green)}
+  .inq-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .inq-name{font-weight:900;font-size:1.05rem}
+  .inq-date{color:var(--muted);font-size:.82rem}
+  .inq-prod{color:var(--muted);font-size:.88rem;margin-top:2px}
+  .inq-msg{margin:10px 0;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .inq-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .inq-actions a,.inq-actions button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-size:.9rem}
+  .nav-badge{background:#e11d48;color:#fff;border-radius:999px;padding:0 7px;font-size:.75rem;font-weight:900;margin-left:4px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0">
 <style>.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}</style>
@@ -320,6 +331,14 @@
     </div>
   </section>
 
+
+  <!-- ============ MESSAGES ============ -->
+  <section class="screen" id="screen-messages">
+    <h1 class="screen-title">Messages</h1>
+    <p class="screen-sub">Inquiries customers sent from plugadgets.com, newest first.</p>
+    <div id="msgBody"><div class="empty"><strong>Loading…</strong></div></div>
+    <button class="btn ghost" onclick="loadMessages()">↻ Refresh messages</button>
+  </section>
   <!-- ============ SETTINGS ============ -->
   <section class="screen" id="screen-settings">
     <h1 class="screen-title">Settings</h1>
@@ -358,6 +377,7 @@
     <button class="nav-btn" data-screen="dashboard" onclick="showScreen('dashboard')"><span class="ico">📊</span>Dashboard</button>
     <button class="nav-btn" data-screen="listings" onclick="showScreen('listings')"><span class="ico">🛍️</span>Listings</button>
     <button class="nav-btn" data-screen="edit" onclick="openAdd()"><span class="ico">➕</span>Add</button>
+    <button class="nav-btn" data-screen="messages" onclick="showScreen('messages')"><span class="ico">✉️</span>Messages<span class="nav-badge" id="msgBadge" hidden></span></button>
     <button class="nav-btn" data-screen="settings" onclick="showScreen('settings')"><span class="ico">⚙️</span>Settings</button>
   </div>
 </nav>
@@ -419,6 +439,7 @@ function showScreen(name){
   window.scrollTo(0, 0);
   if (name === "dashboard") renderDashboard();
   if (name === "listings") renderListings();
+  if (name === "messages") loadMessages();
 }
 
 /* ---------- Load ---------- */
@@ -888,6 +909,49 @@ load();
   });
   sync();
 })();
+
+/* ---------- Messages (inquiries) ---------- */
+const INQUIRY_API = "https://plugadgets-inquiries.ziedzaabi52.workers.dev";
+function escHtml(x){return String(x||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadMessages(){
+  const body=$("msgBody"); const token=(localStorage.getItem("gh_token")||"").trim();
+  if(!token){ body.innerHTML='<div class="empty"><strong>Save your GitHub token first</strong>Messages are protected by the same token as publishing. Go to Settings, save it, then come back.</div>'; return; }
+  body.innerHTML='<div class="empty"><strong>Loading messages…</strong></div>';
+  try{
+    const r=await fetch(INQUIRY_API+"/messages",{headers:{Authorization:"Bearer "+token}});
+    if(!r.ok) throw new Error(r.status===401?"token not accepted":"error "+r.status);
+    const data=await r.json(); const msgs=data.messages||[];
+    const unread=msgs.filter(m=>!m.read).length;
+    const badge=$("msgBadge"); badge.hidden=!unread; badge.textContent=unread;
+    if(!msgs.length){ body.innerHTML='<div class="empty"><strong>No messages yet</strong>When a customer sends an inquiry on plugadgets.com, it appears here.</div>'; return; }
+    body.innerHTML=msgs.map(m=>{
+      const d=new Date(m.at).toLocaleString();
+      const phone=String(m.phone||"").replace(/[^+0-9]/g,"");
+      const wa=phone.replace(/^\+/,"");
+      return '<div class="inq-card2'+(m.read?"":" unread")+'">'
+        +'<div class="inq-head"><span class="inq-name">'+escHtml(m.name)+'</span><span class="inq-date">'+escHtml(d)+'</span></div>'
+        +(m.product?'<div class="inq-prod">About: '+escHtml(m.product)+'</div>':"")
+        +'<div class="inq-msg">'+escHtml(m.message)+'</div>'
+        +'<div class="inq-actions">'
+        +'<a href="tel:'+escHtml(phone)+'">📞 '+escHtml(m.phone)+'</a>'
+        +'<a target="_blank" rel="noopener" href="https://wa.me/'+escHtml(wa)+'">WhatsApp</a>'
+        +(m.read?"":'<button onclick="markRead(\''+m.id+'\')">Mark read</button>')
+        +'<button onclick="deleteMessage(\''+m.id+'\')">🗑 Delete</button>'
+        +'</div></div>';
+    }).join("");
+  }catch(e){ body.innerHTML='<div class="empty"><strong>Couldn\'t load messages</strong>'+escHtml(e.message)+'</div>'; }
+}
+async function markRead(id){
+  const token=(localStorage.getItem("gh_token")||"").trim();
+  await fetch(INQUIRY_API+"/messages?id="+encodeURIComponent(id),{method:"POST",headers:{Authorization:"Bearer "+token}});
+  loadMessages();
+}
+async function deleteMessage(id){
+  if(!confirm("Delete this message?")) return;
+  const token=(localStorage.getItem("gh_token")||"").trim();
+  await fetch(INQUIRY_API+"/messages?id="+encodeURIComponent(id),{method:"DELETE",headers:{Authorization:"Bearer "+token}});
+  loadMessages();
+}
 </script>
 </body>
 </html>
