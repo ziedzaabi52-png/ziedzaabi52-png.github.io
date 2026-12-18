@@ -290,6 +290,11 @@
         <input id="f-price" type="number" inputmode="decimal" min="0" step="1" placeholder="70">
       </div>
       <div class="field">
+        <label for="f-oldprice">Old price (TND)</label>
+        <input id="f-oldprice" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 90">
+        <div class="hint">Optional. If higher than the price, the shop card shows it struck through next to the new price.</div>
+      </div>
+      <div class="field">
         <label for="f-qty">Pieces left</label>
         <input id="f-qty" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 5">
         <div class="hint">How many you have. Leave empty if you don't want to show a number on the shop.</div>
@@ -449,6 +454,7 @@ function normalize(list){
     cat: CAT_LABEL[p.cat] ? p.cat : "iems",
     name: p.name || "",
     price: Number(p.price) || 0,
+    oldPrice: (typeof p.oldPrice === "number" && isFinite(p.oldPrice) && p.oldPrice > 0) ? p.oldPrice : null,
     spec: p.spec || "",
     stock: p.stock !== false,
     qty: (typeof p.qty === "number" && isFinite(p.qty)) ? Math.max(0, Math.floor(p.qty)) : null,
@@ -640,6 +646,7 @@ function openAdd(){
   $("editSub").textContent = "Fill this in, press Save, then Publish.";
   $("f-name").value = "";
   $("f-price").value = "";
+  $("f-oldprice").value = "";
   $("f-qty").value = "";
   $("f-cat").value = "iems";
   $("f-spec").value = "";
@@ -658,6 +665,7 @@ function openEdit(id){
   $("editSub").textContent = "Change what you need, press Save, then Publish.";
   $("f-name").value = p.name;
   $("f-price").value = p.price;
+  $("f-oldprice").value = (typeof p.oldPrice === "number" && p.oldPrice) ? p.oldPrice : "";
   $("f-qty").value = hasQty(p) ? p.qty : "";
   $("f-cat").value = p.cat;
   $("f-spec").value = p.spec;
@@ -676,10 +684,18 @@ function saveEdit(){
     qty = Math.floor(Number(qtyRaw));
     if (!isFinite(qty) || qty < 0){ msg("⚠️ Pieces left must be 0 or more — or leave it empty.", "err"); $("f-qty").focus(); return; }
   }
+  const oldRaw = $("f-oldprice").value.trim();
+  let oldPrice = null;
+  if (oldRaw !== ""){
+    oldPrice = Number(oldRaw);
+    if (!isFinite(oldPrice) || oldPrice < 0){ msg("⚠️ Old price must be a number — or leave it empty.", "err"); $("f-oldprice").focus(); return; }
+    if (oldPrice <= price) oldPrice = null;
+  }
   const data = {
     cat: $("f-cat").value,
     name: name,
     price: price,
+    oldPrice: oldPrice,
     spec: $("f-spec").value.trim(),
     stock: $("f-stock").checked,
     qty: qty,
