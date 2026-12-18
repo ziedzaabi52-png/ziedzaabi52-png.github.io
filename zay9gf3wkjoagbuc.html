@@ -1031,6 +1031,28 @@ async function deleteMessage(id){
   await fetch(INQUIRY_API+"/messages?id="+encodeURIComponent(id),{method:"DELETE",headers:{Authorization:"Bearer "+token}});
   loadMessages();
 }
+let lastUnread=null;
+async function pollMsgBadge(){
+  const token=(localStorage.getItem("gh_token")||"").trim();
+  if(!token||document.hidden) return;
+  try{
+    const r=await fetch(INQUIRY_API+"/messages",{headers:{Authorization:"Bearer "+token}});
+    if(!r.ok) return;
+    const data=await r.json();
+    const unread=(data.messages||[]).filter(m=>!m.read).length;
+    const badge=$("msgBadge");
+    badge.hidden=!unread; badge.textContent=unread;
+    if(lastUnread!==null && unread>lastUnread){
+      badge.animate([{transform:"scale(1)"},{transform:"scale(1.7)"},{transform:"scale(1)"}],{duration:600,iterations:3});
+      if(typeof toast==="function") toast("New message/order received!");
+    }
+    lastUnread=unread;
+  }catch(e){}
+}
+pollMsgBadge();
+setInterval(pollMsgBadge,20000);
+document.addEventListener("visibilitychange",pollMsgBadge);
+window.addEventListener("focus",pollMsgBadge);
 </script>
 </body>
 </html>
