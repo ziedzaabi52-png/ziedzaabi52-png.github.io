@@ -276,7 +276,10 @@
   "stock": true,
   "qty": 4,
   "imgs": [
-   "images/phixero-lightning.jpg"
+   "images/phixero-lightning.jpg",
+   "images/phixero-lightning-p1.jpg",
+   "images/phixero-lightning-p2.jpg",
+   "images/phixero-lightning-p3.jpg"
   ]
  },
  {
