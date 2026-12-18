@@ -121,7 +121,10 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/jcally-space.jpg"
+   "images/jcally-space.jpg",
+   "images/jcally-space-p1.jpg",
+   "images/jcally-space-p2.jpg",
+   "images/jcally-space-p3.jpg"
   ]
  },
  {
