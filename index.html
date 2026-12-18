@@ -1266,7 +1266,6 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .inq-success-box h3{margin:0 0 8px;font-size:1.3rem}
   .inq-success-box p{margin:0 0 20px;color:var(--muted);line-height:1.55}
 
-  .grid.list-view .tile{position:static}
   .grid.list-view .photo-nav,.grid.list-view .photo-dots{display:none}
   .grid.list-view .pieces-overlay{top:14px;inset-inline-end:16px;z-index:3;font-size:.75rem;padding:5px 11px}
 </style>
@@ -1654,7 +1653,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       if (imgs.length){
         var idx = ((photoIndex[p.id]||0) % imgs.length + imgs.length) % imgs.length;
         tile = '<div class="tile has-photo" data-photo-tile="'+p.id+'">' +
-          '<span class="cat">'+t('cat_'+p.cat)+'</span>' + cardPiecesBadge(p) +
+          '<span class="cat">'+t('cat_'+p.cat)+'</span>' +
           '<img class="photo" src="'+esc(imgs[idx])+'" alt="'+esc(p.name)+'" loading="lazy">' +
           (imgs.length>1 ?
             '<button class="photo-nav prev" type="button" data-photo-nav="-1" data-photo-id="'+p.id+'" aria-label="Previous photo of '+esc(p.name)+'">‹</button>' +
@@ -1665,10 +1664,10 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           : '') +
         '</div>';
       } else {
-        tile = '<div class="tile '+p.cat+'"><span class="cat">'+t('cat_'+p.cat)+'</span>'+cardPiecesBadge(p)+ICONS[p.cat]+'</div>';
+        tile = '<div class="tile '+p.cat+'"><span class="cat">'+t('cat_'+p.cat)+'</span>'+ICONS[p.cat]+'</div>';
       }
       return '<article class="card'+(out?" out":"")+'" data-card="'+p.id+'" data-cat="'+p.cat+'" tabindex="0" role="link" aria-label="View '+esc(p.name)+'">' +
-        tile +
+        tile + cardPiecesBadge(p) +
         '<div class="card-body">' +
            '<h2>'+esc(p.name)+'</h2>' +
           '<p class="card-spec">'+esc((p.spec||'').split('·').slice(0,3).join(' · '))+'</p>' +
