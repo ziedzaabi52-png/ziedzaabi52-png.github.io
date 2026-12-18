@@ -1776,7 +1776,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     <div class="drawer-sum">
       <div class="r"><span data-i18n="subtotal">Subtotal</span><span class="v" id="cartSubtotal">0 TND</span></div>
       <div class="r"><span data-i18n="deliveryLbl">Delivery</span><span class="v" id="cartDelivery">5 TND</span></div>
-      <div class="r disc"><span data-i18n="discountLbl">Discount</span><span class="v" id="cartDiscount">−0 TND</span></div>
+      <div class="r disc"><span data-i18n="discountLbl">Discount</span><span class="v" id="cartDiscount">0 TND</span></div>
     </div>
     <div class="total-row"><span class="lbl" data-i18n="total">Total</span><span class="amt" id="cartTotal">0 TND</span></div>
     <p class="drawer-note" data-i18n="drawerNote">Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.</p>
@@ -2223,7 +2223,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     cartCount.textContent = cartQty();
     var _cs=document.getElementById("cartSubtotal"),_cd=document.getElementById("cartDelivery"),_cdd=document.getElementById("cartDiscount");
     var _sum=cartSum(), _del=_sum?5:0;
-    if(_cs)_cs.innerHTML=fmtPrice(_sum); if(_cd)_cd.innerHTML=fmtPrice(_del); if(_cdd)_cdd.innerHTML="−"+fmtPrice(0);
+    if(_cs)_cs.innerHTML=fmtPrice(_sum); if(_cd)_cd.innerHTML=fmtPrice(_del); if(_cdd)_cdd.innerHTML=fmtPrice(0);
     cartTotal.innerHTML = fmtPrice(_sum+_del);
     copyBtn.disabled = entries.length===0;
     var waBtn = document.getElementById("waOrder");
