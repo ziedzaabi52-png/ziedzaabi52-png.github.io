@@ -1370,11 +1370,11 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   /* ---------- Languages EN / FR / AR ---------- */
   var I18N = {
    en:{banner:"Delivery across Tunisia via post office: <b>5 TND</b>, payment in advance",navIems:"IEMs",navCables:"USB-C cables",navCablesCap:"USB-C Cables",navAdapters:"USB-C Adapters",navDacs:"DACs",orderList:"Order list",tagline:"Gear that just plugs in",all:"All",searchPh:"Search ND Leo, Thunderbolt, DAC…",sortFeatured:"Sort: Featured",sortLow:"Price: low to high",sortHigh:"Price: high to low",sortName:"Name: A to Z",howTitle:"How to order",howText:"Build your list, send it, and availability and delivery are confirmed with you directly.",step1:"Add the IEMs, cables, or adapters you want to your order list.",step2:"Open the order list and tap <strong>Copy order</strong> — items and total included.",step3:"Paste it into your message to the seller to confirm stock and delivery.",inqTitle:"Send an inquiry",inqText:"Want to buy something or ask a question? Write your name, phone number and message — the seller receives it directly and will contact you.",foot1:"<strong>plugadgets.com</strong> — IEMs, USB-C cables, adapters & DACs.",foot2:"All prices in TND. Confirm availability before ordering.",yourList:"Your order list",total:"Total",drawerNote:"Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.",copyOrder:"Copy order",sendWa:"Send order on WhatsApp",clearList:"Clear list",yourName:"Your name",phone:"Phone number",yourMsg:"Your message",namePh:"Name",msgPh:"I want to buy… / I have a question about…",sendInq:"Send inquiry",out:"Out of stock",addList:"Add to list",addOrder:"Add to order list",buyWa:"Buy on WhatsApp",delivery:"Delivery across Tunisia via post office: 5 TND, payment in advance.",payConfirm:"Pay on confirmation — nothing is charged on this site.",questions:"Questions first? Message on WhatsApp before ordering.",fullSpecs:"Full specs",alsoLike:"You may also like",allProducts:"all products",noMatch:"Nothing matches that search.",noMatch2:"Try a different name, or clear the filter to see everything.",emptyList:"Your list is empty.",emptyList2:"Add an IEM, cable, or adapter and it will show up here with the total.",each:"each",remove:"Remove",cat_iems:"IEMs",cat_cables:"USB-C cables",cat_adapters:"USB-C Adapters",cat_dacs:"DACs",
-     onlyLeft:function(n){return "Only "+n+" left";},pcsLeft:function(n){return n+" left";},showing:function(a,b){return "Showing <strong>"+a+"</strong> of "+b;}},
+     home:"Home",addedList:function(n){return n+" added to your order list";},removedList:function(n){return n+" removed from your order list";},listCleared:"Order list cleared",orderCopied:"Order copied — paste it into your message to the seller",copyFailed:"Copy didn't work here — your list and total are shown above",onlyLeft:function(n){return "Only "+n+" left";},pcsLeft:function(n){return n+" left";},showing:function(a,b){return "Showing <strong>"+a+"</strong> of "+b;}},
    fr:{banner:"Livraison dans toute la Tunisie par la poste : <b>5 TND</b>, paiement à l'avance",navIems:"Écouteurs IEM",navCables:"Câbles USB-C",navCablesCap:"Câbles USB-C",navAdapters:"Adaptateurs USB-C",navDacs:"DACs",orderList:"Ma commande",tagline:"Le matériel qui se branche, tout simplement",all:"Tout",searchPh:"Rechercher ND Leo, Thunderbolt, DAC…",sortFeatured:"Tri : en vedette",sortLow:"Prix : croissant",sortHigh:"Prix : décroissant",sortName:"Nom : A à Z",howTitle:"Comment commander",howText:"Composez votre liste, envoyez-la, et la disponibilité et la livraison sont confirmées directement avec vous.",step1:"Ajoutez les écouteurs, câbles ou adaptateurs souhaités à votre liste.",step2:"Ouvrez la liste et touchez <strong>Copier la commande</strong> — articles et total inclus.",step3:"Collez-la dans votre message au vendeur pour confirmer le stock et la livraison.",inqTitle:"Envoyer une demande",inqText:"Vous voulez acheter ou poser une question ? Écrivez votre nom, votre numéro de téléphone et votre message — le vendeur le reçoit directement et vous contactera.",foot1:"<strong>plugadgets.com</strong> — Écouteurs IEM, câbles USB-C, adaptateurs et DACs.",foot2:"Tous les prix en TND. Confirmez la disponibilité avant de commander.",yourList:"Votre commande",total:"Total",drawerNote:"Copiez votre commande et envoyez-la au vendeur pour confirmer la disponibilité et la livraison. Rien n'est facturé ici.",copyOrder:"Copier la commande",sendWa:"Envoyer sur WhatsApp",clearList:"Vider la liste",yourName:"Votre nom",phone:"Numéro de téléphone",yourMsg:"Votre message",namePh:"Nom",msgPh:"Je veux acheter… / J'ai une question sur…",sendInq:"Envoyer la demande",out:"Rupture de stock",addList:"Ajouter",addOrder:"Ajouter à la commande",buyWa:"Acheter sur WhatsApp",delivery:"Livraison dans toute la Tunisie par la poste : 5 TND, paiement à l'avance.",payConfirm:"Paiement à la confirmation — rien n'est facturé sur ce site.",questions:"Une question d'abord ? Écrivez sur WhatsApp avant de commander.",fullSpecs:"Caractéristiques complètes",alsoLike:"Vous aimerez aussi",allProducts:"tous les produits",noMatch:"Aucun résultat pour cette recherche.",noMatch2:"Essayez un autre nom ou effacez le filtre.",emptyList:"Votre liste est vide.",emptyList2:"Ajoutez un produit et il apparaîtra ici avec le total.",each:"l'unité",remove:"Retirer",cat_iems:"Écouteurs IEM",cat_cables:"Câbles USB-C",cat_adapters:"Adaptateurs USB-C",cat_dacs:"DACs",
-     onlyLeft:function(n){return "Plus que "+n;},pcsLeft:function(n){return n+" restants";},showing:function(a,b){return "Affichage de <strong>"+a+"</strong> sur "+b;}},
+     home:"Accueil",addedList:function(n){return n+" ajouté à votre commande";},removedList:function(n){return n+" retiré de votre commande";},listCleared:"Commande vidée",orderCopied:"Commande copiée — collez-la dans votre message au vendeur",copyFailed:"La copie n'a pas fonctionné — votre liste et le total sont affichés ci-dessus",onlyLeft:function(n){return "Plus que "+n;},pcsLeft:function(n){return n+" restants";},showing:function(a,b){return "Affichage de <strong>"+a+"</strong> sur "+b;}},
    ar:{banner:"التوصيل إلى كامل تونس عبر البريد: <b>5 د.ت</b>، الدفع مسبقاً",navIems:"سماعات IEM",navCables:"كابلات USB-C",navCablesCap:"كابلات USB-C",navAdapters:"محولات USB-C",navDacs:"DACs",orderList:"قائمة الطلب",tagline:"معدات تُوصَل وتعمل مباشرة",all:"الكل",searchPh:"ابحث عن ND Leo، Thunderbolt، DAC…",sortFeatured:"الترتيب: المميز",sortLow:"السعر: من الأقل إلى الأعلى",sortHigh:"السعر: من الأعلى إلى الأقل",sortName:"الاسم: من أ إلى ي",howTitle:"كيفية الطلب",howText:"كوّن قائمتك وأرسلها، وسيتم تأكيد التوفر والتوصيل معك مباشرة.",step1:"أضف السماعات أو الكابلات أو المحولات التي تريدها إلى قائمة الطلب.",step2:"افتح قائمة الطلب واضغط <strong>نسخ الطلب</strong> — المنتجات والمجموع مشمولة.",step3:"الصقها في رسالتك إلى البائع لتأكيد التوفر والتوصيل.",inqTitle:"أرسل استفساراً",inqText:"هل تريد الشراء أو لديك سؤال؟ اكتب اسمك ورقم هاتفك ورسالتك — سيستلمها البائع مباشرة وسيتصل بك.",foot1:"<strong>plugadgets.com</strong> — سماعات IEM وكابلات USB-C ومحولات وDACs.",foot2:"جميع الأسعار بالدينار التونسي. تأكد من التوفر قبل الطلب.",yourList:"قائمة طلبك",total:"المجموع",drawerNote:"انسخ طلبك وأرسله إلى البائع لتأكيد التوفر والتوصيل. لا يتم خصم أي مبلغ هنا.",copyOrder:"نسخ الطلب",sendWa:"إرسال الطلب عبر واتساب",clearList:"مسح القائمة",yourName:"اسمك",phone:"رقم الهاتف",yourMsg:"رسالتك",namePh:"الاسم",msgPh:"أريد شراء… / لدي سؤال حول…",sendInq:"إرسال الاستفسار",out:"غير متوفر",addList:"أضف إلى القائمة",addOrder:"أضف إلى قائمة الطلب",buyWa:"اشترِ عبر واتساب",delivery:"التوصيل إلى كامل تونس عبر البريد: 5 د.ت، الدفع مسبقاً.",payConfirm:"الدفع عند التأكيد — لا يتم خصم أي مبلغ في هذا الموقع.",questions:"لديك سؤال أولاً؟ راسلنا على واتساب قبل الطلب.",fullSpecs:"المواصفات الكاملة",alsoLike:"قد يعجبك أيضاً",allProducts:"كل المنتجات",noMatch:"لا توجد نتائج مطابقة.",noMatch2:"جرّب اسماً آخر أو امسح عامل التصفية.",emptyList:"قائمتك فارغة.",emptyList2:"أضف منتجاً وسيظهر هنا مع المجموع.",each:"للقطعة",remove:"إزالة",cat_iems:"سماعات IEM",cat_cables:"كابلات USB-C",cat_adapters:"محولات USB-C",cat_dacs:"DACs",
-     onlyLeft:function(n){return "تبقّى "+n+" فقط";},pcsLeft:function(n){return "تبقّى "+n;},showing:function(a,b){return "عرض <strong>"+a+"</strong> من "+b;}}
+     home:"الرئيسية",addedList:function(n){return "تمت إضافة "+n+" إلى قائمة الطلب";},removedList:function(n){return "تمت إزالة "+n+" من قائمة الطلب";},listCleared:"تم مسح قائمة الطلب",orderCopied:"تم نسخ الطلب — الصقه في رسالتك إلى البائع",copyFailed:"لم تنجح عملية النسخ — قائمتك والمجموع معروضان أعلاه",onlyLeft:function(n){return "تبقّى "+n+" فقط";},pcsLeft:function(n){return "تبقّى "+n;},showing:function(a,b){return "عرض <strong>"+a+"</strong> من "+b;}}
   };
   var LANG = localStorage.getItem("lang") || "en";
   if (!I18N[LANG]) LANG = "en";
@@ -1553,7 +1553,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     var q = searchInput.value.trim().toLowerCase();
     var list = PRODUCTS.filter(function(p){
       if (activeFilter!=="all" && p.cat!==activeFilter) return false;
-      if (q && (p.name+" "+p.spec+" "+CAT_LABEL[p.cat]).toLowerCase().indexOf(q)===-1) return false;
+      if (q && (p.name+" "+p.spec+" "+CAT_LABEL[p.cat]+" "+t('cat_'+p.cat)).toLowerCase().indexOf(q)===-1) return false;
       return true;
     });
     var mode = sortSelect.value;
@@ -1595,7 +1595,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       if (imgs.length){
         var idx = ((photoIndex[p.id]||0) % imgs.length + imgs.length) % imgs.length;
         tile = '<div class="tile has-photo" data-photo-tile="'+p.id+'">' +
-          '<span class="cat">'+CAT_LABEL[p.cat]+'</span>' + cardPiecesBadge(p) +
+          '<span class="cat">'+t('cat_'+p.cat)+'</span>' + cardPiecesBadge(p) +
           '<img class="photo" src="'+esc(imgs[idx])+'" alt="'+esc(p.name)+'" loading="lazy">' +
           (imgs.length>1 ?
             '<button class="photo-nav prev" type="button" data-photo-nav="-1" data-photo-id="'+p.id+'" aria-label="Previous photo of '+esc(p.name)+'">‹</button>' +
@@ -1606,7 +1606,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           : '') +
         '</div>';
       } else {
-        tile = '<div class="tile '+p.cat+'"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+cardPiecesBadge(p)+ICONS[p.cat]+'</div>';
+        tile = '<div class="tile '+p.cat+'"><span class="cat">'+t('cat_'+p.cat)+'</span>'+cardPiecesBadge(p)+ICONS[p.cat]+'</div>';
       }
       return '<article class="card'+(out?" out":"")+'" data-card="'+p.id+'" data-cat="'+p.cat+'" tabindex="0" role="link" aria-label="View '+esc(p.name)+'">' +
         tile +
@@ -1719,7 +1719,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       var rid = removeBtn.getAttribute("data-card-remove");
       delete cart[rid];
       renderCart(); render();
-      showToast(byId(rid).name.split(" — ")[0] + " removed from your order list");
+      showToast(t("removedList",byId(rid).name.split(" — ")[0]));
       return;
     }
     var decBtn = ev.target.closest ? ev.target.closest("[data-card-dec]") : null;
@@ -1757,7 +1757,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     }
     cart[id] = (cart[id]||0) + 1;
     renderCart(); render();
-    showToast(byId(id).name.split(" — ")[0] + " added to your order list");
+    showToast(t("addedList",byId(id).name.split(" — ")[0]));
   });
 
   grid.addEventListener("keydown", function(ev){
@@ -1789,7 +1789,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     var rem = ev.target.closest ? ev.target.closest("[data-remove]") : null;
     if (rem){ var r=rem.getAttribute("data-remove"); delete cart[r];
       renderCart(); render();
-      showToast(byId(r).name.split(" — ")[0] + " removed from your order list");
+      showToast(t("removedList",byId(r).name.split(" — ")[0]));
       return; }
     if (inc){ var i=inc.getAttribute("data-inc"); var ip=byId(i);
       if (ip && typeof ip.qty === "number" && (cart[i]||0) >= ip.qty){
@@ -1818,7 +1818,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 
   document.getElementById("clearCart").addEventListener("click", function(){
     cart = {}; renderCart(); render();
-    showToast("Order list cleared");
+    showToast(t("listCleared"));
   });
 
   function orderText(){
@@ -1832,7 +1832,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   copyBtn.addEventListener("click", function(){
     if (!cartEntries().length) return;
     var text = orderText();
-    function done(){ showToast("Order copied — paste it into your message to the seller"); }
+    function done(){ showToast(t("orderCopied")); }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
     } else { fallback(); }
@@ -1841,7 +1841,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
       document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); done(); }
-      catch(e){ showToast("Copy didn't work here — your list and total are shown above"); }
+      catch(e){ showToast(t("copyFailed")); }
       document.body.removeChild(ta);
     }
   });
@@ -1876,8 +1876,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     var imgs = Array.isArray(p.imgs) ? p.imgs.filter(function(x){return typeof x==="string" && x;}) : [];
     var out = isOut(p);
     var tile = imgs.length
-      ? '<div class="tile has-photo"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+cardPiecesBadge(p)+'<img class="photo" src="'+esc(imgs[0])+'" alt="'+esc(p.name)+'" loading="lazy"></div>'
-      : '<div class="tile '+p.cat+'"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+cardPiecesBadge(p)+ICONS[p.cat]+'</div>';
+      ? '<div class="tile has-photo"><span class="cat">'+t('cat_'+p.cat)+'</span>'+cardPiecesBadge(p)+'<img class="photo" src="'+esc(imgs[0])+'" alt="'+esc(p.name)+'" loading="lazy"></div>'
+      : '<div class="tile '+p.cat+'"><span class="cat">'+t('cat_'+p.cat)+'</span>'+cardPiecesBadge(p)+ICONS[p.cat]+'</div>';
     return '<article class="card'+(out?" out":"")+'" data-related="'+p.id+'" data-cat="'+p.cat+'" tabindex="0" role="link" aria-label="View '+esc(p.name)+'">' +
       tile + '<div class="card-body"><h2>'+esc(p.name)+'</h2>' +
       '<div class="card-foot"><span class="price">'+fmtOld(p)+fmtPrice(p.price)+'</span></div>' +
@@ -1894,8 +1894,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     var related = PRODUCTS.filter(function(x){return x.cat===p.cat && x.id!==p.id;}).slice(0,4);
     detail.innerHTML =
       '<nav class="breadcrumb" aria-label="Breadcrumb">' +
-        '<button type="button" data-crumb="home">Home</button><span class="sep">/</span>' +
-        '<button type="button" data-crumb="cat">'+CAT_PLURAL[p.cat]+'</button><span class="sep">/</span>' +
+        '<button type="button" data-crumb="home">'+t("home")+'</button><span class="sep">/</span>' +
+        '<button type="button" data-crumb="cat">'+t('cat_'+p.cat)+'</button><span class="sep">/</span>' +
         '<span class="current" aria-current="page">'+esc(p.name)+'</span>' +
       '</nav>' +
       '<div class="product-main">' +
@@ -2047,7 +2047,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       }
       cart[p.id] = (cart[p.id]||0) + detailQty;
       renderCart(); render();
-      showToast(p.name.split(" — ")[0] + " added to your order list");
+      showToast(t("addedList",p.name.split(" — ")[0]));
       openDrawer();
     }
   });
@@ -2346,19 +2346,25 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   /* ---------- Inquiry form ---------- */
   var INQUIRY_API = "https://plugadgets-inquiries.ziedzaabi52.workers.dev";
   var inqProductName = "";
+  var INQ_MSG = {
+    en:{fill:"Please fill name, phone and message.",sending:"Sending…",sent:"✅ Inquiry sent! The seller will contact you soon.",fail:"Couldn't send. Please try WhatsApp instead."},
+    fr:{fill:"Veuillez remplir le nom, le téléphone et le message.",sending:"Envoi…",sent:"✅ Demande envoyée ! Le vendeur vous contactera bientôt.",fail:"Envoi impossible. Essayez WhatsApp."},
+    ar:{fill:"يرجى ملء الاسم ورقم الهاتف والرسالة.",sending:"جارٍ الإرسال…",sent:"✅ تم إرسال الاستفسار! سيتصل بك البائع قريباً.",fail:"تعذّر الإرسال. جرّب واتساب بدلاً من ذلك."}
+  };
+  function inqMsg(k){ var l=localStorage.getItem("lang")||"en"; return (INQ_MSG[l]||INQ_MSG.en)[k]; }
   function sendInquiry(pre, product){
     var name=document.getElementById(pre+"Name").value.trim(),
         phone=document.getElementById(pre+"Phone").value.trim(),
         message=document.getElementById(pre+"Msg").value.trim(),
         status=document.getElementById(pre+"Status");
-    if(!name||!phone||!message){ status.textContent="Please fill name, phone and message."; return; }
-    status.textContent="Sending…";
+    if(!name||!phone||!message){ status.textContent=inqMsg("fill"); return; }
+    status.textContent=inqMsg("sending");
     fetch(INQUIRY_API+"/inquiry",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({name:name,phone:phone,message:message,product:product||""})})
     .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
-    .then(function(){ status.textContent="✅ Inquiry sent! The seller will contact you soon.";
+    .then(function(){ status.textContent=inqMsg("sent");
       document.getElementById(pre+"Msg").value=""; })
-    .catch(function(){ status.textContent="Couldn't send. Please try WhatsApp instead."; });
+    .catch(function(){ status.textContent=inqMsg("fail"); });
   }
   document.getElementById("inqForm").addEventListener("submit",function(e){e.preventDefault();sendInquiry("inq","");});
   document.getElementById("inqForm2").addEventListener("submit",function(e){e.preventDefault();sendInquiry("inq2",inqProductName);});
