@@ -6,7 +6,7 @@
   "price": 70,
   "spec": "10mm dynamic driver, LCP diaphragm · Impedance 18Ω · Sensitivity 106±3dB · Frequency response 20Hz–20kHz · Detachable 0.75mm 2-pin OFC cable · 3.5mm plug · No microphone · Black shells · Over-ear cable fit",
   "stock": true,
-  "qty": null,
+  "qty": 2,
   "imgs": [
    "images/nd-leo-black.jpg"
   ]
@@ -18,7 +18,7 @@
   "price": 70,
   "spec": "10mm dynamic driver, LCP diaphragm · Impedance 18Ω · Sensitivity 106±3dB · Frequency response 20Hz–20kHz · Detachable 0.75mm 2-pin OFC cable · 3.5mm plug · No microphone · Transparent crystal shells, silver faceplates · Over-ear cable fit",
   "stock": true,
-  "qty": null,
+  "qty": 2,
   "imgs": [
    "images/nd-leo-crystal.jpg"
   ]
@@ -30,7 +30,7 @@
   "price": 70,
   "spec": "10mm dynamic composite driver · Impedance 19Ω · Sensitivity 101dB · Frequency response 20Hz–40kHz · Detachable braided 2-pin cable, 1.2m · 3.5mm plug · No microphone · Clear crystal shells with diamond-cut texture",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/nd-nx2-crystal.jpg"
   ]
@@ -42,7 +42,7 @@
   "price": 65,
   "spec": "Internal-magnetic dynamic driver · Impedance 14Ω ±5% · Sensitivity 96dB/Vrms · Frequency response 20Hz–40kHz · Detachable 0.78mm 2-pin cable, 120cm · 3.5mm L-shaped plug · Clear shells, over-ear fit",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/sgor-sg01.jpg"
   ]
@@ -54,7 +54,7 @@
   "price": 130,
   "spec": "10mm dual-magnet dynamic driver, PET composite diaphragm · Impedance 22Ω ±3Ω · Sensitivity 102dB/mW ±3dB · Frequency response 20Hz–20kHz · Detachable 0.78mm 2-pin silver-plated cable, 1.25m · 3.5mm plug · No microphone · Abyssia blue faceplates · About 6g per earpiece",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/cvj-kira-abyssia.jpg"
   ]
@@ -66,7 +66,7 @@
   "price": 140,
   "spec": "10mm dual-magnet dynamic driver, PET composite diaphragm · Impedance 22Ω ±3Ω · Sensitivity 102dB/mW ±3dB · Frequency response 20Hz–20kHz · Detachable 0.78mm 2-pin silver-plated cable, 1.25m · USB Type-C plug · Built-in microphone · Aureus character faceplates · About 6g per earpiece",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/cvj-kira-aureus.jpg"
   ]
@@ -78,7 +78,7 @@
   "price": 140,
   "spec": "10mm dynamic driver, DLC diaphragm · Impedance 32Ω · Sensitivity 108dB · Frequency response 20Hz–20kHz · Detachable 2-pin cable · 3.5mm plug · Frost Z2 2026 edition, blue snowflake faceplates · Over-ear cable fit",
   "stock": true,
-  "qty": null,
+  "qty": 3,
   "imgs": [
    "images/zhulinniao-z2.jpg"
   ]
@@ -90,7 +90,7 @@
   "price": 160,
   "spec": "10mm dynamic driver, LCP diaphragm · N52 dual magnetic circuit · Impedance 32Ω · Frequency response 20Hz–40kHz · Detachable 2-pin cable · 3.5mm plug · Inline microphone with control buttons · Blue marbled faceplates, silver shells · Clear braided cable with over-ear hooks",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/jcally-space.jpg"
   ]
@@ -102,7 +102,7 @@
   "price": 120,
   "spec": "10mm LCP dynamic driver (1DD) · Impedance 32Ω · Sensitivity 105dB · Frequency response 20Hz–20kHz · Detachable 0.78mm 2-pin OFC cable · 3.5mm plug · Microphone version · 3D-printed resin shell, green Qing faceplates",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/celest-wyvern-qing.jpg"
   ]
@@ -114,7 +114,7 @@
   "price": 80,
   "spec": "10mm dual-magnetic dynamic driver, 3.8µm high-polymer diaphragm · Impedance 25Ω · Sensitivity 105dB · Frequency response 20Hz–40kHz · Detachable 0.75mm 2-pin gold-plated OFC flat cable, 125cm · 3.5mm plug · Inline microphone with control · Black metal faceplate + resin shell",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/cca-cra-black.jpg"
   ]
@@ -126,7 +126,7 @@
   "price": 30,
   "spec": "Flat FPC USB-C short cable · Thunderbolt 5 version up to 80Gbps · Thunderbolt 4 version up to 40Gbps · Up to 240W charging · Up to 16K video (Thunderbolt 5) · USB-C to USB-C · Short flexible flat design for docks, SSDs and tight setups",
   "stock": true,
-  "qty": null,
+  "qty": 3,
   "imgs": [
    "images/fpc-short.jpg"
   ]
@@ -138,7 +138,7 @@
   "price": 50,
   "spec": "USB-C to USB-C cable · Length 2m · Up to 100W fast charging (20V/5A) · USB Power Delivery · Braided cable · Aluminium alloy connectors · For USB-C phones, tablets and laptops",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/phixero-100w.jpg"
   ]
@@ -150,7 +150,7 @@
   "price": 60,
   "spec": "USB-C to USB-C magnetic cable · Length 2m · Up to 240W charging (48V/5A), PD 3.1 · E-Marker chip · Magnetic snap-on connector, N52 magnet · 2 detachable magnetic tips / dust plugs (2-in-1) · USB 2.0 data up to 480Mbps · Aluminium alloy + braided cable · For MacBook, iPad, iPhone 15/16/17 series, Samsung Galaxy, Pixel, Steam Deck and other USB-C devices",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/essager-magnetic.jpg"
   ]
@@ -162,7 +162,7 @@
   "price": 60,
   "spec": "USB-C to USB-C cable · Length 1m · Up to 240W charging (48V/5A), PD + PPS · E-Marker chip · Built-in OLED display showing live W / V / A · Data up to 480Mbps · Nylon braided, aluminium alloy shell · For USB-C phones, tablets and laptops",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/vention-oled.jpg"
   ]
@@ -174,7 +174,7 @@
   "price": 70,
   "spec": "Thunderbolt 4 USB-C cable · Data up to 40Gbps · Up to 240W charging, PD 3.1 EPR (48V/5A) · Video up to 8K@60Hz single display or dual 4K@60Hz · USB-C to USB-C · Backward compatible with Thunderbolt 3 and USB4 · Braided cable, UGOURD",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/tb4-240w.jpg"
   ]
@@ -186,7 +186,7 @@
   "price": 75,
   "spec": "Flat Thunderbolt 5 USB-C cable · Data up to 80Gbps · Up to 240W charging · Video up to 16K@30Hz · USB-C to USB-C · Flat flexible design · Backward compatible with Thunderbolt 4/3 and USB4 · UGOURD",
   "stock": true,
-  "qty": null,
+  "qty": 2,
   "imgs": [
    "images/tb5-flat.jpg"
   ]
@@ -198,7 +198,7 @@
   "price": 80,
   "spec": "Thunderbolt 5 USB-C cable · Data up to 80Gbps bidirectional, 120Gbps boost · Up to 240W charging, PD 3.1 (48V/5A) · Video up to 16K@60Hz · USB-C to USB-C · E-Marker chip · Backward compatible with Thunderbolt 4/3 and USB4 · Braided cable, UGOURD",
   "stock": true,
-  "qty": null,
+  "qty": 2,
   "imgs": [
    "images/ugourd-tb5.jpg"
   ]
@@ -210,7 +210,7 @@
   "price": 20,
   "spec": "Foldable phone stand · Built-in USB-C adapter · Pocket-size, folds flat · Keyring loop for carrying · Holds phone for watching, calls and desk use",
   "stock": true,
-  "qty": null,
+  "qty": 4,
   "imgs": [
    "images/foldable-stand.jpg"
   ]
@@ -222,7 +222,7 @@
   "price": 40,
   "spec": "Lightning to USB-C adapter · Fast charging support · Audio and data transfer · For iPhone and iPad with Lightning port · Compact aluminium body · Phixero",
   "stock": true,
-  "qty": null,
+  "qty": 4,
   "imgs": [
    "images/phixero-lightning.jpg"
   ]
@@ -234,7 +234,7 @@
   "price": 60,
   "spec": "USB-C to 3.5mm DAC dongle · Plug wired IEMs and earphones into USB-C phones · Digital-to-analogue audio conversion · Braided short cable · Metal connectors",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/dac-usbc-35.jpg"
   ]
@@ -246,7 +246,7 @@
   "price": 70,
   "spec": "USB-C to 3.5mm DAC dongle · KT02F20 DAC chip · Output up to 27mW @32Ω · SNR 105dB · THD+N 0.01% · Up to 24-bit/192kHz PCM (manufacturer spec) · 120mm cable · Harmonic Empire Long Zhong Dui",
   "stock": true,
-  "qty": null,
+  "qty": 2,
   "imgs": [
    "images/dac-he-longzhong.jpg"
   ]
@@ -258,7 +258,7 @@
   "price": 50,
   "spec": "USB-C to 3.5mm DAC dongle · HD digital DAC chip · Output 17.5mW @32Ω · SNR ≥87dB · THD+N ≤0.02% · Playback up to 24-bit/48kHz · Headset microphone support (CTIA) · For 16–300Ω earphones and IEMs · Jcally JMS",
   "stock": true,
-  "qty": null,
+  "qty": 1,
   "imgs": [
    "images/jcally-jms-dac.jpg"
   ]
