@@ -120,7 +120,10 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/celest-wyvern-qing.jpg"
+   "images/celest-wyvern-qing-white.jpg",
+   "images/celest-wyvern-qing.jpg",
+   "images/celest-wyvern-qing-poster.jpg",
+   "images/celest-wyvern-qing-box.jpg"
   ]
  },
  {
