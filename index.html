@@ -745,7 +745,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .hero-logo h1{
     transform:translate(calc(var(--logo-mx) * .8),calc(var(--logo-my) * .8));
   }
-  @media (hover:hover) and (pointer:fine){
+  .hero-logo{touch-action:pan-y}
+  @media (hover:hover) and (pointer:fine), (pointer:coarse){
     .hero-logo.is-hover{--logo-scale:1.06;transition-duration:.12s}
     .hero-logo.is-hover .hero-mark{box-shadow:0 22px 42px -14px rgba(140,180,30,.8),0 0 0 6px rgba(200,230,74,.18)}
     .hero-logo.is-hover h1 .wm-g::before,.hero-logo.is-hover h1 .wm-g::after{animation-duration:.85s}
@@ -2287,8 +2288,6 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       .observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   }else bgStart();
 
-  if(reduced||!fine) return;
-
   /* Hero logo: magnetic pull + tilt, icon/wordmark layers move opposite */
   var heroLogo=document.getElementById("heroLogo");
   if(heroLogo){
@@ -2305,18 +2304,22 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       heroLogo.style.setProperty("--logo-rot",(nx*11).toFixed(2)+"deg");
     }
     heroLogo.addEventListener("pointermove",function(ev){
-      if(ev.pointerType&&ev.pointerType!=="mouse"&&ev.pointerType!=="pen") return;
       logoEvent=ev;
       if(!logoTick){ logoTick=true; requestAnimationFrame(applyLogo); }
     },{passive:true});
-    heroLogo.addEventListener("pointerleave",function(){
+    function resetLogo(){
       logoEvent=null;
       heroLogo.classList.remove("is-hover");
       ["--logo-rx","--logo-ry","--logo-mx","--logo-my","--logo-rot"].forEach(function(v){
         heroLogo.style.removeProperty(v);
       });
-    });
+    }
+    heroLogo.addEventListener("pointerleave",resetLogo);
+    heroLogo.addEventListener("pointerup",resetLogo);
+    heroLogo.addEventListener("pointercancel",resetLogo);
   }
+
+  if(reduced||!fine) return;
 
   /* Card tilt + glare + photo parallax, magnetic buttons — one rAF-throttled handler */
   var lastEvent=null,moveTick=false,tiltCard=null,magEl=null;
