@@ -1937,7 +1937,9 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var activeFilter = "all";
   var adv = {min:0, max:200, stock:false, sale:false, low:false};
-  var cart = {}; /* id -> qty, in-memory only */
+  var cart = {};
+  try{ cart = JSON.parse(localStorage.getItem("plugadgets_cart")||"{}")||{}; }catch(e){ cart={}; }
+  function saveCart(){ try{ localStorage.setItem("plugadgets_cart",JSON.stringify(cart)); }catch(e){} }
   var photoIndex = {}; /* product id -> shown photo number */
 
   function byId(id){
@@ -2169,7 +2171,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   var toastTimer = null;
 
   function cartEntries(){
-    return Object.keys(cart).filter(function(id){return cart[id]>0;}).map(function(id){
+    return Object.keys(cart).filter(function(id){return cart[id]>0 && byId(id);}).map(function(id){
       return {product:byId(id), qty:cart[id]};
     });
   }
@@ -2181,6 +2183,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   }
 
   function renderCart(){
+    saveCart();
     var entries = cartEntries();
     cartCount.textContent = cartQty();
     cartTotal.innerHTML = fmtPrice(cartSum());
