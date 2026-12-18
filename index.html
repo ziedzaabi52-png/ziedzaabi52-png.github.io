@@ -2253,7 +2253,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     }
     saveCart();
     var entries = cartEntries();
-    cartCount.textContent = cartQty();
+    cartCount.textContent = window.__savedCart ? Object.values(window.__savedCart).reduce(function(a,b){return a+b;},0) : cartQty();
     var _cs=document.getElementById("cartSubtotal"),_cd=document.getElementById("cartDelivery"),_cdd=document.getElementById("cartDiscount");
     var _sum=cartSum(), _del=_sum?5:0;
     if(_cs)_cs.innerHTML=fmtPrice(_sum); if(_cd)_cd.innerHTML=fmtPrice(_del); if(_cdd)_cdd.innerHTML=(discountAmt()?"−":"")+fmtPrice(discountAmt());
