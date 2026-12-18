@@ -1983,7 +1983,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   var adv = {min:0, max:200, stock:false, sale:false, low:false};
   var cart = {};
   try{ cart = JSON.parse(localStorage.getItem("plugadgets_cart")||"{}")||{}; }catch(e){ cart={}; }
-  function discountAmt(){ try{return localStorage.getItem("plugadgets_coupon")==="PLUG10"&&cartSum()>0?Math.min(10,cartSum()):0;}catch(e){return 0;} }
+  var couponApplied=false;
+  function discountAmt(){ return couponApplied&&cartSum()>0?Math.min(10,cartSum()):0; }
   function orderTotal(){ return Math.max(0,cartSum()+5-discountAmt()); }
   function saveCart(){ try{ localStorage.setItem("plugadgets_cart",JSON.stringify(cart)); }catch(e){} }
   var photoIndex = {}; /* product id -> shown photo number */
@@ -2493,7 +2494,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   document.getElementById("coApply").addEventListener("click",function(){
     var v=document.getElementById("coCode").value.trim().toUpperCase();
     var msg=document.getElementById("coCodeMsg");
-    if(v==="PLUG10"){ try{localStorage.setItem("plugadgets_coupon","PLUG10");}catch(e){}
+    if(v==="PLUG10"){ couponApplied=true;
       msg.textContent="−10 TND ✓"; msg.style.color="#5da50c";
       var cp=document.createElement("div"); cp.className="coupon-pop";
       cp.innerHTML='<span class="material-symbols-rounded">celebration</span><b>Congratulations!</b><span>−10 TND discount applied</span>';
@@ -2586,7 +2587,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
         document.getElementById("coModalYes").onclick=function(){ modal2.classList.remove("open"); };
         modal2.classList.add("open");
         makeLabel(orderNo,name,phone,email,addr);
-        cart={}; try{localStorage.removeItem("plugadgets_cart");}catch(e){} renderCart(); render(); closeCheckout();
+        cart={}; couponApplied=false; try{localStorage.removeItem("plugadgets_cart");}catch(e){} renderCart(); render(); closeCheckout();
       })
       .catch(function(){ btn.disabled=false; btn.innerHTML=t("confirmOrder")+" ›";
         showToast(t("confirmWa")); });
