@@ -168,7 +168,11 @@
   "stock": true,
   "qty": 3,
   "imgs": [
-   "images/fpc-short.jpg"
+   "images/fpc-short.jpg",
+   "images/fpc-short-p1.jpg",
+   "images/fpc-short-p2.jpg",
+   "images/fpc-short-p3.jpg",
+   "images/fpc-short-p4.jpg"
   ]
  },
  {
