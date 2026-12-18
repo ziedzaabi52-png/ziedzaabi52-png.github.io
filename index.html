@@ -1984,7 +1984,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   var cart = {};
   try{ cart = JSON.parse(localStorage.getItem("plugadgets_cart")||"{}")||{}; }catch(e){ cart={}; }
   var couponApplied=false;
-  function discountAmt(){ return couponApplied&&cartSum()>0?Math.min(10,cartSum()):0; }
+  function discountAmt(){ return couponApplied&&cartSum()+5>=150?10:0; }
   function orderTotal(){ return Math.max(0,cartSum()+5-discountAmt()); }
   function saveCart(){ try{ localStorage.setItem("plugadgets_cart",JSON.stringify(cart)); }catch(e){} }
   var photoIndex = {}; /* product id -> shown photo number */
@@ -2494,7 +2494,11 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   document.getElementById("coApply").addEventListener("click",function(){
     var v=document.getElementById("coCode").value.trim().toUpperCase();
     var msg=document.getElementById("coCodeMsg");
-    if(v==="PLUG10"){ couponApplied=true;
+    if(v==="PLUG10"&&localStorage.getItem("plugadgets_coupon_used")==="1"){
+      msg.textContent="Coupon already used"; msg.style.color="#e11d48"; }
+    else if(v==="PLUG10"&&cartSum()+5<150){
+      msg.textContent="Coupon valid for orders 150 TND+"; msg.style.color="#e11d48"; }
+    else if(v==="PLUG10"){ couponApplied=true;
       msg.textContent="−10 TND ✓"; msg.style.color="#5da50c";
       var cp=document.createElement("div"); cp.className="coupon-pop";
       cp.innerHTML='<span class="material-symbols-rounded">celebration</span><b>Congratulations!</b><span>−10 TND discount applied</span>';
@@ -2587,7 +2591,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
         document.getElementById("coModalYes").onclick=function(){ modal2.classList.remove("open"); };
         modal2.classList.add("open");
         makeLabel(orderNo,name,phone,email,addr);
-        cart={}; couponApplied=false; try{localStorage.removeItem("plugadgets_cart");}catch(e){} renderCart(); render(); closeCheckout();
+        cart={}; if(couponApplied){try{localStorage.setItem("plugadgets_coupon_used","1");}catch(e){}} couponApplied=false; try{localStorage.removeItem("plugadgets_cart");}catch(e){} renderCart(); render(); closeCheckout();
       })
       .catch(function(){ btn.disabled=false; btn.innerHTML=t("confirmOrder")+" ›";
         showToast(t("confirmWa")); });
