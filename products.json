@@ -201,7 +201,10 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/essager-magnetic.jpg"
+   "images/essager-magnetic.jpg",
+   "images/essager-magnetic-p1.jpg",
+   "images/essager-magnetic-p2.jpg",
+   "images/essager-magnetic-p3.jpg"
   ]
  },
  {
