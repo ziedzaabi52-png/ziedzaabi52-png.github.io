@@ -1353,6 +1353,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     if (typeof v === "function") return v.apply(null, [].slice.call(arguments,1));
     return v;
   }
+  function cur(){ return LANG==="ar" ? "د.ت" : "TND"; }
+  function fmtPrice(n){ return LANG==="ar" ? '<bdi>د.ت '+n+'</bdi>' : n+' <small>TND</small>'; }
   function applyLang(){
     document.documentElement.lang = LANG;
     document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
@@ -1564,7 +1566,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
         '<div class="card-body">' +
           '<h2>'+esc(p.name)+'</h2>' +
           '<div class="card-foot">' +
-            '<span class="price">'+p.price+' <small>TND</small></span>' +
+            '<span class="price">'+fmtPrice(p.price)+'</span>' +
             '<span class="card-actions">' +
             '<a class="wa-mini" href="'+waLink(p,1)+'" target="_blank" rel="noopener" aria-label="Buy '+esc(p.name)+' on WhatsApp"><span class="material-symbols-rounded" aria-hidden="true">chat</span></a>' +
             cardAction + '</span>' +
@@ -1612,7 +1614,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   function renderCart(){
     var entries = cartEntries();
     cartCount.textContent = cartQty();
-    cartTotal.textContent = cartSum() + " TND";
+    cartTotal.innerHTML = fmtPrice(cartSum());
     copyBtn.disabled = entries.length===0;
     var waBtn = document.getElementById("waOrder");
     if (waBtn){
@@ -1630,7 +1632,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       return '<div class="line-item">' +
         '<div class="info">' +
           '<div class="name">'+esc(p.name)+'</div>' +
-          '<div class="unit">'+p.price+' TND '+t('each')+'</div>' +
+          '<div class="unit">'+fmtPrice(p.price)+' '+t('each')+'</div>' +
           '<span class="line-actions"><span class="qty">' +
             '<button type="button" data-dec="'+p.id+'" aria-label="Remove one '+esc(p.name)+'">−</button>' +
             '<span class="q">'+e.qty+'</span>' +
@@ -1638,7 +1640,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           '</span>' +
           '<button class="drawer-undo" type="button" data-remove="'+p.id+'" aria-label="Undo — remove '+esc(p.name)+' from order list" title="Undo / remove"><span class="material-symbols-rounded" aria-hidden="true">undo</span>'+t("remove")+'</button></span>' +
         '</div>' +
-        '<div class="line-total">'+(p.price*e.qty)+' TND</div>' +
+        '<div class="line-total">'+fmtPrice(p.price*e.qty)+'</div>' +
       '</div>';
     }).join("");
   }
@@ -1831,7 +1833,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       : '<div class="tile '+p.cat+'"><span class="cat">'+CAT_LABEL[p.cat]+'</span>'+cardPiecesBadge(p)+ICONS[p.cat]+'</div>';
     return '<article class="card'+(out?" out":"")+'" data-related="'+p.id+'" data-cat="'+p.cat+'" tabindex="0" role="link" aria-label="View '+esc(p.name)+'">' +
       tile + '<div class="card-body"><h2>'+esc(p.name)+'</h2>' +
-      '<div class="card-foot"><span class="price">'+p.price+' <small>TND</small></span></div>' +
+      '<div class="card-foot"><span class="price">'+fmtPrice(p.price)+'</span></div>' +
       '</div></article>';
   }
 
@@ -1870,7 +1872,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           '<span class="detail-cat">'+t('cat_'+p.cat)+'</span>' +
           '<h1 id="detailName">'+esc(p.name)+'</h1>' +
           '<div>'+piecesBadge(p)+'</div>' +
-          '<div class="detail-price">'+p.price+' <small>TND</small></div>' +
+          '<div class="detail-price">'+fmtPrice(p.price)+'</div>' +
           (specs.length
             ? '<ul class="highlights">' + specs.slice(0,4).map(function(x){
                 return '<li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>'+esc(x)+'</li>';
@@ -1905,7 +1907,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           related.map(relatedCard).join("") + '</div></section>'
         : '') +
       '<div class="detail-foot">' +
-        '<div class="detail-foot-price">'+(p.price*detailQty)+' <small>TND</small></div>' +
+        '<div class="detail-foot-price">'+fmtPrice(p.price*detailQty)+'</div>' +
         '<button class="detail-add" type="button" data-detail-add'+(out?' disabled':'')+'>'+(out?t("out"):t("addList"))+'</button>' +
         '<a class="wa-btn" href="'+waLink(p, detailQty)+'" target="_blank" rel="noopener">' +
           '<span class="material-symbols-rounded" aria-hidden="true">chat</span>WhatsApp</a>' +
