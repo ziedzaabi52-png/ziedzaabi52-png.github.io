@@ -2610,7 +2610,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
         document.getElementById("coModalYes").onclick=function(){ modal2.classList.remove("open"); };
         modal2.classList.add("open");
         makeLabel(orderNo,name,phone,email,addr);
-        if(!coDirect) cart={}; coDirect=null; if(couponApplied){try{localStorage.setItem("plugadgets_coupon_used","1");}catch(e){}} couponApplied=false; var _cc=document.getElementById("coCode"); if(_cc)_cc.value="";
+        coDirect=null; if(couponApplied){try{localStorage.setItem("plugadgets_coupon_used","1");}catch(e){}} couponApplied=false; var _cc=document.getElementById("coCode"); if(_cc)_cc.value="";
     var _cm=document.getElementById("coCodeMsg"); if(_cm)_cm.textContent="";
     try{localStorage.removeItem("plugadgets_cart");}catch(e){} renderCart(); render(); closeCheckout();
       })
