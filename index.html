@@ -2195,9 +2195,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   }
 
   function renderCart(){
-    if(!Object.keys(cart).length){
-      try{ var saved=JSON.parse(localStorage.getItem("plugadgets_cart")||"{}");
-        if(saved&&Object.keys(saved).length) cart=saved; }catch(e){}
+    if(!window.__cartRestored){
+      window.__cartRestored=true;
+      if(!Object.keys(cart).length){
+        try{ var saved=JSON.parse(localStorage.getItem("plugadgets_cart")||"{}");
+          if(saved&&Object.keys(saved).length) cart=saved; }catch(e){}
+      }
     }
     saveCart();
     var entries = cartEntries();
