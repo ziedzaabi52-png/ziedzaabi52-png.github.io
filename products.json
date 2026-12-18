@@ -53,7 +53,13 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/sgor-sg01.jpg"
+   "images/sgor-sg01-p1.jpg",
+   "images/sgor-sg01.jpg",
+   "images/sgor-sg01-p2.jpg",
+   "images/sgor-sg01-p3.jpg",
+   "images/sgor-sg01-p4.jpg",
+   "images/sgor-sg01-p5.jpg",
+   "images/sgor-sg01-p6.jpg"
   ]
  },
  {
