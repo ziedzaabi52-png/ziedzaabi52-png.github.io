@@ -1169,13 +1169,19 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .top-banner{background:var(--ink);color:var(--bg);text-align:center;padding:9px 16px;font-weight:700;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
   .top-banner .material-symbols-rounded{font-size:20px;color:var(--volt)}
   .top-banner b{color:var(--volt)}
+
+  .lang-switch{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+  .lang-switch button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:.82rem;padding:6px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
+  .lang-switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  [dir="rtl"] .drawer{left:0;right:auto;transform:translateX(-105%)}
+  [dir="rtl"] .drawer.open{transform:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0">
 <style>.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}</style>
 </head>
 <body>
 
-<div class="top-banner"><span class="material-symbols-rounded" aria-hidden="true">local_shipping</span><span>Delivery across Tunisia via post office: <b>5 TND</b>, payment in advance</span></div>
+<div class="top-banner"><span class="material-symbols-rounded" aria-hidden="true">local_shipping</span><span data-i18n-html="banner">Delivery across Tunisia via post office: <b>5 TND</b>, payment in advance</span></div>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="Plugadgets — back to main menu">
@@ -1183,15 +1189,16 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       <span>plugadgets<em>.com</em></span>
     </a>
     <nav aria-label="Categories">
-      <a href="#shop" data-nav="iems">IEMs</a>
-      <a href="#shop" data-nav="cables">USB-C cables</a>
-      <a href="#shop" data-nav="adapters">USB-C Adapters</a>
-      <a href="#shop" data-nav="dacs">DACs</a>
+      <a href="#shop" data-nav="iems" data-i18n="navIems">IEMs</a>
+      <a href="#shop" data-nav="cables" data-i18n="navCables">USB-C cables</a>
+      <a href="#shop" data-nav="adapters" data-i18n="navAdapters">USB-C Adapters</a>
+      <a href="#shop" data-nav="dacs" data-i18n="navDacs">DACs</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="ar">عربي</button></div>
     <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch theme"><span class="material-symbols-rounded" aria-hidden="true">dark_mode</span></button>
     <button class="cart-btn" id="openCart" type="button" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
-      Order list
+      <span data-i18n="orderList">Order list</span>
       <span class="cart-count" id="cartCount">0</span>
     </button>
   </div>
@@ -1204,29 +1211,29 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       <span class="hero-mark" aria-hidden="true"><svg viewBox="0 -0.5 25 25" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.5 7H8.5V13H16.5V7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.25 15C13.25 14.5858 12.9142 14.25 12.5 14.25C12.0858 14.25 11.75 14.5858 11.75 15H13.25ZM11.75 19C11.75 19.4142 12.0858 19.75 12.5 19.75C12.9142 19.75 13.25 19.4142 13.25 19H11.75ZM13.75 7C13.75 7.41421 14.0858 7.75 14.5 7.75C14.9142 7.75 15.25 7.41421 15.25 7H13.75ZM14.5 5H15.25C15.25 4.58579 14.9142 4.25 14.5 4.25V5ZM10.5 5V4.25C10.0858 4.25 9.75 4.58579 9.75 5H10.5ZM9.75 7C9.75 7.41421 10.0858 7.75 10.5 7.75C10.9142 7.75 11.25 7.41421 11.25 7H9.75ZM14.25 13C14.25 12.5858 13.9142 12.25 13.5 12.25C13.0858 12.25 12.75 12.5858 12.75 13H14.25ZM13.5 15V15.75C13.9142 15.75 14.25 15.4142 14.25 15H13.5ZM11.5 15H10.75C10.75 15.4142 11.0858 15.75 11.5 15.75V15ZM12.25 13C12.25 12.5858 11.9142 12.25 11.5 12.25C11.0858 12.25 10.75 12.5858 10.75 13H12.25ZM11.75 15V19H13.25V15H11.75ZM15.25 7V5H13.75V7H15.25ZM14.5 4.25H10.5V5.75H14.5V4.25ZM9.75 5V7H11.25V5H9.75ZM12.75 13V15H14.25V13H12.75ZM13.5 14.25H11.5V15.75H13.5V14.25ZM12.25 15V13H10.75V15H12.25Z" fill="currentColor"/></svg></span>
       <h1 class="wordmark" aria-label="Plugadgets"><span class="wm-plu" aria-hidden="true">Plu</span><span class="wm-g" aria-hidden="true">g</span><span class="wm-adgets grad" aria-hidden="true">adgets</span></h1>
       </a>
-      <p class="sub-logo">Gear that just plugs in</p>
+      <p class="sub-logo" data-i18n="tagline">Gear that just plugs in</p>
     </div>
   </section>
 
   <section class="controls" id="shop" aria-label="Product filters">
     <div class="tabs" role="group" aria-label="Filter by category">
-      <button class="tab" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="tab" type="button" data-filter="iems" aria-pressed="false">IEMs</button>
-      <button class="tab" type="button" data-filter="cables" aria-pressed="false">USB-C Cables</button>
-      <button class="tab" type="button" data-filter="adapters" aria-pressed="false">USB-C Adapters</button>
-      <button class="tab" type="button" data-filter="dacs" aria-pressed="false">DACs</button>
+      <button class="tab" type="button" data-filter="all" aria-pressed="true" data-i18n="all">All</button>
+      <button class="tab" type="button" data-filter="iems" aria-pressed="false" data-i18n="navIems">IEMs</button>
+      <button class="tab" type="button" data-filter="cables" aria-pressed="false" data-i18n="navCablesCap">USB-C Cables</button>
+      <button class="tab" type="button" data-filter="adapters" aria-pressed="false" data-i18n="navAdapters">USB-C Adapters</button>
+      <button class="tab" type="button" data-filter="dacs" aria-pressed="false" data-i18n="navDacs">DACs</button>
     </div>
     <div class="tools">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="search" type="search" placeholder="Search ND Leo, Thunderbolt, DAC…" aria-label="Search products">
+        <input id="search" type="search" placeholder="Search ND Leo, Thunderbolt, DAC…" data-i18n-ph="searchPh" aria-label="Search products">
       </div>
       <label class="sort">
         <select id="sort" aria-label="Sort products">
-          <option value="featured">Sort: Featured</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
-          <option value="name">Name: A to Z</option>
+          <option value="featured" data-i18n="sortFeatured">Sort: Featured</option>
+          <option value="low" data-i18n="sortLow">Price: low to high</option>
+          <option value="high" data-i18n="sortHigh">Price: high to low</option>
+          <option value="name" data-i18n="sortName">Name: A to Z</option>
         </select>
       </label>
     </div>
@@ -1239,33 +1246,33 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 
   <section class="how" aria-label="How to order">
     <div>
-      <h2>How to order</h2>
-      <p>There's no checkout to wrestle with. Build your list here, copy it, and send it to the seller — availability and delivery get confirmed with you directly before anything is final.</p>
+      <h2 data-i18n="howTitle">How to order</h2>
+      <p data-i18n="howText">Build your list, send it, and availability and delivery are confirmed with you directly.</p>
     </div>
     <ol class="steps">
-      <li><span class="num">1</span><span>Add the IEMs, cables, or adapters you want to your order list.</span></li>
-      <li><span class="num">2</span><span>Open the order list and tap <strong>Copy order</strong> — items and total included.</span></li>
-      <li><span class="num">3</span><span>Paste it into your message to the seller to confirm stock and delivery.</span></li>
+      <li><span class="num">1</span><span data-i18n="step1">Add the IEMs, cables, or adapters you want to your order list.</span></li>
+      <li><span class="num">2</span><span data-i18n-html="step2">Open the order list and tap <strong>Copy order</strong> — items and total included.</span></li>
+      <li><span class="num">3</span><span data-i18n="step3">Paste it into your message to the seller to confirm stock and delivery.</span></li>
     </ol>
   </section>
 
 
   <section class="inquiry" id="inquiry" aria-label="Send an inquiry">
-    <h2>Send an inquiry</h2>
-    <p>Want to buy something or ask a question? Write your name, phone number and message — the seller receives it directly and will contact you.</p>
+    <h2 data-i18n="inqTitle">Send an inquiry</h2>
+    <p data-i18n="inqText">Want to buy something or ask a question? Write your name, phone number and message — the seller receives it directly and will contact you.</p>
     <form id="inqForm">
       <div class="inq-grid">
-        <div class="inq-field"><label for="inqName">Your name</label><input id="inqName" autocomplete="name" required maxlength="80" placeholder="Name"></div>
-        <div class="inq-field"><label for="inqPhone">Phone number</label><input id="inqPhone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+216 …"></div>
-        <div class="inq-field full"><label for="inqMsg">Your message</label><textarea id="inqMsg" required maxlength="1000" placeholder="I want to buy… / I have a question about…"></textarea></div>
+        <div class="inq-field"><label for="inqName" data-i18n="yourName">Your name</label><input id="inqName" autocomplete="name" required maxlength="80" placeholder="Name" data-i18n-ph="namePh"></div>
+        <div class="inq-field"><label for="inqPhone" data-i18n="phone">Phone number</label><input id="inqPhone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+216 …"></div>
+        <div class="inq-field full"><label for="inqMsg" data-i18n="yourMsg">Your message</label><textarea id="inqMsg" required maxlength="1000" placeholder="I want to buy… / I have a question about…" data-i18n-ph="msgPh"></textarea></div>
       </div>
-      <button class="inq-send" type="submit"><span class="material-symbols-rounded" aria-hidden="true">send</span>Send inquiry</button>
+      <button class="inq-send" type="submit"><span class="material-symbols-rounded" aria-hidden="true">send</span><span data-i18n="sendInq">Send inquiry</span></button>
       <div class="inq-status" id="inqStatus" aria-live="polite"></div></form>
   </section>
   <footer>
     <div class="foot">
-      <span><strong>plugadgets.com</strong> — IEMs, USB-C cables, adapters &amp; DACs.</span>
-      <span>All prices in TND. Confirm availability before ordering.</span>
+      <span data-i18n-html="foot1"><strong>plugadgets.com</strong> — IEMs, USB-C cables, adapters &amp; DACs.</span>
+      <span data-i18n="foot2">All prices in TND. Confirm availability before ordering.</span>
     </div>
   </footer>
 </main>
@@ -1273,31 +1280,31 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
   <div class="drawer-head">
-    <h2 id="drawerTitle">Your order list</h2>
+    <h2 id="drawerTitle" data-i18n="yourList">Your order list</h2>
     <button class="close" id="closeCart" type="button" aria-label="Close order list">✕</button>
   </div>
   <div class="drawer-items" id="drawerItems"></div>
   <div class="drawer-foot">
-    <div class="total-row"><span class="lbl">Total</span><span class="amt" id="cartTotal">0 TND</span></div>
-    <p class="drawer-note">Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.</p>
-    <button class="copy-btn" id="copyOrder" type="button" disabled>Copy order</button>
-    <a class="wa-btn" id="waOrder" href="#" target="_blank" rel="noopener" aria-disabled="true"><span class="material-symbols-rounded" aria-hidden="true">chat</span>Send order on WhatsApp</a>
-    <button class="clear-btn" id="clearCart" type="button">Clear list</button>
+    <div class="total-row"><span class="lbl" data-i18n="total">Total</span><span class="amt" id="cartTotal">0 TND</span></div>
+    <p class="drawer-note" data-i18n="drawerNote">Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.</p>
+    <button class="copy-btn" id="copyOrder" type="button" disabled data-i18n="copyOrder">Copy order</button>
+    <a class="wa-btn" id="waOrder" href="#" target="_blank" rel="noopener" aria-disabled="true"><span class="material-symbols-rounded" aria-hidden="true">chat</span><span data-i18n="sendWa">Send order on WhatsApp</span></a>
+    <button class="clear-btn" id="clearCart" type="button" data-i18n="clearList">Clear list</button>
   </div>
 </aside>
 
 <div class="inq-modal" id="inqModal" role="dialog" aria-modal="true" aria-labelledby="inqModalTitle">
   <div class="inq-card">
     <button class="inq-close" id="inqClose" type="button" aria-label="Close">✕</button>
-    <h2 id="inqModalTitle">Send an inquiry</h2>
+    <h2 id="inqModalTitle" data-i18n="inqTitle">Send an inquiry</h2>
     <p class="sub" id="inqProduct"></p>
     <form id="inqForm2">
       <div class="inq-grid">
-        <div class="inq-field"><label for="inq2Name">Your name</label><input id="inq2Name" autocomplete="name" required maxlength="80" placeholder="Name"></div>
-        <div class="inq-field"><label for="inq2Phone">Phone number</label><input id="inq2Phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+216 …"></div>
-        <div class="inq-field full"><label for="inq2Msg">Your message</label><textarea id="inq2Msg" required maxlength="1000" placeholder="I want to buy… / I have a question about…"></textarea></div>
+        <div class="inq-field"><label for="inq2Name" data-i18n="yourName">Your name</label><input id="inq2Name" autocomplete="name" required maxlength="80" placeholder="Name" data-i18n-ph="namePh"></div>
+        <div class="inq-field"><label for="inq2Phone" data-i18n="phone">Phone number</label><input id="inq2Phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+216 …"></div>
+        <div class="inq-field full"><label for="inq2Msg" data-i18n="yourMsg">Your message</label><textarea id="inq2Msg" required maxlength="1000" placeholder="I want to buy… / I have a question about…" data-i18n-ph="msgPh"></textarea></div>
       </div>
-      <button class="inq-send" type="submit"><span class="material-symbols-rounded" aria-hidden="true">send</span>Send inquiry</button>
+      <button class="inq-send" type="submit"><span class="material-symbols-rounded" aria-hidden="true">send</span><span data-i18n="sendInq">Send inquiry</span></button>
       <div class="inq-status" id="inq2Status" aria-live="polite"></div></form>
   </div>
 </div>
@@ -1306,6 +1313,42 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 <script>
 (function(){
   "use strict";
+  /* ---------- Languages EN / FR / AR ---------- */
+  var I18N = {
+   en:{banner:"Delivery across Tunisia via post office: <b>5 TND</b>, payment in advance",navIems:"IEMs",navCables:"USB-C cables",navCablesCap:"USB-C Cables",navAdapters:"USB-C Adapters",navDacs:"DACs",orderList:"Order list",tagline:"Gear that just plugs in",all:"All",searchPh:"Search ND Leo, Thunderbolt, DAC…",sortFeatured:"Sort: Featured",sortLow:"Price: low to high",sortHigh:"Price: high to low",sortName:"Name: A to Z",howTitle:"How to order",howText:"Build your list, send it, and availability and delivery are confirmed with you directly.",step1:"Add the IEMs, cables, or adapters you want to your order list.",step2:"Open the order list and tap <strong>Copy order</strong> — items and total included.",step3:"Paste it into your message to the seller to confirm stock and delivery.",inqTitle:"Send an inquiry",inqText:"Want to buy something or ask a question? Write your name, phone number and message — the seller receives it directly and will contact you.",foot1:"<strong>plugadgets.com</strong> — IEMs, USB-C cables, adapters & DACs.",foot2:"All prices in TND. Confirm availability before ordering.",yourList:"Your order list",total:"Total",drawerNote:"Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.",copyOrder:"Copy order",sendWa:"Send order on WhatsApp",clearList:"Clear list",yourName:"Your name",phone:"Phone number",yourMsg:"Your message",namePh:"Name",msgPh:"I want to buy… / I have a question about…",sendInq:"Send inquiry",out:"Out of stock",addList:"Add to list",addOrder:"Add to order list",buyWa:"Buy on WhatsApp",delivery:"Delivery across Tunisia via post office: 5 TND, payment in advance.",payConfirm:"Pay on confirmation — nothing is charged on this site.",questions:"Questions first? Message on WhatsApp before ordering.",fullSpecs:"Full specs",alsoLike:"You may also like",allProducts:"all products",noMatch:"Nothing matches that search.",noMatch2:"Try a different name, or clear the filter to see everything.",emptyList:"Your list is empty.",emptyList2:"Add an IEM, cable, or adapter and it will show up here with the total.",each:"each",remove:"Remove",cat_iems:"IEMs",cat_cables:"USB-C cables",cat_adapters:"USB-C Adapters",cat_dacs:"DACs",
+     onlyLeft:function(n){return "Only "+n+(n===1?" piece":" pieces")+" left";},pcsLeft:function(n){return n+" pcs left";},showing:function(a,b){return "Showing <strong>"+a+"</strong> of "+b;}},
+   fr:{banner:"Livraison dans toute la Tunisie par la poste : <b>5 TND</b>, paiement à l'avance",navIems:"Écouteurs IEM",navCables:"Câbles USB-C",navCablesCap:"Câbles USB-C",navAdapters:"Adaptateurs USB-C",navDacs:"DACs",orderList:"Ma commande",tagline:"Le matériel qui se branche, tout simplement",all:"Tout",searchPh:"Rechercher ND Leo, Thunderbolt, DAC…",sortFeatured:"Tri : en vedette",sortLow:"Prix : croissant",sortHigh:"Prix : décroissant",sortName:"Nom : A à Z",howTitle:"Comment commander",howText:"Composez votre liste, envoyez-la, et la disponibilité et la livraison sont confirmées directement avec vous.",step1:"Ajoutez les écouteurs, câbles ou adaptateurs souhaités à votre liste.",step2:"Ouvrez la liste et touchez <strong>Copier la commande</strong> — articles et total inclus.",step3:"Collez-la dans votre message au vendeur pour confirmer le stock et la livraison.",inqTitle:"Envoyer une demande",inqText:"Vous voulez acheter ou poser une question ? Écrivez votre nom, votre numéro de téléphone et votre message — le vendeur le reçoit directement et vous contactera.",foot1:"<strong>plugadgets.com</strong> — Écouteurs IEM, câbles USB-C, adaptateurs et DACs.",foot2:"Tous les prix en TND. Confirmez la disponibilité avant de commander.",yourList:"Votre commande",total:"Total",drawerNote:"Copiez votre commande et envoyez-la au vendeur pour confirmer la disponibilité et la livraison. Rien n'est facturé ici.",copyOrder:"Copier la commande",sendWa:"Envoyer sur WhatsApp",clearList:"Vider la liste",yourName:"Votre nom",phone:"Numéro de téléphone",yourMsg:"Votre message",namePh:"Nom",msgPh:"Je veux acheter… / J'ai une question sur…",sendInq:"Envoyer la demande",out:"Rupture de stock",addList:"Ajouter",addOrder:"Ajouter à la commande",buyWa:"Acheter sur WhatsApp",delivery:"Livraison dans toute la Tunisie par la poste : 5 TND, paiement à l'avance.",payConfirm:"Paiement à la confirmation — rien n'est facturé sur ce site.",questions:"Une question d'abord ? Écrivez sur WhatsApp avant de commander.",fullSpecs:"Caractéristiques complètes",alsoLike:"Vous aimerez aussi",allProducts:"tous les produits",noMatch:"Aucun résultat pour cette recherche.",noMatch2:"Essayez un autre nom ou effacez le filtre.",emptyList:"Votre liste est vide.",emptyList2:"Ajoutez un produit et il apparaîtra ici avec le total.",each:"l'unité",remove:"Retirer",cat_iems:"Écouteurs IEM",cat_cables:"Câbles USB-C",cat_adapters:"Adaptateurs USB-C",cat_dacs:"DACs",
+     onlyLeft:function(n){return "Plus que "+n+(n===1?" pièce":" pièces");},pcsLeft:function(n){return n+" pièces restantes";},showing:function(a,b){return "Affichage de <strong>"+a+"</strong> sur "+b;}},
+   ar:{banner:"التوصيل إلى كامل تونس عبر البريد: <b>5 د.ت</b>، الدفع مسبقاً",navIems:"سماعات IEM",navCables:"كابلات USB-C",navCablesCap:"كابلات USB-C",navAdapters:"محولات USB-C",navDacs:"DACs",orderList:"قائمة الطلب",tagline:"معدات تُوصَل وتعمل مباشرة",all:"الكل",searchPh:"ابحث عن ND Leo، Thunderbolt، DAC…",sortFeatured:"الترتيب: المميز",sortLow:"السعر: من الأقل إلى الأعلى",sortHigh:"السعر: من الأعلى إلى الأقل",sortName:"الاسم: من أ إلى ي",howTitle:"كيفية الطلب",howText:"كوّن قائمتك وأرسلها، وسيتم تأكيد التوفر والتوصيل معك مباشرة.",step1:"أضف السماعات أو الكابلات أو المحولات التي تريدها إلى قائمة الطلب.",step2:"افتح قائمة الطلب واضغط <strong>نسخ الطلب</strong> — المنتجات والمجموع مشمولة.",step3:"الصقها في رسالتك إلى البائع لتأكيد التوفر والتوصيل.",inqTitle:"أرسل استفساراً",inqText:"هل تريد الشراء أو لديك سؤال؟ اكتب اسمك ورقم هاتفك ورسالتك — سيستلمها البائع مباشرة وسيتصل بك.",foot1:"<strong>plugadgets.com</strong> — سماعات IEM وكابلات USB-C ومحولات وDACs.",foot2:"جميع الأسعار بالدينار التونسي. تأكد من التوفر قبل الطلب.",yourList:"قائمة طلبك",total:"المجموع",drawerNote:"انسخ طلبك وأرسله إلى البائع لتأكيد التوفر والتوصيل. لا يتم خصم أي مبلغ هنا.",copyOrder:"نسخ الطلب",sendWa:"إرسال الطلب عبر واتساب",clearList:"مسح القائمة",yourName:"اسمك",phone:"رقم الهاتف",yourMsg:"رسالتك",namePh:"الاسم",msgPh:"أريد شراء… / لدي سؤال حول…",sendInq:"إرسال الاستفسار",out:"غير متوفر",addList:"أضف إلى القائمة",addOrder:"أضف إلى قائمة الطلب",buyWa:"اشترِ عبر واتساب",delivery:"التوصيل إلى كامل تونس عبر البريد: 5 د.ت، الدفع مسبقاً.",payConfirm:"الدفع عند التأكيد — لا يتم خصم أي مبلغ في هذا الموقع.",questions:"لديك سؤال أولاً؟ راسلنا على واتساب قبل الطلب.",fullSpecs:"المواصفات الكاملة",alsoLike:"قد يعجبك أيضاً",allProducts:"كل المنتجات",noMatch:"لا توجد نتائج مطابقة.",noMatch2:"جرّب اسماً آخر أو امسح عامل التصفية.",emptyList:"قائمتك فارغة.",emptyList2:"أضف منتجاً وسيظهر هنا مع المجموع.",each:"للقطعة",remove:"إزالة",cat_iems:"سماعات IEM",cat_cables:"كابلات USB-C",cat_adapters:"محولات USB-C",cat_dacs:"DACs",
+     onlyLeft:function(n){return "تبقّى "+n+" فقط";},pcsLeft:function(n){return "تبقّى "+n;},showing:function(a,b){return "عرض <strong>"+a+"</strong> من "+b;}}
+  };
+  var LANG = localStorage.getItem("lang") || "en";
+  if (!I18N[LANG]) LANG = "en";
+  function t(key){
+    var v = (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || key;
+    if (typeof v === "function") return v.apply(null, [].slice.call(arguments,1));
+    return v;
+  }
+  function applyLang(){
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+    document.querySelectorAll(".lang-switch button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang")===LANG ? "true":"false"); });
+    if (typeof render === "function") render();
+    if (typeof renderCart === "function") renderCart();
+    if (typeof detailId !== "undefined" && detailId && typeof renderDetail === "function") renderDetail();
+  }
+  document.querySelectorAll(".lang-switch button").forEach(function(b){
+    b.addEventListener("click", function(){
+      LANG = b.getAttribute("data-lang");
+      try{ localStorage.setItem("lang", LANG); }catch(e){}
+      applyLang();
+    });
+  });
+
 
   /* Real products & prices (TND) from the seller's inventory backup,
      state 2026-12-14. Duplicate listings of the same product are shown once. */
@@ -1391,17 +1434,17 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   function piecesBadge(p){
     var hasQty = typeof p.qty === "number" && isFinite(p.qty);
     var out = p.stock===false || (hasQty && p.qty<=0);
-    if (out) return '<span class="pieces out">Out of stock</span>';
-    if (hasQty && p.qty<=2) return '<span class="pieces low">Only '+p.qty+(p.qty===1?" piece":" pieces")+' left</span>';
+    if (out) return '<span class="pieces out">'+t("out")+'</span>';
+    if (hasQty && p.qty<=2) return '<span class="pieces low">'+t("onlyLeft",p.qty)+'</span>';
     if (hasQty) return '<span class="pieces">'+p.qty+' pieces left</span>';
     return '<span class="pieces">In stock</span>';
   }
   function cardPiecesBadge(p){
     var hasQty = typeof p.qty === "number" && isFinite(p.qty);
-    if (p.stock===false || (hasQty && p.qty<=0)) return '<span class="pieces pieces-overlay out">Out of stock</span>';
+    if (p.stock===false || (hasQty && p.qty<=0)) return '<span class="pieces pieces-overlay out">'+t("out")+'</span>';
     if (!hasQty) return "";
-    if (p.qty<=2) return '<span class="pieces pieces-overlay low">Only '+p.qty+' left</span>';
-    return '<span class="pieces pieces-overlay">'+p.qty+' pcs left</span>';
+    if (p.qty<=2) return '<span class="pieces pieces-overlay low">'+t("onlyLeft",p.qty)+'</span>';
+    return '<span class="pieces pieces-overlay">'+t("pcsLeft",p.qty)+'</span>';
   }
   function isOut(p){
     return p.stock===false || (typeof p.qty==="number" && isFinite(p.qty) && p.qty<=0);
@@ -1430,12 +1473,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 
   function render(){
     var list = visibleProducts();
-    var label = activeFilter==="all" ? "all products" : activeFilter==="cables" ? "USB-C cables" : CAT_LABEL[activeFilter];
-    resultLine.innerHTML = "Showing <strong>"+list.length+"</strong> of "+PRODUCTS.length+" — "+label+
+    var label = activeFilter==="all" ? t("allProducts") : t("cat_"+activeFilter);
+    resultLine.innerHTML = t("showing",list.length,PRODUCTS.length)+" — "+label+
       (searchInput.value.trim() ? ' matching “'+esc(searchInput.value.trim())+'”' : "");
 
     if (!list.length){
-      grid.innerHTML = '<div class="empty"><strong>Nothing matches that search.</strong>Try a different name, or clear the filter to see everything.</div>';
+      grid.innerHTML = '<div class="empty"><strong>'+t('noMatch')+'</strong>'+t('noMatch2')+'</div>';
       return;
     }
     grid.innerHTML = list.map(function(p){
@@ -1444,7 +1487,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       var cartCountForCard = cart[p.id] || 0;
       var cardAction;
       if (out){
-        cardAction = '<button class="add" type="button" disabled aria-disabled="true" aria-label="'+esc(p.name)+' is out of stock">Out of stock</button>';
+        cardAction = '<button class="add" type="button" disabled aria-disabled="true" aria-label="'+esc(p.name)+' is out of stock">'+t("out")+'</button>';
       } else if (cartCountForCard > 0){
         cardAction = '<span class="qty card-qty" aria-label="'+cartCountForCard+' × '+esc(p.name)+' in your order list">' +
           '<button type="button" data-card-dec="'+p.id+'" aria-label="Remove one '+esc(p.name)+' from order list">−</button>' +
@@ -1453,7 +1496,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           '<button class="undo-btn" type="button" data-card-remove="'+p.id+'" aria-label="Undo — remove '+esc(p.name)+' from order list" title="Undo / remove"><span class="material-symbols-rounded" aria-hidden="true">undo</span></button>' +
         '</span>';
       } else {
-        cardAction = '<button class="add" type="button" data-add="'+p.id+'" aria-label="Add '+esc(p.name)+' to order list">Add to list</button>';
+        cardAction = '<button class="add" type="button" data-add="'+p.id+'" aria-label="Add '+esc(p.name)+' to order list">'+t("addList")+'</button>';
       }
       var imgs = Array.isArray(p.imgs) ? p.imgs.filter(function(x){return typeof x==="string" && x;}) : [];
       var tile;
@@ -1536,7 +1579,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       } else { waBtn.href = "#"; waBtn.setAttribute("aria-disabled","true"); }
     }
     if (!entries.length){
-      drawerItems.innerHTML = '<div class="drawer-empty"><strong>Your list is empty.</strong>Add an IEM, cable, or adapter and it will show up here with the total.</div>';
+      drawerItems.innerHTML = '<div class="drawer-empty"><strong>'+t('emptyList')+'</strong>'+t('emptyList2')+'</div>';
       return;
     }
     drawerItems.innerHTML = entries.map(function(e){
@@ -1544,13 +1587,13 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       return '<div class="line-item">' +
         '<div class="info">' +
           '<div class="name">'+esc(p.name)+'</div>' +
-          '<div class="unit">'+p.price+' TND each</div>' +
+          '<div class="unit">'+p.price+' TND '+t('each')+'</div>' +
           '<span class="line-actions"><span class="qty">' +
             '<button type="button" data-dec="'+p.id+'" aria-label="Remove one '+esc(p.name)+'">−</button>' +
             '<span class="q">'+e.qty+'</span>' +
             '<button type="button" data-inc="'+p.id+'" aria-label="Add one more '+esc(p.name)+'">+</button>' +
           '</span>' +
-          '<button class="drawer-undo" type="button" data-remove="'+p.id+'" aria-label="Undo — remove '+esc(p.name)+' from order list" title="Undo / remove"><span class="material-symbols-rounded" aria-hidden="true">undo</span>Remove</button></span>' +
+          '<button class="drawer-undo" type="button" data-remove="'+p.id+'" aria-label="Undo — remove '+esc(p.name)+' from order list" title="Undo / remove"><span class="material-symbols-rounded" aria-hidden="true">undo</span>'+t("remove")+'</button></span>' +
         '</div>' +
         '<div class="line-total">'+(p.price*e.qty)+' TND</div>' +
       '</div>';
@@ -1600,7 +1643,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       var iid = incBtn.getAttribute("data-card-inc");
       var iprod = byId(iid);
       if (iprod && typeof iprod.qty === "number" && (cart[iid]||0) >= iprod.qty){
-        showToast("Only "+iprod.qty+(iprod.qty===1?" piece":" pieces")+" left");
+        showToast(t("onlyLeft",iprod.qty));
         return;
       }
       cart[iid] = (cart[iid]||0) + 1;
@@ -1617,7 +1660,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     var id = btn.getAttribute("data-add");
     var prod = byId(id);
     if (prod && typeof prod.qty === "number" && (cart[id]||0) >= prod.qty){
-      showToast("Only "+prod.qty+(prod.qty===1?" piece":" pieces")+" left");
+      showToast(t("onlyLeft",prod.qty));
       return;
     }
     cart[id] = (cart[id]||0) + 1;
@@ -1658,7 +1701,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       return; }
     if (inc){ var i=inc.getAttribute("data-inc"); var ip=byId(i);
       if (ip && typeof ip.qty === "number" && (cart[i]||0) >= ip.qty){
-        showToast("Only "+ip.qty+(ip.qty===1?" piece":" pieces")+" left");
+        showToast(t("onlyLeft",ip.qty));
       } else cart[i]=(cart[i]||0)+1; }
     if (dec){ var d=dec.getAttribute("data-dec"); cart[d]=(cart[d]||0)-1; if (cart[d]<=0) delete cart[d]; }
     if (inc||dec){ renderCart(); render(); }
@@ -1781,7 +1824,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
             : '') +
         '</div>' +
         '<div class="detail-info">' +
-          '<span class="detail-cat">'+CAT_LABEL[p.cat]+'</span>' +
+          '<span class="detail-cat">'+t('cat_'+p.cat)+'</span>' +
           '<h1 id="detailName">'+esc(p.name)+'</h1>' +
           '<div>'+piecesBadge(p)+'</div>' +
           '<div class="detail-price">'+p.price+' <small>TND</small></div>' +
@@ -1797,30 +1840,30 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
                 '<span class="q">'+detailQty+'</span>' +
                 '<button type="button" data-detail-inc aria-label="Increase quantity">+</button>' +
               '</span>' +
-              '<button class="detail-add" type="button" data-detail-add'+(out?' disabled':'')+'>'+(out?"Out of stock":"Add to order list")+'</button>' +
+              '<button class="detail-add" type="button" data-detail-add'+(out?' disabled':'')+'>'+(out?t("out"):t("addOrder"))+'</button>' +
             '</div>' +
             '<a class="wa-btn" href="'+waLink(p, detailQty)+'" target="_blank" rel="noopener">' +
-              '<span class="material-symbols-rounded" aria-hidden="true">chat</span>Buy on WhatsApp</a>' +
-            '<button class="inq-btn" type="button" data-inquiry="'+esc(p.name)+'"><span class="material-symbols-rounded" aria-hidden="true">mail</span>Send inquiry</button>' +
+              '<span class="material-symbols-rounded" aria-hidden="true">chat</span>'+t("buyWa")+'</a>' +
+            '<button class="inq-btn" type="button" data-inquiry="'+esc(p.name)+'"><span class="material-symbols-rounded" aria-hidden="true">mail</span>'+t("sendInq")+'</button>' +
           '</div>' +
           '<div class="trust">' +
-            '<div><span class="material-symbols-rounded" aria-hidden="true">local_shipping</span><span>Delivery across Tunisia via post office: 5 TND, payment in advance.</span></div>' +
-            '<div><span class="material-symbols-rounded" aria-hidden="true">payments</span><span>Pay on confirmation — nothing is charged on this site.</span></div>' +
-            '<div><span class="material-symbols-rounded" aria-hidden="true">chat</span><span>Questions first? Message on WhatsApp before ordering.</span></div>' +
+            '<div><span class="material-symbols-rounded" aria-hidden="true">local_shipping</span><span>'+t("delivery")+'</span></div>' +
+            '<div><span class="material-symbols-rounded" aria-hidden="true">payments</span><span>'+t("payConfirm")+'</span></div>' +
+            '<div><span class="material-symbols-rounded" aria-hidden="true">chat</span><span>'+t("questions")+'</span></div>' +
           '</div>' +
         '</div>' +
       '</div>' +
       (specs.length
-        ? '<section class="specs-section"><h2>Full specs</h2>' +
+        ? '<section class="specs-section"><h2>'+t('fullSpecs')+'</h2>' +
           '<ul class="detail-specs">' + specs.map(function(x){return '<li>'+esc(x)+'</li>';}).join("") + '</ul></section>'
         : '') +
       (related.length
-        ? '<section class="related"><h2>You may also like</h2><div class="related-grid">' +
+        ? '<section class="related"><h2>'+t('alsoLike')+'</h2><div class="related-grid">' +
           related.map(relatedCard).join("") + '</div></section>'
         : '') +
       '<div class="detail-foot">' +
         '<div class="detail-foot-price">'+(p.price*detailQty)+' <small>TND</small></div>' +
-        '<button class="detail-add" type="button" data-detail-add'+(out?' disabled':'')+'>'+(out?"Out of stock":"Add to list")+'</button>' +
+        '<button class="detail-add" type="button" data-detail-add'+(out?' disabled':'')+'>'+(out?t("out"):t("addList"))+'</button>' +
         '<a class="wa-btn" href="'+waLink(p, detailQty)+'" target="_blank" rel="noopener">' +
           '<span class="material-symbols-rounded" aria-hidden="true">chat</span>WhatsApp</a>' +
       '</div>';
@@ -1898,7 +1941,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     if (thumb){ detailPhoto = Number(thumb.getAttribute("data-detail-thumb")); renderDetail(); var tb=detail.querySelector("[data-detail-thumb=\""+thumb.getAttribute("data-detail-thumb")+"\"]"); if(tb) tb.focus({preventScroll:true}); return; }
     var p = byId(detailId); if (!p) return;
     if (ev.target.closest && ev.target.closest("[data-detail-inc]")){
-      if (typeof p.qty==="number" && detailQty >= p.qty) showToast("Only "+p.qty+(p.qty===1?" piece":" pieces")+" left");
+      if (typeof p.qty==="number" && detailQty >= p.qty) showToast(t("onlyLeft",p.qty));
       else detailQty++;
       renderDetail(); var ib=detail.querySelector("[data-detail-inc]"); if(ib) ib.focus({preventScroll:true}); return;
     }
@@ -1908,7 +1951,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     }
     if (ev.target.closest && ev.target.closest("[data-detail-add]")){
       if (typeof p.qty==="number" && (cart[p.id]||0)+detailQty > p.qty){
-        showToast("Only "+p.qty+(p.qty===1?" piece":" pieces")+" left"); return;
+        showToast(t("onlyLeft",p.qty)); return;
       }
       cart[p.id] = (cart[p.id]||0) + detailQty;
       renderCart(); render();
@@ -2207,6 +2250,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   });
 })();
 
+  applyLang();
   /* ---------- Inquiry form ---------- */
   var INQUIRY_API = "https://plugadgets-inquiries.ziedzaabi52.workers.dev";
   var inqProductName = "";
