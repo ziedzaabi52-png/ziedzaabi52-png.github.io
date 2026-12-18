@@ -1011,6 +1011,91 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     padding:15px;min-height:54px;text-decoration:none}
   .wa-btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
   .drawer-foot .wa-btn{margin-top:10px}
+
+  /* ---------- Checkout page ---------- */
+  var coOverlay=document.getElementById("checkoutOverlay"), coStep=1;
+  function renderCheckout(){
+    var entries=cartEntries(), sub=cartSum(), del=entries.length?5:0;
+    document.getElementById("coItems").innerHTML = entries.length ? entries.map(function(e){
+      var p=e.product, img=(p.imgs&&p.imgs[0])||"";
+      return '<div class="co-item">'+(img?'<img src="'+img+'" alt="">':'<span></span>')+
+        '<div><div class="nm">'+esc(p.name)+'</div>'+
+        '<div class="acts"><button type="button" data-co-remove="'+p.id+'">'+t("remove")+'</button> | '+
+        '<button type="button" data-co-save="'+p.id+'">'+t("saveLater")+'</button></div></div>'+
+        '<div class="co-right"><div class="co-price">'+fmtPrice(p.price*e.qty)+'</div>'+
+        '<span class="co-qty"><button type="button" data-co-dec="'+p.id+'">−</button><span>'+e.qty+'</span>'+
+        '<button type="button" data-co-inc="'+p.id+'">+</button></span></div></div>';
+    }).join("") : '<div class="drawer-empty"><strong>'+t("emptyList")+'</strong>'+t("emptyList2")+'</div>';
+    document.getElementById("coDelivery").innerHTML=fmtPrice(del);
+    document.getElementById("coSubtotal").innerHTML=fmtPrice(sub);
+    document.getElementById("coTotal").innerHTML=fmtPrice(sub+del);
+    document.getElementById("coContinue").disabled=!entries.length;
+  }
+  function openCheckout(){
+    closeDrawer(); coStep=1;
+    document.getElementById("coForm").classList.remove("open");
+    document.getElementById("coContinue").innerHTML=t("continueBtn")+" ›";
+    renderCheckout();
+    coOverlay.classList.add("open");
+    document.body.style.overflow="hidden";
+    coOverlay.scrollTop=0;
+  }
+  function closeCheckout(){ coOverlay.classList.remove("open"); document.body.style.overflow=""; }
+  document.getElementById("openCheckout").addEventListener("click",openCheckout);
+  document.getElementById("coClose").addEventListener("click",closeCheckout);
+  document.getElementById("coBack").addEventListener("click",closeCheckout);
+  document.getElementById("coApply").addEventListener("click",function(){
+    var v=document.getElementById("coCode").value.trim();
+    document.getElementById("coCodeMsg").textContent=v?t("invalidCode"):"";
+    document.getElementById("coCodeMsg").style.color="#e11d48";
+  });
+  coOverlay.addEventListener("click",function(ev){
+    var inc=ev.target.closest("[data-co-inc]"), dec=ev.target.closest("[data-co-dec]"),
+        rem=ev.target.closest("[data-co-remove]"), sav=ev.target.closest("[data-co-save]");
+    if(inc){var i=inc.getAttribute("data-co-inc"),ip=byId(i);
+      if(ip&&typeof ip.qty==="number"&&(cart[i]||0)>=ip.qty) showToast(t("onlyLeft",ip.qty));
+      else cart[i]=(cart[i]||0)+1;}
+    if(dec){var d=dec.getAttribute("data-co-dec");cart[d]=(cart[d]||0)-1;if(cart[d]<=0)delete cart[d];}
+    if(rem){delete cart[rem.getAttribute("data-co-remove")];}
+    if(sav){var sv=sav.getAttribute("data-co-save");
+      try{var saved=JSON.parse(localStorage.getItem("savedLater")||"[]");
+        if(saved.indexOf(sv)<0)saved.push(sv);
+        localStorage.setItem("savedLater",JSON.stringify(saved));}catch(e){}
+      delete cart[sv]; showToast(t("saveLater"));}
+    if(inc||dec||rem||sav){renderCart();render();renderCheckout();}
+  });
+  document.getElementById("coContinue").addEventListener("click",function(){
+    if(coStep===1){
+      coStep=2;
+      document.getElementById("coForm").classList.add("open");
+      this.innerHTML=t("confirmWa")+" ›";
+      document.getElementById("coName").focus();
+      return;
+    }
+    var name=document.getElementById("coName").value.trim(),
+        phone=document.getElementById("coPhone").value.trim(),
+        addr=document.getElementById("coAddress").value.trim();
+    if(!name||!phone||!addr){ showToast(t("details")); return; }
+    var lines=["Hello, I'd like to order from plugadgets.com:",""];
+    cartEntries().forEach(function(e){lines.push("• "+e.product.name+" × "+e.qty+" — "+(e.product.price*e.qty)+" TND");});
+    lines.push("","Subtotal: "+cartSum()+" TND","Delivery: 5 TND","Total: "+(cartSum()+5)+" TND","",
+      "Name: "+name,"Phone: "+phone,"Address: "+addr,"","Please confirm availability. Thanks!");
+    window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+  });
+  /* Buy buttons open checkout */
+  document.addEventListener("click",function(ev){
+    var wa=ev.target.closest(".wa-btn,.wa-mini");
+    if(!wa||wa.id==="waOrder") return;
+    ev.preventDefault();
+    if(detailId && wa.closest("#productPage")){
+      cart[detailId]=Math.max(cart[detailId]||0,detailQty);
+    } else {
+      var card=wa.closest("[data-card]");
+      if(card){var cid=card.getAttribute("data-card"); if(!cart[cid])cart[cid]=1;}
+    }
+    renderCart(); render(); openCheckout();
+  },true);
+
   /* ---------- Product page (Linsoul-style) ---------- */
   body.product-open .hero,body.product-open .controls,body.product-open #grid,body.product-open .how{display:none}
   .product-page{padding:20px 0 8px}
@@ -1407,6 +1492,51 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     padding:15px 18px;margin-bottom:10px}
   .faq summary{font-weight:800;cursor:pointer}
   .faq p{color:var(--muted);line-height:1.6;margin:10px 0 2px}
+
+  .checkout-btn{width:100%;border:0;border-radius:13px;padding:15px;font-weight:900;cursor:pointer;
+    background:linear-gradient(135deg,#c6f04a,#7fae12);color:#16210a;font-size:1rem;margin-bottom:10px}
+  .co-overlay{position:fixed;inset:0;z-index:120;background:var(--bg,#f7f7f2);overflow-y:auto;display:none}
+  .co-overlay.open{display:block;animation:screenIn .25s ease}
+  .co-wrap{max-width:1120px;margin:0 auto;padding:26px 18px 60px}
+  .co-steps{display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:700;margin-bottom:20px;flex-wrap:wrap}
+  .co-steps b{color:var(--ink)}
+  .co-close{margin-inline-start:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface,#fff);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .co-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start}
+  @media(max-width:820px){.co-grid{grid-template-columns:1fr}}
+  .co-title{font-size:1.5rem;font-weight:950;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 18px}
+  .co-item{display:grid;grid-template-columns:78px 1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+  .co-item img{width:78px;height:78px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#fff}
+  .co-item .nm{font-weight:900;text-transform:uppercase;line-height:1.3}
+  .co-item .acts{margin-top:8px;color:var(--muted);font-size:.9rem}
+  .co-item .acts button{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;padding:0}
+  .co-item .acts button:hover{color:#e11d48;text-decoration:underline}
+  .co-right{text-align:end}
+  .co-price{font-weight:950;font-size:1.05rem;margin-bottom:10px}
+  .co-qty{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface,#fff)}
+  .co-qty button{width:38px;height:40px;border:0;background:none;color:var(--ink);font-size:1.1rem;cursor:pointer}
+  .co-qty span{min-width:36px;display:grid;place-items:center;font-weight:800}
+  .co-card{border:1px solid var(--line);border-radius:18px;background:var(--surface,#fff);padding:22px;
+    box-shadow:0 20px 44px -28px rgba(20,30,10,.4);position:sticky;top:18px}
+  .co-row{display:flex;justify-content:space-between;padding:7px 0;color:var(--muted)}
+  .co-row.total{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;color:var(--ink);font-weight:950;font-size:1.1rem}
+  .co-discount{display:flex;gap:0;margin:16px 0}
+  .co-discount input{flex:1;min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px 0 0 10px;
+    background:var(--surface,#fff);color:var(--ink);font:inherit}
+  html[lang="ar"] .co-discount input{border-radius:0 10px 10px 0}
+  .co-discount button{padding:13px 18px;border:1px solid var(--line);border-inline-start:0;border-radius:0 10px 10px 0;
+    background:var(--surface2,#eee);color:var(--ink);font-weight:800;cursor:pointer}
+  html[lang="ar"] .co-discount button{border-radius:10px 0 0 10px}
+  .co-continue{width:100%;border:0;border-radius:12px;padding:16px;font-weight:900;font-size:1rem;cursor:pointer;
+    background:linear-gradient(135deg,#c6f04a,#7fae12);color:#16210a}
+  .co-continue:disabled{opacity:.45;cursor:not-allowed}
+  .co-back{display:block;text-align:center;margin-top:16px;color:var(--muted);background:none;border:0;width:100%;cursor:pointer;font:inherit;font-weight:700}
+  .co-form{display:none;margin-top:22px}
+  .co-form.open{display:block}
+  .co-form label{display:block;font-weight:800;margin:12px 0 6px}
+  .co-form input,.co-form textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid var(--line);
+    border-radius:12px;background:var(--surface,#fff);color:var(--ink);font:inherit}
+  .co-msg{font-size:.88rem;margin-top:6px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0">
 <style>.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}</style>
@@ -1588,11 +1718,41 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   <div class="drawer-foot">
     <div class="total-row"><span class="lbl" data-i18n="total">Total</span><span class="amt" id="cartTotal">0 TND</span></div>
     <p class="drawer-note" data-i18n="drawerNote">Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.</p>
+    <button class="checkout-btn" id="openCheckout" type="button" data-i18n="checkout">Checkout</button>
     <button class="copy-btn" id="copyOrder" type="button" disabled data-i18n="copyOrder">Copy order</button>
     <a class="wa-btn" id="waOrder" href="#" target="_blank" rel="noopener" aria-disabled="true"><span class="material-symbols-rounded" aria-hidden="true">chat</span><span data-i18n="sendWa">Send order on WhatsApp</span></a>
     <button class="clear-btn" id="clearCart" type="button" data-i18n="clearList">Clear list</button>
   </div>
 </aside>
+
+<div class="co-overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="co-wrap">
+    <div class="co-steps"><b data-i18n="checkout">Checkout</b><span>›</span><span data-i18n="details">Your details</span><span>›</span><span>WhatsApp</span>
+      <button type="button" class="co-close" id="coClose" aria-label="Close"><span class="material-symbols-rounded" aria-hidden="true">close</span></button></div>
+    <div class="co-grid">
+      <div>
+        <h2 class="co-title" data-i18n="orderSummary">Order summary</h2>
+        <div id="coItems"></div>
+        <form class="co-form" id="coForm">
+          <h3 data-i18n="details">Your details</h3>
+          <label data-i18n="yourName">Your name</label><input id="coName" required autocomplete="name">
+          <label data-i18n="phone">Phone number</label><input id="coPhone" required inputmode="tel" autocomplete="tel">
+          <label data-i18n="address">Address / city</label><textarea id="coAddress" rows="2" required></textarea>
+        </form>
+      </div>
+      <div class="co-card">
+        <div class="co-row"><span data-i18n="deliveryLbl">Delivery</span><span id="coDelivery"></span></div>
+        <div class="co-row"><span data-i18n="subtotal">Subtotal</span><span id="coSubtotal"></span></div>
+        <div class="co-row total"><span data-i18n="total">Total</span><span id="coTotal"></span></div>
+        <div class="co-discount"><input id="coCode" data-i18n-ph="discountPh" placeholder="Gift card or discount code">
+          <button type="button" id="coApply" data-i18n="apply">Apply</button></div>
+        <div class="co-msg" id="coCodeMsg"></div>
+        <button type="button" class="co-continue" id="coContinue"><span data-i18n="continueBtn">Continue</span> ›</button>
+        <button type="button" class="co-back" id="coBack">‹ <span data-i18n="continueShopping">Continue shopping</span></button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="inq-modal" id="inqModal" role="dialog" aria-modal="true" aria-labelledby="inqModalTitle">
   <div class="inq-card">
@@ -1625,11 +1785,11 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   "use strict";
   /* ---------- Languages EN / FR / AR ---------- */
   var I18N = {
-   en:{banner:"Delivery across Tunisia via post office: <b>5 TND</b>, payment in advance",navIems:"IEMs",navCables:"USB-C Cables",navCablesCap:"USB-C Cables",navAdapters:"USB-C Adapters",navDacs:"DACs",orderList:"Order list",tagline:"Gear that just plugs in",all:"All",searchPh:"Search ND Leo, Thunderbolt, DAC…",sortFeatured:"Sort: Featured",sortLow:"Price: low to high",sortHigh:"Price: high to low",sortName:"Name: A to Z",howTitle:"How to order",howText:"Build your list, send it, and availability and delivery are confirmed with you directly.",step1:"Add the IEMs, cables, or adapters you want to your order list.",step2:"Open the order list and tap <strong>Copy order</strong> — items and total included.",step3:"Paste it into your message to the seller to confirm stock and delivery.",inqTitle:"Send an inquiry",inqText:"Want to buy something or ask a question? Write your name, phone number and message — the seller receives it directly and will contact you.",foot1:"<strong>plugadgets.com</strong> — IEMs, USB-C Cables, adapters & DACs.",foot2:"All prices in TND. Confirm availability before ordering.",yourList:"Your order list",total:"Total",drawerNote:"Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.",copyOrder:"Copy order",sendWa:"Send order on WhatsApp",clearList:"Clear list",yourName:"Your name",phone:"Phone number",yourMsg:"Your message",namePh:"Name",msgPh:"I want to buy… / I have a question about…",sendInq:"Send inquiry",filters:"Filters",share:"Share",copyLink:"Copy link",linkCopied:"Link copied!",maxPrice:"Max price",priceRange:"Price range",inStockOnly:"In stock only",onSale:"On sale",lowStock:"Low stock",clearFilters:"Clear filters",out:"Out of stock",addList:"Add to list",addOrder:"Add to order list",buyWa:"Buy on WhatsApp",delivery:"Delivery across Tunisia via post office: 5 TND, payment in advance.",payConfirm:"Pay on confirmation — nothing is charged on this site.",questions:"Questions first? Message on WhatsApp before ordering.",fullSpecs:"Full specs",alsoLike:"You may also like",allProducts:"all products",noMatch:"Nothing matches that search.",noMatch2:"Try a different name, or clear the filter to see everything.",emptyList:"Your list is empty.",emptyList2:"Add an IEM, cable, or adapter and it will show up here with the total.",each:"each",remove:"Remove",cat_iems:"IEMs",cat_cables:"USB-C Cables",cat_adapters:"USB-C Adapters",cat_dacs:"DACs",
+   en:{banner:"Delivery across Tunisia via post office: <b>5 TND</b>, payment in advance",navIems:"IEMs",navCables:"USB-C Cables",navCablesCap:"USB-C Cables",navAdapters:"USB-C Adapters",navDacs:"DACs",orderList:"Order list",tagline:"Gear that just plugs in",all:"All",searchPh:"Search ND Leo, Thunderbolt, DAC…",sortFeatured:"Sort: Featured",sortLow:"Price: low to high",sortHigh:"Price: high to low",sortName:"Name: A to Z",howTitle:"How to order",howText:"Build your list, send it, and availability and delivery are confirmed with you directly.",step1:"Add the IEMs, cables, or adapters you want to your order list.",step2:"Open the order list and tap <strong>Copy order</strong> — items and total included.",step3:"Paste it into your message to the seller to confirm stock and delivery.",inqTitle:"Send an inquiry",inqText:"Want to buy something or ask a question? Write your name, phone number and message — the seller receives it directly and will contact you.",foot1:"<strong>plugadgets.com</strong> — IEMs, USB-C Cables, adapters & DACs.",foot2:"All prices in TND. Confirm availability before ordering.",yourList:"Your order list",total:"Total",drawerNote:"Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.",copyOrder:"Copy order",sendWa:"Send order on WhatsApp",clearList:"Clear list",yourName:"Your name",phone:"Phone number",yourMsg:"Your message",namePh:"Name",msgPh:"I want to buy… / I have a question about…",sendInq:"Send inquiry",filters:"Filters",share:"Share",checkout:"Checkout",orderSummary:"Order summary",deliveryLbl:"Delivery",subtotal:"Subtotal",continueBtn:"Continue",continueShopping:"Continue shopping",saveLater:"Save for later",discountPh:"Gift card or discount code",apply:"Apply",details:"Your details",address:"Address / city",confirmWa:"Confirm order on WhatsApp",invalidCode:"Invalid code",copyLink:"Copy link",linkCopied:"Link copied!",maxPrice:"Max price",priceRange:"Price range",inStockOnly:"In stock only",onSale:"On sale",lowStock:"Low stock",clearFilters:"Clear filters",out:"Out of stock",addList:"Add to list",addOrder:"Add to order list",buyWa:"Buy on WhatsApp",delivery:"Delivery across Tunisia via post office: 5 TND, payment in advance.",payConfirm:"Pay on confirmation — nothing is charged on this site.",questions:"Questions first? Message on WhatsApp before ordering.",fullSpecs:"Full specs",alsoLike:"You may also like",allProducts:"all products",noMatch:"Nothing matches that search.",noMatch2:"Try a different name, or clear the filter to see everything.",emptyList:"Your list is empty.",emptyList2:"Add an IEM, cable, or adapter and it will show up here with the total.",each:"each",remove:"Remove",cat_iems:"IEMs",cat_cables:"USB-C Cables",cat_adapters:"USB-C Adapters",cat_dacs:"DACs",
      home:"Home",addedList:function(n){return n+" added to your order list";},removedList:function(n){return n+" removed from your order list";},listCleared:"Order list cleared",orderCopied:"Order copied — paste it into your message to the seller",copyFailed:"Copy didn't work here — your list and total are shown above",onlyLeft:function(n){return "Only "+n+" left";},pcsLeft:function(n){return n+" left";},showing:function(a,b){return "Showing <strong>"+a+"</strong> of "+b;}},
-   fr:{banner:"Livraison dans toute la Tunisie par la poste : <b>5 TND</b>, paiement à l'avance",navIems:"Écouteurs IEM",navCables:"Câbles USB-C",navCablesCap:"Câbles USB-C",navAdapters:"Adaptateurs USB-C",navDacs:"DACs",orderList:"Ma commande",tagline:"Le matériel qui se branche, tout simplement",all:"Tout",searchPh:"Rechercher ND Leo, Thunderbolt, DAC…",sortFeatured:"Tri : en vedette",sortLow:"Prix : croissant",sortHigh:"Prix : décroissant",sortName:"Nom : A à Z",howTitle:"Comment commander",howText:"Composez votre liste, envoyez-la, et la disponibilité et la livraison sont confirmées directement avec vous.",step1:"Ajoutez les écouteurs, câbles ou adaptateurs souhaités à votre liste.",step2:"Ouvrez la liste et touchez <strong>Copier la commande</strong> — articles et total inclus.",step3:"Collez-la dans votre message au vendeur pour confirmer le stock et la livraison.",inqTitle:"Envoyer une demande",inqText:"Vous voulez acheter ou poser une question ? Écrivez votre nom, votre numéro de téléphone et votre message — le vendeur le reçoit directement et vous contactera.",foot1:"<strong>plugadgets.com</strong> — Écouteurs IEM, câbles USB-C, adaptateurs et DACs.",foot2:"Tous les prix en TND. Confirmez la disponibilité avant de commander.",yourList:"Votre commande",total:"Total",drawerNote:"Copiez votre commande et envoyez-la au vendeur pour confirmer la disponibilité et la livraison. Rien n'est facturé ici.",copyOrder:"Copier la commande",sendWa:"Envoyer sur WhatsApp",clearList:"Vider la liste",yourName:"Votre nom",phone:"Numéro de téléphone",yourMsg:"Votre message",namePh:"Nom",msgPh:"Je veux acheter… / J'ai une question sur…",sendInq:"Envoyer la demande",filters:"Filtres",share:"Partager",copyLink:"Copier le lien",linkCopied:"Lien copié !",maxPrice:"Prix max",priceRange:"Fourchette de prix",inStockOnly:"En stock seulement",onSale:"En promo",lowStock:"Stock faible",clearFilters:"Effacer les filtres",out:"Rupture de stock",addList:"Ajouter",addOrder:"Ajouter à la commande",buyWa:"Acheter sur WhatsApp",delivery:"Livraison dans toute la Tunisie par la poste : 5 TND, paiement à l'avance.",payConfirm:"Paiement à la confirmation — rien n'est facturé sur ce site.",questions:"Une question d'abord ? Écrivez sur WhatsApp avant de commander.",fullSpecs:"Caractéristiques complètes",alsoLike:"Vous aimerez aussi",allProducts:"tous les produits",noMatch:"Aucun résultat pour cette recherche.",noMatch2:"Essayez un autre nom ou effacez le filtre.",emptyList:"Votre liste est vide.",emptyList2:"Ajoutez un produit et il apparaîtra ici avec le total.",each:"l'unité",remove:"Retirer",cat_iems:"Écouteurs IEM",cat_cables:"Câbles USB-C",cat_adapters:"Adaptateurs USB-C",cat_dacs:"DACs",
+   fr:{banner:"Livraison dans toute la Tunisie par la poste : <b>5 TND</b>, paiement à l'avance",navIems:"Écouteurs IEM",navCables:"Câbles USB-C",navCablesCap:"Câbles USB-C",navAdapters:"Adaptateurs USB-C",navDacs:"DACs",orderList:"Ma commande",tagline:"Le matériel qui se branche, tout simplement",all:"Tout",searchPh:"Rechercher ND Leo, Thunderbolt, DAC…",sortFeatured:"Tri : en vedette",sortLow:"Prix : croissant",sortHigh:"Prix : décroissant",sortName:"Nom : A à Z",howTitle:"Comment commander",howText:"Composez votre liste, envoyez-la, et la disponibilité et la livraison sont confirmées directement avec vous.",step1:"Ajoutez les écouteurs, câbles ou adaptateurs souhaités à votre liste.",step2:"Ouvrez la liste et touchez <strong>Copier la commande</strong> — articles et total inclus.",step3:"Collez-la dans votre message au vendeur pour confirmer le stock et la livraison.",inqTitle:"Envoyer une demande",inqText:"Vous voulez acheter ou poser une question ? Écrivez votre nom, votre numéro de téléphone et votre message — le vendeur le reçoit directement et vous contactera.",foot1:"<strong>plugadgets.com</strong> — Écouteurs IEM, câbles USB-C, adaptateurs et DACs.",foot2:"Tous les prix en TND. Confirmez la disponibilité avant de commander.",yourList:"Votre commande",total:"Total",drawerNote:"Copiez votre commande et envoyez-la au vendeur pour confirmer la disponibilité et la livraison. Rien n'est facturé ici.",copyOrder:"Copier la commande",sendWa:"Envoyer sur WhatsApp",clearList:"Vider la liste",yourName:"Votre nom",phone:"Numéro de téléphone",yourMsg:"Votre message",namePh:"Nom",msgPh:"Je veux acheter… / J'ai une question sur…",sendInq:"Envoyer la demande",filters:"Filtres",share:"Partager",checkout:"Commander",orderSummary:"Résumé de la commande",deliveryLbl:"Livraison",subtotal:"Sous-total",continueBtn:"Continuer",continueShopping:"Continuer vos achats",saveLater:"Save for Later",discountPh:"Gift card or discount code",apply:"Appliquer",details:"Vos coordonnées",address:"Adresse / ville",confirmWa:"Confirmer sur WhatsApp",invalidCode:"Code invalide",copyLink:"Copier le lien",linkCopied:"Lien copié !",maxPrice:"Prix max",priceRange:"Fourchette de prix",inStockOnly:"En stock seulement",onSale:"En promo",lowStock:"Stock faible",clearFilters:"Effacer les filtres",out:"Rupture de stock",addList:"Ajouter",addOrder:"Ajouter à la commande",buyWa:"Acheter sur WhatsApp",delivery:"Livraison dans toute la Tunisie par la poste : 5 TND, paiement à l'avance.",payConfirm:"Paiement à la confirmation — rien n'est facturé sur ce site.",questions:"Une question d'abord ? Écrivez sur WhatsApp avant de commander.",fullSpecs:"Caractéristiques complètes",alsoLike:"Vous aimerez aussi",allProducts:"tous les produits",noMatch:"Aucun résultat pour cette recherche.",noMatch2:"Essayez un autre nom ou effacez le filtre.",emptyList:"Votre liste est vide.",emptyList2:"Ajoutez un produit et il apparaîtra ici avec le total.",each:"l'unité",remove:"Retirer",cat_iems:"Écouteurs IEM",cat_cables:"Câbles USB-C",cat_adapters:"Adaptateurs USB-C",cat_dacs:"DACs",
      home:"Accueil",addedList:function(n){return n+" ajouté à votre commande";},removedList:function(n){return n+" retiré de votre commande";},listCleared:"Commande vidée",orderCopied:"Commande copiée — collez-la dans votre message au vendeur",copyFailed:"La copie n'a pas fonctionné — votre liste et le total sont affichés ci-dessus",onlyLeft:function(n){return "Plus que "+n;},pcsLeft:function(n){return n+" restants";},showing:function(a,b){return "Affichage de <strong>"+a+"</strong> sur "+b;}},
-   ar:{banner:"التوصيل إلى كامل تونس عبر البريد: <b>5 د.ت</b>، الدفع مسبقاً",navIems:"سماعات IEM",navCables:"كابلات USB-C",navCablesCap:"كابلات USB-C",navAdapters:"محولات USB-C",navDacs:"DACs",orderList:"قائمة الطلب",tagline:"معدات تُوصَل وتعمل مباشرة",all:"الكل",searchPh:"ابحث عن ND Leo، Thunderbolt، DAC…",sortFeatured:"الترتيب: المميز",sortLow:"السعر: من الأقل إلى الأعلى",sortHigh:"السعر: من الأعلى إلى الأقل",sortName:"الاسم: من أ إلى ي",howTitle:"كيفية الطلب",howText:"كوّن قائمتك وأرسلها، وسيتم تأكيد التوفر والتوصيل معك مباشرة.",step1:"أضف السماعات أو الكابلات أو المحولات التي تريدها إلى قائمة الطلب.",step2:"افتح قائمة الطلب واضغط <strong>نسخ الطلب</strong> — المنتجات والمجموع مشمولة.",step3:"الصقها في رسالتك إلى البائع لتأكيد التوفر والتوصيل.",inqTitle:"أرسل استفساراً",inqText:"هل تريد الشراء أو لديك سؤال؟ اكتب اسمك ورقم هاتفك ورسالتك — سيستلمها البائع مباشرة وسيتصل بك.",foot1:"<strong>plugadgets.com</strong> — سماعات IEM وكابلات USB-C ومحولات وDACs.",foot2:"جميع الأسعار بالدينار التونسي. تأكد من التوفر قبل الطلب.",yourList:"قائمة طلبك",total:"المجموع",drawerNote:"انسخ طلبك وأرسله إلى البائع لتأكيد التوفر والتوصيل. لا يتم خصم أي مبلغ هنا.",copyOrder:"نسخ الطلب",sendWa:"إرسال الطلب عبر واتساب",clearList:"مسح القائمة",yourName:"اسمك",phone:"رقم الهاتف",yourMsg:"رسالتك",namePh:"الاسم",msgPh:"أريد شراء… / لدي سؤال حول…",sendInq:"إرسال الاستفسار",filters:"الفلاتر",share:"شارك",copyLink:"نسخ الرابط",linkCopied:"تم نسخ الرابط!",maxPrice:"أقصى سعر",priceRange:"نطاق السعر",inStockOnly:"المتوفر فقط",onSale:"في التخفيض",lowStock:"كمية قليلة",clearFilters:"مسح الفلاتر",out:"غير متوفر",addList:"أضف إلى القائمة",addOrder:"أضف إلى قائمة الطلب",buyWa:"اشترِ عبر واتساب",delivery:"التوصيل إلى كامل تونس عبر البريد: 5 د.ت، الدفع مسبقاً.",payConfirm:"الدفع عند التأكيد — لا يتم خصم أي مبلغ في هذا الموقع.",questions:"لديك سؤال أولاً؟ راسلنا على واتساب قبل الطلب.",fullSpecs:"المواصفات الكاملة",alsoLike:"قد يعجبك أيضاً",allProducts:"كل المنتجات",noMatch:"لا توجد نتائج مطابقة.",noMatch2:"جرّب اسماً آخر أو امسح عامل التصفية.",emptyList:"قائمتك فارغة.",emptyList2:"أضف منتجاً وسيظهر هنا مع المجموع.",each:"للقطعة",remove:"إزالة",cat_iems:"سماعات IEM",cat_cables:"كابلات USB-C",cat_adapters:"محولات USB-C",cat_dacs:"DACs",
+   ar:{banner:"التوصيل إلى كامل تونس عبر البريد: <b>5 د.ت</b>، الدفع مسبقاً",navIems:"سماعات IEM",navCables:"كابلات USB-C",navCablesCap:"كابلات USB-C",navAdapters:"محولات USB-C",navDacs:"DACs",orderList:"قائمة الطلب",tagline:"معدات تُوصَل وتعمل مباشرة",all:"الكل",searchPh:"ابحث عن ND Leo، Thunderbolt، DAC…",sortFeatured:"الترتيب: المميز",sortLow:"السعر: من الأقل إلى الأعلى",sortHigh:"السعر: من الأعلى إلى الأقل",sortName:"الاسم: من أ إلى ي",howTitle:"كيفية الطلب",howText:"كوّن قائمتك وأرسلها، وسيتم تأكيد التوفر والتوصيل معك مباشرة.",step1:"أضف السماعات أو الكابلات أو المحولات التي تريدها إلى قائمة الطلب.",step2:"افتح قائمة الطلب واضغط <strong>نسخ الطلب</strong> — المنتجات والمجموع مشمولة.",step3:"الصقها في رسالتك إلى البائع لتأكيد التوفر والتوصيل.",inqTitle:"أرسل استفساراً",inqText:"هل تريد الشراء أو لديك سؤال؟ اكتب اسمك ورقم هاتفك ورسالتك — سيستلمها البائع مباشرة وسيتصل بك.",foot1:"<strong>plugadgets.com</strong> — سماعات IEM وكابلات USB-C ومحولات وDACs.",foot2:"جميع الأسعار بالدينار التونسي. تأكد من التوفر قبل الطلب.",yourList:"قائمة طلبك",total:"المجموع",drawerNote:"انسخ طلبك وأرسله إلى البائع لتأكيد التوفر والتوصيل. لا يتم خصم أي مبلغ هنا.",copyOrder:"نسخ الطلب",sendWa:"إرسال الطلب عبر واتساب",clearList:"مسح القائمة",yourName:"اسمك",phone:"رقم الهاتف",yourMsg:"رسالتك",namePh:"الاسم",msgPh:"أريد شراء… / لدي سؤال حول…",sendInq:"إرسال الاستفسار",filters:"الفلاتر",share:"شارك",checkout:"إتمام الطلب",orderSummary:"ملخص الطلب",deliveryLbl:"التوصيل",subtotal:"المجموع الفرعي",continueBtn:"متابعة",continueShopping:"متابعة التسوق",saveLater:"حفظ لاحقاً",discountPh:"بطاقة هدية أو رمز خصم",apply:"تطبيق",details:"بياناتك",address:"العنوان / المدينة",confirmWa:"تأكيد الطلب عبر واتساب",invalidCode:"رمز غير صالح",copyLink:"نسخ الرابط",linkCopied:"تم نسخ الرابط!",maxPrice:"أقصى سعر",priceRange:"نطاق السعر",inStockOnly:"المتوفر فقط",onSale:"في التخفيض",lowStock:"كمية قليلة",clearFilters:"مسح الفلاتر",out:"غير متوفر",addList:"أضف إلى القائمة",addOrder:"أضف إلى قائمة الطلب",buyWa:"اشترِ عبر واتساب",delivery:"التوصيل إلى كامل تونس عبر البريد: 5 د.ت، الدفع مسبقاً.",payConfirm:"الدفع عند التأكيد — لا يتم خصم أي مبلغ في هذا الموقع.",questions:"لديك سؤال أولاً؟ راسلنا على واتساب قبل الطلب.",fullSpecs:"المواصفات الكاملة",alsoLike:"قد يعجبك أيضاً",allProducts:"كل المنتجات",noMatch:"لا توجد نتائج مطابقة.",noMatch2:"جرّب اسماً آخر أو امسح عامل التصفية.",emptyList:"قائمتك فارغة.",emptyList2:"أضف منتجاً وسيظهر هنا مع المجموع.",each:"للقطعة",remove:"إزالة",cat_iems:"سماعات IEM",cat_cables:"كابلات USB-C",cat_adapters:"محولات USB-C",cat_dacs:"DACs",
      home:"الرئيسية",addedList:function(n){return "تمت إضافة "+n+" إلى قائمة الطلب";},removedList:function(n){return "تمت إزالة "+n+" من قائمة الطلب";},listCleared:"تم مسح قائمة الطلب",orderCopied:"تم نسخ الطلب — الصقه في رسالتك إلى البائع",copyFailed:"لم تنجح عملية النسخ — قائمتك والمجموع معروضان أعلاه",onlyLeft:function(n){return "تبقّى "+n+" فقط";},pcsLeft:function(n){return "تبقّى "+n;},showing:function(a,b){return "عرض <strong>"+a+"</strong> من "+b;}}
   };
   var LANG = localStorage.getItem("lang") || "en";
