@@ -89,7 +89,11 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/cvj-kira-aureus.jpg"
+   "images/cvj-kira-aureus.jpg",
+   "images/cvj-kira-aureus-p1.jpg",
+   "images/cvj-kira-aureus-p2.jpg",
+   "images/cvj-kira-aureus-p3.jpg",
+   "images/cvj-kira-aureus-p4.jpg"
   ]
  },
  {
