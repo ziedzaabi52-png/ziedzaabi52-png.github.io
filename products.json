@@ -9,7 +9,9 @@
   "stock": true,
   "qty": 2,
   "imgs": [
-   "images/nd-leo-black-1797591950910-abyl2.jpg"
+   "images/nd-leo-black-1797591950910-abyl2.jpg",
+   "images/nd-leo-black-1797598072938-w05wv.jpg",
+   "images/nd-leo-black-1797598108851-t86eu.jpg"
   ]
  },
  {
@@ -262,14 +264,16 @@
  {
   "id": "dac-he-longzhong",
   "cat": "dacs",
-  "name": "DAC Dongle — He Longzhong Dui",
+  "name": "He Longzhong Dui DAC Dongle — USB-C to 3.5mm",
   "price": 70,
   "oldPrice": 85,
   "spec": "USB-C to 3.5mm DAC dongle · KT02F20 DAC chip · Output up to 27mW @32Ω · SNR 105dB · THD+N 0.01% · Up to 24-bit/192kHz PCM (manufacturer spec) · 120mm cable · Harmonic Empire Long Zhong Dui",
   "stock": true,
   "qty": 2,
   "imgs": [
-   "images/dac-he-longzhong.jpg"
+   "images/dac-he-longzhong.jpg",
+   "images/dac-he-longzhong-1797597866553-5xsee.jpg",
+   "images/dac-he-longzhong-1797597936602-c208p.jpg"
   ]
  },
  {
@@ -282,7 +286,8 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/jcally-jms-dac.jpg"
+   "images/jcally-jms-dac.jpg",
+   "images/jcally-jms-dac-1797597989884-o5qi8.jpg"
   ]
  }
 ]
