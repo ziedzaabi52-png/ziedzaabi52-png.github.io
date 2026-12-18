@@ -1363,9 +1363,9 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       b.setAttribute("aria-pressed", b.getAttribute("data-lang")===LANG ? "true":"false"); });
     var lc=document.getElementById("langCurrent");
     if(lc) lc.textContent = LANG==="ar" ? "عربي" : LANG.toUpperCase();
-    if (typeof render === "function") render();
-    if (typeof renderCart === "function") renderCart();
-    if (typeof detailId !== "undefined" && detailId && typeof renderDetail === "function") renderDetail();
+    try{ if (typeof render === "function") render(); }catch(e){}
+    try{ if (typeof renderCart === "function") renderCart(); }catch(e){}
+    try{ if (typeof detailId !== "undefined" && detailId && typeof renderDetail === "function") renderDetail(); }catch(e){}
   }
   document.querySelectorAll(".lang-drop button").forEach(function(b){
     b.addEventListener("click", function(){
@@ -1390,6 +1390,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     }
   });
 
+
+  applyLang();
 
   /* Real products & prices (TND) from the seller's inventory backup,
      state 2026-12-14. Duplicate listings of the same product are shown once. */
@@ -2110,7 +2112,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     light:["122,150,20","13,138,122","91,107,120"],
     dark:["200,230,74","62,203,181","157,176,191"]
   };
-  function bgBuild(){
+  function bgBuild(){ if(!bctx) return;
     var dpr=Math.min(1.5,window.devicePixelRatio||1);
     bgW=window.innerWidth; bgH=window.innerHeight;
     bgCanvas.width=Math.round(bgW*dpr); bgCanvas.height=Math.round(bgH*dpr);
