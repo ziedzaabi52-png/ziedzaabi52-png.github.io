@@ -185,7 +185,10 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/phixero-100w.jpg"
+   "images/phixero-100w.jpg",
+   "images/phixero-100w-p1.jpg",
+   "images/phixero-100w-p2.jpg",
+   "images/phixero-100w-p3.jpg"
   ]
  },
  {
