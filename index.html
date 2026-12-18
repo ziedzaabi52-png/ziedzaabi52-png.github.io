@@ -1753,6 +1753,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       <div class="co-card"><div class="co-mini" id="coMini"></div>
         <div class="co-row"><span data-i18n="deliveryLbl">Delivery</span><span id="coDelivery"></span></div>
         <div class="co-row"><span data-i18n="subtotal">Subtotal</span><span id="coSubtotal"></span></div>
+        <div class="co-row"><span data-i18n="discountLbl">Discount</span><span id="coDiscount" style="color:#e11d48"></span></div>
         <div class="co-row total"><span data-i18n="total">Total</span><span id="coTotal"></span></div>
         <div class="co-discount"><input id="coCode" data-i18n-ph="discountPh" placeholder="Gift card or discount code">
           <button type="button" id="coApply" data-i18n="apply">Apply</button></div>
@@ -1973,6 +1974,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   var adv = {min:0, max:200, stock:false, sale:false, low:false};
   var cart = {};
   try{ cart = JSON.parse(localStorage.getItem("plugadgets_cart")||"{}")||{}; }catch(e){ cart={}; }
+  function discountAmt(){ try{return localStorage.getItem("plugadgets_coupon")==="PLUG10"&&cartSum()>0?Math.min(10,cartSum()):0;}catch(e){return 0;} }
+  function orderTotal(){ return Math.max(0,cartSum()+5-discountAmt()); }
   function saveCart(){ try{ localStorage.setItem("plugadgets_cart",JSON.stringify(cart)); }catch(e){} }
   var photoIndex = {}; /* product id -> shown photo number */
 
@@ -2229,8 +2232,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     cartCount.textContent = cartQty();
     var _cs=document.getElementById("cartSubtotal"),_cd=document.getElementById("cartDelivery"),_cdd=document.getElementById("cartDiscount");
     var _sum=cartSum(), _del=_sum?5:0;
-    if(_cs)_cs.innerHTML=fmtPrice(_sum); if(_cd)_cd.innerHTML=fmtPrice(_del); if(_cdd)_cdd.innerHTML=fmtPrice(0);
-    cartTotal.innerHTML = fmtPrice(_sum+_del);
+    if(_cs)_cs.innerHTML=fmtPrice(_sum); if(_cd)_cd.innerHTML=fmtPrice(_del); if(_cdd)_cdd.innerHTML=fmtPrice(discountAmt());
+    cartTotal.innerHTML = fmtPrice(Math.max(0,_sum+_del-discountAmt()));
     if(copyBtn) copyBtn.disabled = entries.length===0;
     var waBtn = document.getElementById("waOrder");
     if (waBtn){
@@ -2438,7 +2441,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     }).join("") : '<div class="drawer-empty"><strong>'+t("emptyList")+'</strong>'+t("emptyList2")+'</div>';
     document.getElementById("coDelivery").innerHTML=fmtPrice(del);
     document.getElementById("coSubtotal").innerHTML=fmtPrice(sub);
-    document.getElementById("coTotal").innerHTML=fmtPrice(sub+del);
+    document.getElementById("coDiscount").innerHTML=fmtPrice(discountAmt());
+    document.getElementById("coTotal").innerHTML=fmtPrice(Math.max(0,sub+del-discountAmt()));
     document.getElementById("coContinue").disabled=!entries.length;
   }
   function openCheckout(){
@@ -2478,9 +2482,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   document.getElementById("coClose").addEventListener("click",closeCheckout);
   document.getElementById("coBack").addEventListener("click",closeCheckout);
   document.getElementById("coApply").addEventListener("click",function(){
-    var v=document.getElementById("coCode").value.trim();
-    document.getElementById("coCodeMsg").textContent=v?t("invalidCode"):"";
-    document.getElementById("coCodeMsg").style.color="#e11d48";
+    var v=document.getElementById("coCode").value.trim().toUpperCase();
+    var msg=document.getElementById("coCodeMsg");
+    if(v==="PLUG10"){ try{localStorage.setItem("plugadgets_coupon","PLUG10");}catch(e){}
+      msg.textContent="−10 TND ✓"; msg.style.color="#5da50c"; }
+    else { msg.textContent=v?t("invalidCode"):""; msg.style.color="#e11d48"; }
+    renderCart(); renderCheckout();
   });
   coOverlay.addEventListener("click",function(ev){
     var inc=ev.target.closest("[data-co-inc]"), dec=ev.target.closest("[data-co-dec]"),
@@ -2518,7 +2525,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     var addr=street+(g("coApt")?", "+g("coApt"):"")+", "+city+" "+postal+", "+g("coCountry");
     var lines=["Hello, I'd like to order from plugadgets.com:",""];
     cartEntries().forEach(function(e){lines.push("• "+e.product.name+" × "+e.qty+" — "+(e.product.price*e.qty)+" TND");});
-    lines.push("","Subtotal: "+cartSum()+" TND","Delivery: 5 TND","Total: "+(cartSum()+5)+" TND","",
+    lines.push("","Subtotal: "+cartSum()+" TND","Delivery: 5 TND","Discount: "+discountAmt()+" TND","Total: "+orderTotal()+" TND","",
       "Name: "+name,"Email: "+email,"Phone: "+phone,
       "Address: "+addr,"","Please confirm availability. Thanks!");
     if(coMode==="panel" && !window.__coConfirmed){
@@ -2532,7 +2539,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           '<span class="pr">'+fmtPrice(p.price*e.qty)+'</span></div>';}).join("")+
         '<div class="co-totals"><div class="r"><span>'+t("subtotal")+'</span><span>'+fmtPrice(cartSum())+'</span></div>'+
         '<div class="r"><span>'+t("deliveryLbl")+'</span><span>'+fmtPrice(5)+'</span></div>'+
-        '<div class="r big"><span>'+t("total")+'</span><span>'+fmtPrice(cartSum()+5)+'</span></div></div>'+
+        '<div class="r big"><span>'+t("total")+'</span><span>'+fmtPrice(orderTotal())+'</span></div></div>'+
         '<div class="co-cust"><span class="material-symbols-rounded">person_pin_circle</span><span><b>'+esc(name)+'</b> · '+esc(phone)+'<br>'+esc(addr)+'</span></div>';
       document.getElementById("coModalNo").style.display="";
       document.getElementById("coModalNo").textContent="✕";
@@ -2559,7 +2566,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
         var modal2=document.getElementById("coModal");
         document.getElementById("coModalIcon").textContent="check_circle";
         document.getElementById("coModalTitle").textContent=t("orderSent");
-        document.getElementById("coModalText").innerHTML='<div class="co-totals"><div class="r big"><span>'+orderNo+'</span><span>'+fmtPrice(cartSum()+5)+'</span></div></div>';
+        document.getElementById("coModalText").innerHTML='<div class="co-totals"><div class="r big"><span>'+orderNo+'</span><span>'+fmtPrice(orderTotal())+'</span></div></div>';
         document.getElementById("coModalNo").style.display="none";
         document.getElementById("coModalYes").textContent="OK";
         document.getElementById("coModalYes").onclick=function(){ modal2.classList.remove("open"); };
@@ -2587,7 +2594,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       x.fillText("• "+e.product.name+" × "+e.qty,34,y);
       x.fillText((e.product.price*e.qty)+" TND",740,y); y+=38; });
     y+=8; x.fillText("Delivery: 5 TND",34,y); y+=38;
-    x.font="900 28px sans-serif"; x.fillText("TOTAL: "+(cartSum()+5)+" TND (payment in advance)",34,y); y+=52;
+    x.font="900 28px sans-serif"; x.fillText("TOTAL: "+orderTotal()+" TND (payment in advance)",34,y); y+=52;
     x.font="400 24px sans-serif";
     x.fillText("Name: "+name,34,y); y+=36;
     x.fillText("Phone: "+phone,34,y); y+=36;
