@@ -2413,12 +2413,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     if(!moveTick){ moveTick=true; requestAnimationFrame(handleMove); }
   },{passive:true});
   document.addEventListener("pointerleave",function(){ resetTilt(); resetMag(); });
-  applyLang();
   document.addEventListener("mouseout",function(ev){
     if(!ev.relatedTarget){ resetTilt(); resetMag(); }
   });
 })();
-
+</script>
+<script>
   /* ---------- Inquiry form ---------- */
   var INQUIRY_API = "https://plugadgets-inquiries.ziedzaabi52.workers.dev";
   var inqProductName = "";
