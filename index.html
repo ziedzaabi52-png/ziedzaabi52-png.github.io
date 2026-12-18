@@ -1562,6 +1562,15 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 
   body,button,input,select,textarea,.tab,.chip,.cat,.sub-logo{font-family:"Space Grotesk","Inter",system-ui,sans-serif}
   html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input{font-family:"IBM Plex Sans Arabic","Inter",sans-serif}
+
+  .coupon-pop{position:fixed;left:50%;top:18%;transform:translate(-50%,-16px) scale(.92);z-index:200;
+    background:linear-gradient(135deg,#1c2410,#3d5a08);color:#fff;border-radius:20px;padding:20px 28px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,1.4,.4,1);text-align:center}
+  .coupon-pop.show{opacity:1;transform:translate(-50%,0) scale(1)}
+  .coupon-pop .material-symbols-rounded{font-size:42px;color:#b7e33c}
+  .coupon-pop b{font-size:1.25rem}
+  .coupon-pop span:last-child{opacity:.9}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0">
 <style>.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}</style>
@@ -2232,7 +2241,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     cartCount.textContent = cartQty();
     var _cs=document.getElementById("cartSubtotal"),_cd=document.getElementById("cartDelivery"),_cdd=document.getElementById("cartDiscount");
     var _sum=cartSum(), _del=_sum?5:0;
-    if(_cs)_cs.innerHTML=fmtPrice(_sum); if(_cd)_cd.innerHTML=fmtPrice(_del); if(_cdd)_cdd.innerHTML=fmtPrice(discountAmt());
+    if(_cs)_cs.innerHTML=fmtPrice(_sum); if(_cd)_cd.innerHTML=fmtPrice(_del); if(_cdd)_cdd.innerHTML=(discountAmt()?"−":"")+fmtPrice(discountAmt());
     cartTotal.innerHTML = fmtPrice(Math.max(0,_sum+_del-discountAmt()));
     if(copyBtn) copyBtn.disabled = entries.length===0;
     var waBtn = document.getElementById("waOrder");
@@ -2441,7 +2450,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     }).join("") : '<div class="drawer-empty"><strong>'+t("emptyList")+'</strong>'+t("emptyList2")+'</div>';
     document.getElementById("coDelivery").innerHTML=fmtPrice(del);
     document.getElementById("coSubtotal").innerHTML=fmtPrice(sub);
-    document.getElementById("coDiscount").innerHTML=fmtPrice(discountAmt());
+    document.getElementById("coDiscount").innerHTML=(discountAmt()?"−":"")+fmtPrice(discountAmt());
     document.getElementById("coTotal").innerHTML=fmtPrice(Math.max(0,sub+del-discountAmt()));
     document.getElementById("coContinue").disabled=!entries.length;
   }
@@ -2485,7 +2494,12 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     var v=document.getElementById("coCode").value.trim().toUpperCase();
     var msg=document.getElementById("coCodeMsg");
     if(v==="PLUG10"){ try{localStorage.setItem("plugadgets_coupon","PLUG10");}catch(e){}
-      msg.textContent="−10 TND ✓"; msg.style.color="#5da50c"; }
+      msg.textContent="−10 TND ✓"; msg.style.color="#5da50c";
+      var cp=document.createElement("div"); cp.className="coupon-pop";
+      cp.innerHTML='<span class="material-symbols-rounded">celebration</span><b>Congratulations!</b><span>−10 TND discount applied</span>';
+      document.body.appendChild(cp);
+      setTimeout(function(){cp.classList.add("show");},30);
+      setTimeout(function(){cp.classList.remove("show");setTimeout(function(){cp.remove();},350);},3200); }
     else { msg.textContent=v?t("invalidCode"):""; msg.style.color="#e11d48"; }
     renderCart(); renderCheckout();
   });
