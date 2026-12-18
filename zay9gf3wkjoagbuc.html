@@ -250,7 +250,7 @@
   <section class="screen" id="screen-listings">
     <h1 class="screen-title">Listings</h1>
     <p class="screen-sub">Use <b>−</b> and <b>+</b> to update pieces left after a sale. Then press <b>Publish</b>.</p>
-    <input class="search" id="search" type="search" placeholder="🔎 Search listings…" aria-label="Search listings" oninput="renderListings()">
+    <input class="search" id="search" type="search" placeholder="🔎 Search listings…" aria-label="Search listings" oninput="pinnedId=null;renderListings()">
     <div class="chips" id="chips"></div>
     <div id="listBody"></div>
     <button class="btn" onclick="openAdd()">＋ Add new listing</button>
@@ -372,6 +372,7 @@ let products = [];
 let loaded = false;
 let dirty = false;
 let filter = "all";
+let pinnedId = null; /* listing just stepped/saved: keep it visible even if it no longer matches the active filter (e.g. "Qty not set") */
 let editingId = null; /* null = adding new */
 let draftId = null;   /* id for a new listing, so photo paths can use it */
 let editPhotos = [];  /* photo paths in the open Add/Edit form */
@@ -528,7 +529,7 @@ const FILTERS = [
   ["all","All"], ["iems","🎧 IEMs"], ["cables","🔌 Cables"],
   ["adapters","🎛️ USB-C Adapters"], ["dacs","🎚️ DACs"], ["low","⏳ Low / out"], ["unset","⚠️ Qty not set"]
 ];
-function setFilter(f){ filter = f; renderListings(); }
+function setFilter(f){ filter = f; pinnedId = null; renderListings(); }
 function renderChips(){
   $("chips").innerHTML = FILTERS.map(([f,label]) =>
     '<button class="chip' + (filter===f ? " active" : "") + '" onclick="setFilter(\'' + f + '\')">' + label + '</button>'
@@ -537,6 +538,7 @@ function renderChips(){
 function visibleListings(){
   const q = $("search").value.trim().toLowerCase();
   return products.filter(p => {
+    if (p.id === pinnedId) return true;
     if (filter === "low" && !(isOut(p) || (hasQty(p) && p.qty <= 2))) return false;
     if (filter === "unset" && hasQty(p)) return false;
     if (CAT_LABEL[filter] && p.cat !== filter) return false;
@@ -588,15 +590,19 @@ function stepQty(id, delta){
     p.qty = Math.max(0, p.qty + delta);
   }
   if (p.qty > 0 && p.stock === false) p.stock = true;
+  pinnedId = id;
   setDirty(true);
+  const y = window.scrollY;
   renderListings();
   renderDashboard();
+  window.scrollTo(0, y);
 }
 function deleteListing(id){
   const p = products.find(x => x.id === id);
   if (!p) return;
   if (!confirm("Delete “" + p.name + "”?\n\nIt disappears from the shop after you Publish.")) return;
   products = products.filter(x => x.id !== id);
+  if (pinnedId === id) pinnedId = null;
   setDirty(true);
   renderListings();
   renderDashboard();
@@ -664,6 +670,7 @@ function saveEdit(){
   }else{
     products.unshift(Object.assign({id: draftId || ("p" + Date.now().toString(36))}, data));
   }
+  pinnedId = editingId || (draftId || (products[0] && products[0].id));
   setDirty(true);
   clearMsg();
   showScreen("listings");
