@@ -231,8 +231,70 @@
   .inq-actions{display:flex;gap:8px;flex-wrap:wrap}
   .inq-actions a,.inq-actions button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-size:.9rem}
   .nav-badge{background:#e11d48;color:#fff;border-radius:999px;padding:0 7px;font-size:.75rem;font-weight:900;margin-left:4px}
+
+  /* ---------- Modern vivid redesign ---------- */
+  :root{--volt:#a8d61a;--volt-ink:#16210a;--radius:20px}
+  html[data-theme="light"]{--volt:#7fae12;--volt-ink:#fff;--bg:#eef2e4}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    background:
+      radial-gradient(700px 420px at 85% -5%,rgba(168,214,26,.22),transparent 60%),
+      radial-gradient(620px 420px at -10% 30%,rgba(90,169,255,.16),transparent 60%),
+      radial-gradient(560px 380px at 110% 75%,rgba(190,120,255,.14),transparent 60%),
+      var(--bg);
+    background-attachment:fixed}
+  header{background:color-mix(in srgb,var(--header-bg) 82%,transparent);backdrop-filter:blur(16px) saturate(1.4)}
+  .logo{font-size:22px}
+  .publish-btn,.btn{background:linear-gradient(135deg,#c6f04a,#8fce14 55%,#5da50c);color:#16210a;
+    box-shadow:0 10px 24px -8px rgba(127,174,18,.65);border-radius:16px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s}
+  .publish-btn:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px -8px rgba(127,174,18,.75)}
+  .publish-btn:active,.btn:active{transform:scale(.98)}
+  .btn.ghost{background:var(--panel);color:var(--ink);box-shadow:none}
+  .btn.danger{background:var(--danger-bg);color:var(--red);box-shadow:none}
+  .theme-btn{border-radius:16px;transition:transform .15s}
+  .theme-btn:hover{transform:rotate(15deg)}
+  .screen.active{animation:screenIn .35s cubic-bezier(.2,.8,.25,1)}
+  @keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h1.screen-title{font-size:32px;font-weight:800}
+  .stat,.card,.listing,.inq-card2{background:color-mix(in srgb,var(--panel) 88%,transparent);
+    backdrop-filter:blur(10px);border-radius:20px;
+    box-shadow:0 12px 32px -18px rgba(20,30,10,.35);transition:transform .18s,box-shadow .18s}
+  .stat{position:relative;overflow:hidden}
+  .stat::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;
+    background:linear-gradient(90deg,#a8d61a,#5aa9ff)}
+  .stat.warn::before{background:linear-gradient(90deg,#ffb020,#ff7a45)}
+  .stat.bad::before{background:linear-gradient(90deg,#ff5a5a,#e11d48)}
+  .stat.good::before{background:linear-gradient(90deg,#2fbf71,#a8d61a)}
+  .stat.money::before{background:linear-gradient(90deg,#f5b301,#ff8a00)}
+  .stat:hover,.listing:hover{transform:translateY(-2px);box-shadow:0 18px 40px -18px rgba(20,30,10,.45)}
+  .stat .num{font-size:36px}
+  .chip{transition:all .15s}
+  .chip.active{background:linear-gradient(135deg,#c6f04a,#7fae12);color:#16210a;border-color:transparent;
+    box-shadow:0 8px 20px -8px rgba(127,174,18,.7)}
+  .search,.field input,.field select,.field textarea{border-radius:16px;transition:border-color .15s,box-shadow .15s}
+  .search:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:0;
+    border-color:#8fce14;box-shadow:0 0 0 4px rgba(143,206,20,.22)}
+  .stepper{border-radius:16px}
+  .stepper button{transition:background .12s}
+  .stepper button:hover{background:rgba(143,206,20,.18)}
+  .listing-actions button{border-radius:16px;transition:transform .12s}
+  .listing-actions button:active{transform:scale(.97)}
+  .thumb,.mini-thumb{border-radius:16px}
+  nav{background:color-mix(in srgb,var(--nav-bg) 85%,transparent);backdrop-filter:blur(16px) saturate(1.4)}
+  .nav-in{grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 10px}
+  .nav-btn{border-radius:16px;transition:all .18s;position:relative}
+  .nav-btn .ico{font-size:24px}
+  .nav-btn.active{color:#3d5a06;background:linear-gradient(135deg,rgba(198,240,74,.55),rgba(127,174,18,.35))}
+  html[data-theme="dark"] .nav-btn.active{color:#d8f79a}
+  .nav-badge{position:absolute;top:4px;right:calc(50% - 26px);margin:0}
+  .dirty-dot{animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+  .photo-tile,.add-photo-tile{border-radius:18px}
+  .add-photo-tile:hover{border-color:#8fce14;color:var(--ink)}
+  .empty{border-radius:20px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+  @media (prefers-reduced-motion:reduce){.screen.active{animation:none}.dirty-dot{animation:none}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}</style>
 </head>
 <body>
@@ -243,7 +305,7 @@
       <small>OWNER PANEL <span class="dirty-dot" id="dirtyDot">● NOT PUBLISHED</span></small>
     </div>
     <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch theme"><span class="material-symbols-rounded" aria-hidden="true">dark_mode</span></button>
-    <button class="publish-btn" id="publishTop" onclick="publish()">🚀 Publish</button>
+    <button class="publish-btn" id="publishTop" onclick="publish()"><span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span>Publish</button>
   </div>
 </header>
 
@@ -261,10 +323,10 @@
   <section class="screen" id="screen-listings">
     <h1 class="screen-title">Listings</h1>
     <p class="screen-sub">Use <b>−</b> and <b>+</b> to update pieces left after a sale. Then press <b>Publish</b>.</p>
-    <input class="search" id="search" type="search" placeholder="🔎 Search listings…" aria-label="Search listings" oninput="pinnedId=null;renderListings()">
+    <input class="search" id="search" type="search" placeholder="Search listings…" aria-label="Search listings" oninput="pinnedId=null;renderListings()">
     <div class="chips" id="chips"></div>
     <div id="listBody"></div>
-    <button class="btn" onclick="openAdd()">＋ Add new listing</button>
+    <button class="btn" onclick="openAdd()"><span class="material-symbols-rounded" aria-hidden="true">add_circle</span>Add new listing</button>
   </section>
 
   <!-- ============ ADD / EDIT ============ -->
@@ -304,10 +366,10 @@
     <div class="field">
       <label for="f-cat">Category</label>
       <select id="f-cat">
-        <option value="iems">🎧 IEMs</option>
-        <option value="cables">🔌 USB-C cables</option>
-        <option value="adapters">🎛️ USB-C Adapters</option>
-        <option value="dacs">🎚️ DACs</option>
+        <option value="iems">IEMs</option>
+        <option value="cables">USB-C cables</option>
+        <option value="adapters">USB-C Adapters</option>
+        <option value="dacs">DACs</option>
       </select>
     </div>
 
@@ -329,10 +391,10 @@
       </div>
     </div>
 
-    <button class="btn" onclick="saveEdit()">💾 Save listing</button>
+    <button class="btn" onclick="saveEdit()"><span class="material-symbols-rounded" aria-hidden="true">save</span>Save listing</button>
     <div class="btn-row">
       <button class="btn ghost" onclick="showScreen('listings')">← Back, don't save</button>
-      <button class="btn danger" id="editDelete" onclick="deleteEditing()">🗑 Delete listing</button>
+      <button class="btn danger" id="editDelete" onclick="deleteEditing()"><span class="material-symbols-rounded" aria-hidden="true">delete</span>Delete listing</button>
     </div>
   </section>
 
@@ -371,7 +433,7 @@
 
     <div class="card">
       <h2>How publishing works</h2>
-      <p>Edits here are <b>not live</b> until you press <b>🚀 Publish</b> (top right). Publish also uploads any new listing photos. After publishing, plugadgets.com shows the changes in about a minute.</p>
+      <p>Edits here are <b>not live</b> until you press <b><span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span>Publish</b> (top right). Publish also uploads any new listing photos. After publishing, plugadgets.com shows the changes in about a minute.</p>
       <p><a href="./" target="_blank" rel="noopener">Open plugadgets.com ↗</a></p>
     </div>
   </section>
@@ -379,11 +441,11 @@
 
 <nav>
   <div class="nav-in">
-    <button class="nav-btn" data-screen="dashboard" onclick="showScreen('dashboard')"><span class="ico">📊</span>Dashboard</button>
-    <button class="nav-btn" data-screen="listings" onclick="showScreen('listings')"><span class="ico">🛍️</span>Listings</button>
-    <button class="nav-btn" data-screen="edit" onclick="openAdd()"><span class="ico">➕</span>Add</button>
-    <button class="nav-btn" data-screen="messages" onclick="showScreen('messages')"><span class="ico">✉️</span>Messages<span class="nav-badge" id="msgBadge" hidden></span></button>
-    <button class="nav-btn" data-screen="settings" onclick="showScreen('settings')"><span class="ico">⚙️</span>Settings</button>
+    <button class="nav-btn" data-screen="dashboard" onclick="showScreen('dashboard')"><span class="material-symbols-rounded ico" aria-hidden="true">dashboard</span>Dashboard</button>
+    <button class="nav-btn" data-screen="listings" onclick="showScreen('listings')"><span class="material-symbols-rounded ico" aria-hidden="true">storefront</span>Listings</button>
+    <button class="nav-btn" data-screen="edit" onclick="openAdd()"><span class="material-symbols-rounded ico" aria-hidden="true">add_circle</span>Add</button>
+    <button class="nav-btn" data-screen="messages" onclick="showScreen('messages')"><span class="material-symbols-rounded ico" aria-hidden="true">mail</span>Messages<span class="nav-badge" id="msgBadge" hidden></span></button>
+    <button class="nav-btn" data-screen="settings" onclick="showScreen('settings')"><span class="material-symbols-rounded ico" aria-hidden="true">settings</span>Settings</button>
   </div>
 </nav>
 
@@ -391,7 +453,8 @@
 "use strict";
 const REPO = "ziedzaabi52-png/ziedzaabi52-png.github.io";
 const CAT_LABEL = {iems:"IEMs", cables:"USB-C cables", adapters:"USB-C Adapters", dacs:"DACs"};
-const CAT_ICO = {iems:"🎧", cables:"🔌", adapters:"🎛️", dacs:"🎚️"};
+const CAT_ICO = {iems:"headphones", cables:"cable", adapters:"settings_input_component", dacs:"graphic_eq"};
+function catIco(c){return '<span class="material-symbols-rounded" aria-hidden="true">'+(CAT_ICO[c]||"inventory_2")+'</span>';}
 
 let products = [];
 let loaded = false;
@@ -416,7 +479,7 @@ function thumbHtml(p, cls){
   const cover = coverOf(p);
   return cover
     ? '<img class="' + cls + '" src="' + esc(photoSrc(cover)) + '" alt="" loading="lazy">'
-    : '<div class="' + cls + ' ' + cls + '-ico">' + CAT_ICO[p.cat] + '</div>';
+    : '<div class="' + cls + ' ' + cls + '-ico">' + catIco(p.cat) + '</div>';
 }
 
 function msg(text, kind){
@@ -471,13 +534,13 @@ async function load(){
     renderDashboard();
     renderListings();
   }catch(e){
-    msg("❌ Couldn't load your listings (" + e.message + "). Check your connection and tap Settings → Reload listings.", "err");
+    msg("Couldn't load your listings (" + e.message + "). Check your connection and tap Settings → Reload listings.", "err");
   }
 }
 function reloadListings(){
   if (dirty && !confirm("You have changes that are NOT published yet. Reloading will lose them. Continue?")) return;
   clearMsg();
-  load().then(() => { if (loaded) msg("✅ Listings reloaded from the shop.", "ok"); });
+  load().then(() => { if (loaded) msg("Listings reloaded from the shop.", "ok"); });
 }
 
 /* ---------- Dashboard ---------- */
@@ -506,7 +569,7 @@ function renderDashboard(){
     + '</div>';
 
   if (unset.length){
-    html += '<div class="card alert"><h2>⚠️ Pieces left not set for ' + unset.length + ' listing' + (unset.length>1?"s":"") + '</h2>'
+    html += '<div class="card alert"><h2>Pieces left not set for ' + unset.length + ' listing' + (unset.length>1?"s":"") + '</h2>'
       + '<p>Customers only see “pieces left” after you set it. Tap a listing below, or use the + button in Listings, then Publish.</p>'
       + unset.slice(0, 8).map(p => miniRow(p, '<span class="pill low">not set</span>')).join("")
       + (unset.length > 8 ? '<p>…and ' + (unset.length - 8) + ' more in Listings.</p>' : "")
@@ -526,15 +589,15 @@ function renderDashboard(){
         const list = products.filter(p => p.cat === cat);
         const pcs = list.filter(hasQty).reduce((s,p) => s + p.qty, 0);
         const unsetN = list.filter(p => !hasQty(p)).length;
-        return '<div class="cat-box"><div class="num">' + CAT_ICO[cat] + ' ' + list.length + '</div>'
+        return '<div class="cat-box"><div class="num">' + catIco(cat) + ' ' + list.length + '</div>'
           + '<div class="lbl">' + CAT_LABEL[cat] + '</div>'
           + '<div class="sub">' + pcs + ' pieces known' + (unsetN ? ' · ' + unsetN + ' not set' : '') + '</div></div>';
       }).join("")
     + '</div></div>';
 
   html += '<div class="btn-row">'
-    + '<button class="btn ghost" onclick="showScreen(\'listings\')">🛍️ See all listings</button>'
-    + '<button class="btn" onclick="openAdd()">＋ Add new listing</button></div>';
+    + '<button class="btn ghost" onclick="showScreen(\'listings\')">See all listings</button>'
+    + '<button class="btn" onclick="openAdd()"><span class="material-symbols-rounded" aria-hidden="true">add_circle</span>Add new listing</button></div>';
 
   el.innerHTML = html;
 
@@ -553,8 +616,8 @@ function renderDashboard(){
 
 /* ---------- Listings ---------- */
 const FILTERS = [
-  ["all","All"], ["iems","🎧 IEMs"], ["cables","🔌 Cables"],
-  ["adapters","🎛️ USB-C Adapters"], ["dacs","🎚️ DACs"], ["low","⏳ Low / out"], ["unset","⚠️ Qty not set"]
+  ["all","All"], ["iems","IEMs"], ["cables","Cables"],
+  ["adapters","USB-C Adapters"], ["dacs","DACs"], ["low","Low / out"], ["unset","Qty not set"]
 ];
 function setFilter(f){ filter = f; pinnedId = null; renderListings(); }
 function renderChips(){
@@ -593,7 +656,7 @@ function renderListings(){
     return '<div class="listing' + (out ? " out" : "") + '">'
       + '<div class="listing-top">' + thumbHtml(p, "thumb") + '<div style="flex:1;min-width:0">'
       +   '<div class="name">' + esc(p.name) + '</div>'
-      +   '<div class="meta">' + CAT_ICO[p.cat] + ' ' + CAT_LABEL[p.cat] + '</div></div>'
+      +   '<div class="meta">' + catIco(p.cat) + ' ' + CAT_LABEL[p.cat] + '</div></div>'
       +   '<div class="price">' + esc(money(p.price)) + '</div></div>'
       + '<div class="qty-row"><span class="qty-label">Pieces left</span>'
       +   '<div class="stepper">'
@@ -602,8 +665,8 @@ function renderListings(){
       +     '<button aria-label="One more" onclick="stepQty(\'' + p.id + '\',1)">+</button>'
       +   '</div>' + status + '</div>'
       + '<div class="listing-actions">'
-      +   '<button class="edit-btn" onclick="openEdit(\'' + p.id + '\')">✏️ Edit</button>'
-      +   '<button class="del-btn" onclick="deleteListing(\'' + p.id + '\')">🗑 Delete</button>'
+      +   '<button class="edit-btn" onclick="openEdit(\'' + p.id + '\')">Edit</button>'
+      +   '<button class="del-btn" onclick="deleteListing(\'' + p.id + '\')">Delete</button>'
       + '</div></div>';
   }).join("");
 }
@@ -633,7 +696,7 @@ function deleteListing(id){
   setDirty(true);
   renderListings();
   renderDashboard();
-  msg("🗑 Deleted. Press Publish to update the shop.", "info");
+  msg("Deleted. Press Publish to update the shop.", "info");
 }
 
 /* ---------- Add / Edit ---------- */
@@ -677,18 +740,18 @@ function saveEdit(){
   const name = $("f-name").value.trim();
   const price = Number($("f-price").value);
   const qtyRaw = $("f-qty").value.trim();
-  if (!name){ msg("⚠️ Write the product name first.", "err"); $("f-name").focus(); return; }
-  if (!isFinite(price) || price < 0){ msg("⚠️ Price must be a number (TND).", "err"); $("f-price").focus(); return; }
+  if (!name){ msg("Write the product name first.", "err"); $("f-name").focus(); return; }
+  if (!isFinite(price) || price < 0){ msg("Price must be a number (TND).", "err"); $("f-price").focus(); return; }
   let qty = null;
   if (qtyRaw !== ""){
     qty = Math.floor(Number(qtyRaw));
-    if (!isFinite(qty) || qty < 0){ msg("⚠️ Pieces left must be 0 or more — or leave it empty.", "err"); $("f-qty").focus(); return; }
+    if (!isFinite(qty) || qty < 0){ msg("Pieces left must be 0 or more — or leave it empty.", "err"); $("f-qty").focus(); return; }
   }
   const oldRaw = $("f-oldprice").value.trim();
   let oldPrice = null;
   if (oldRaw !== ""){
     oldPrice = Number(oldRaw);
-    if (!isFinite(oldPrice) || oldPrice < 0){ msg("⚠️ Old price must be a number — or leave it empty.", "err"); $("f-oldprice").focus(); return; }
+    if (!isFinite(oldPrice) || oldPrice < 0){ msg("Old price must be a number — or leave it empty.", "err"); $("f-oldprice").focus(); return; }
     if (oldPrice <= price) oldPrice = null;
   }
   const data = {
@@ -711,7 +774,7 @@ function saveEdit(){
   setDirty(true);
   clearMsg();
   showScreen("listings");
-  msg("💾 Saved here. Press 🚀 Publish (top right) to put it on plugadgets.com.", "ok");
+  msg("Saved here. Press Publish (top right) to put it on plugadgets.com.", "ok");
 }
 function deleteEditing(){
   if (!editingId) return;
@@ -726,7 +789,7 @@ function renderPhotoGrid(){
   const tiles = editPhotos.map((path, i) =>
     '<div class="photo-tile">'
     + '<img src="' + esc(photoSrc(path)) + '" alt="Photo ' + (i + 1) + '">'
-    + (i === 0 ? '<span class="cover-badge">★ Cover</span>'
+    + (i === 0 ? '<span class="cover-badge">Cover</span>'
                : '<button type="button" class="make-cover" aria-label="Make this the cover photo" onclick="makeCover(' + i + ')"></button>')
     + (pendingUploads[path] ? '<span class="new-badge">new</span>' : '')
     + '<button type="button" class="rm" aria-label="Remove photo" onclick="removePhoto(' + i + ')">✕</button>'
@@ -752,7 +815,7 @@ async function onPhotosPicked(input){
   input.value = "";
   if (!files.length) return;
   const room = MAX_PHOTOS - editPhotos.length;
-  if (files.length > room) msg("⚠️ Max " + MAX_PHOTOS + " photos per listing — adding the first " + room + ".", "info");
+  if (files.length > room) msg("Max " + MAX_PHOTOS + " photos per listing — adding the first " + room + ".", "info");
   const id = editingId || draftId || ("p" + Date.now().toString(36));
   let added = 0;
   for (const file of files.slice(0, room)){
@@ -764,10 +827,10 @@ async function onPhotosPicked(input){
       added++;
       renderPhotoGrid();
     }catch(e){
-      msg("❌ Couldn't read one photo (" + (file.name || "image") + "). Try another one.", "err");
+      msg("Couldn't read one photo (" + (file.name || "image") + "). Try another one.", "err");
     }
   }
-  if (added) msg("📸 " + added + " photo" + (added > 1 ? "s" : "") + " added. Press Save, then Publish to upload.", "ok");
+  if (added) msg(added + " photo" + (added > 1 ? "s" : "") + " added. Press Save, then Publish to upload.", "ok");
 }
 /* Resize to max 1000px, JPEG ~0.82, return base64 (no data: prefix) */
 async function compressPhoto(file){
@@ -810,15 +873,15 @@ async function compressPhoto(file){
 function refreshTokenState(){
   const has = !!(localStorage.getItem("gh_token") || "").trim();
   const el = $("tokenState");
-  el.textContent = has ? "saved in this browser ✅" : "not saved yet";
+  el.textContent = has ? "saved in this browser" : "not saved yet";
   el.className = "token-state " + (has ? "yes" : "no");
 }
 function saveToken(){
   const t = $("token").value.trim();
-  if (!t){ msg("⚠️ Paste the token first.", "err"); return; }
+  if (!t){ msg("Paste the token first.", "err"); return; }
   localStorage.setItem("gh_token", t);
   refreshTokenState();
-  msg("✅ Token saved in this browser. You can Publish now.", "ok");
+  msg("Token saved in this browser. You can Publish now.", "ok");
 }
 function removeToken(){
   localStorage.removeItem("gh_token");
@@ -829,11 +892,11 @@ function removeToken(){
 
 /* ---------- Publish (GitHub API, same flow as before) ---------- */
 async function publish(){
-  if (!loaded){ msg("⏳ Listings are still loading — try again in a second.", "info"); return; }
+  if (!loaded){ msg("Listings are still loading — try again in a second.", "info"); return; }
   const token = ($("token").value.trim() || localStorage.getItem("gh_token") || "").trim();
   if (!token){
     showScreen("settings");
-    msg("🔑 One-time setup: create a GitHub token and paste it here, then Publish works.", "info");
+    msg("One-time setup: create a GitHub token and paste it here, then Publish works.", "info");
     return;
   }
   localStorage.setItem("gh_token", token);
@@ -842,7 +905,7 @@ async function publish(){
   const btn = $("publishTop");
   btn.disabled = true;
   btn.textContent = "Publishing…";
-  msg("🚀 Publishing to plugadgets.com…", "info");
+  msg("Publishing to plugadgets.com…", "info");
   try{
     const headers = {Authorization: "Bearer " + token, Accept: "application/vnd.github+json"};
 
@@ -853,7 +916,7 @@ async function publish(){
     const toUpload = Object.keys(pendingUploads).filter(path => referenced.has(path));
     for (let i = 0; i < toUpload.length; i++){
       const path = toUpload[i];
-      msg("📸 Uploading photo " + (i + 1) + "/" + toUpload.length + "…", "info");
+      msg("Uploading photo " + (i + 1) + "/" + toUpload.length + "…", "info");
       btn.textContent = "Photo " + (i + 1) + "/" + toUpload.length + "…";
       const imgApi = "https://api.github.com/repos/" + REPO + "/contents/"
         + path.split("/").map(encodeURIComponent).join("/");
@@ -875,7 +938,7 @@ async function publish(){
     });
 
     /* 2) Publish the listings themselves */
-    msg("🚀 Publishing listings…", "info");
+    msg("Publishing listings…", "info");
     btn.textContent = "Publishing…";
     const api = "https://api.github.com/repos/" + REPO + "/contents/products.json";
     let sha = null;
@@ -887,17 +950,17 @@ async function publish(){
     const r = await fetch(api, {method: "PUT", headers: headers, body: JSON.stringify(body)});
     if (r.ok){
       setDirty(false);
-      msg("✅ Published! plugadgets.com updates in about a minute.", "ok");
+      msg("Published! plugadgets.com updates in about a minute.", "ok");
     }else{
       const e = await r.json().catch(() => ({}));
-      msg("❌ Publish failed: " + (e.message || ("HTTP " + r.status))
+      msg("Publish failed: " + (e.message || ("HTTP " + r.status))
         + "\nCheck the token in Settings (it needs repo access). Your edits are still here — nothing was lost.", "err");
     }
   }catch(e){
-    msg("❌ Publish failed: " + e.message + "\nCheck your connection. Your edits are still here — nothing was lost.", "err");
+    msg("Publish failed: " + e.message + "\nCheck your connection. Your edits are still here — nothing was lost.", "err");
   }finally{
     btn.disabled = false;
-    btn.textContent = "🚀 Publish";
+    btn.textContent = "Publish";
   }
 }
 
@@ -949,10 +1012,10 @@ async function loadMessages(){
         +(m.product?'<div class="inq-prod">About: '+escHtml(m.product)+'</div>':"")
         +'<div class="inq-msg">'+escHtml(m.message)+'</div>'
         +'<div class="inq-actions">'
-        +'<a href="tel:'+escHtml(phone)+'">📞 '+escHtml(m.phone)+'</a>'
+        +'<a href="tel:'+escHtml(phone)+'">'+escHtml(m.phone)+'</a>'
         +'<a target="_blank" rel="noopener" href="https://wa.me/'+escHtml(wa)+'">WhatsApp</a>'
         +(m.read?"":'<button onclick="markRead(\''+m.id+'\')">Mark read</button>')
-        +'<button onclick="deleteMessage(\''+m.id+'\')">🗑 Delete</button>'
+        +'<button onclick="deleteMessage(\''+m.id+'\')">Delete</button>'
         +'</div></div>';
     }).join("");
   }catch(e){ body.innerHTML='<div class="empty"><strong>Couldn\'t load messages</strong>'+escHtml(e.message)+'</div>'; }
