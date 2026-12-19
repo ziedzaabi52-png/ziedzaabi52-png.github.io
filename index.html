@@ -3240,5 +3240,45 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   document.getElementById("inqModal").addEventListener("click",function(e){
     if(e.target===this) this.classList.remove("open"); });
 </script>
+
+<style id="provStyle">
+.provWrap{position:relative}
+.provBtn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1.5px solid var(--line,#dfe8cf);border-radius:16px;background:var(--surface,#fff);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(40,70,10,.06)}
+.provBtn:hover,.provBtn:focus{border-color:#57b800;outline:none;box-shadow:0 0 0 4px rgba(87,184,0,.15)}
+.provMenu{position:absolute;z-index:99;left:0;right:0;top:calc(100% + 8px);background:var(--surface,#fff);border:1px solid var(--line,#dfe8cf);border-radius:18px;box-shadow:0 18px 44px rgba(20,40,0,.18);padding:10px;max-height:320px;display:flex;flex-direction:column}
+.provMenu[hidden]{display:none}
+.provSearch{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #dfe8cf;border-radius:12px;font:inherit;margin-bottom:8px}
+.provList{overflow:auto;display:grid;gap:2px}
+.provOpt{text-align:start;padding:11px 14px;border:0;border-radius:12px;background:transparent;font:inherit;cursor:pointer}
+.provOpt:hover,.provOpt.sel{background:#eef7e0;color:#2f6b00;font-weight:700}
+</style>
+<script id="provPicker">
+(function(){
+ var EN=["Tunis", "Ariana", "Ben Arous", "Manouba", "Nabeul", "Zaghouan", "Bizerte", "Béja", "Jendouba", "Kef", "Siliana", "Sousse", "Monastir", "Mahdia", "Sfax", "Kairouan", "Kasserine", "Sidi Bouzid", "Gabès", "Médenine", "Tataouine", "Gafsa", "Tozeur", "Kebili"],FR=["Tunis", "Ariana", "Ben Arous", "Manouba", "Nabeul", "Zaghouan", "Bizerte", "Béja", "Jendouba", "Kef", "Siliana", "Sousse", "Monastir", "Mahdia", "Sfax", "Kairouan", "Kasserine", "Sidi Bouzid", "Gabès", "Médenine", "Tataouine", "Gafsa", "Tozeur", "Kebili"],AR=["تونس", "أريانة", "بن عروس", "منوبة", "نابل", "زغوان", "بنزرت", "باجة", "جندوبة", "الكاف", "سليانة", "سوسة", "المنستير", "المهدية", "صفاقس", "القيروان", "القصرين", "سيدي بوزيد", "قابس", "مدنين", "تطاوين", "قفصة", "توزر", "قبلي"];
+ var sel=document.getElementById('coCountry'); if(!sel)return;
+ var val=sel.value||'Tunis';
+ var wrap=document.createElement('div'); wrap.className='provWrap';
+ wrap.innerHTML='<input type="hidden" id="coCountry" value="'+val+'"><button type="button" class="provBtn"><span class="provLabel"></span><span class="material-symbols-rounded">expand_more</span></button><div class="provMenu" hidden><input class="provSearch" type="search"><div class="provList"></div></div>';
+ sel.replaceWith(wrap);
+ var btn=wrap.querySelector('.provBtn'),menu=wrap.querySelector('.provMenu'),search=wrap.querySelector('.provSearch'),list=wrap.querySelector('.provList'),label=wrap.querySelector('.provLabel'),hidden=wrap.querySelector('#coCountry');
+ function lang(){return localStorage.getItem('lang')||'en'}
+ function names(){return lang()==='ar'?AR:lang()==='fr'?FR:EN}
+ function draw(){
+  var ns=names(),idx=EN.indexOf(hidden.value); if(idx<0)idx=0;
+  label.textContent=ns[idx];
+  search.placeholder=lang()==='ar'?'ابحث عن ولاية…':lang()==='fr'?'Rechercher un gouvernorat…':'Search province…';
+  var q=search.value.trim().toLowerCase();
+  list.innerHTML='';
+  ns.forEach(function(n,i){ if(q&&n.toLowerCase().indexOf(q)<0&&EN[i].toLowerCase().indexOf(q)<0)return;
+   var b=document.createElement('button');b.type='button';b.className='provOpt'+(EN[i]===hidden.value?' sel':'');b.textContent=n;
+   b.onclick=function(){hidden.value=EN[i];menu.hidden=true;search.value='';draw();};
+   list.appendChild(b);});
+ }
+ btn.onclick=function(e){e.stopPropagation();menu.hidden=!menu.hidden;if(!menu.hidden){draw();search.focus();}};
+ search.oninput=draw; search.onclick=function(e){e.stopPropagation()};
+ document.addEventListener('click',function(e){if(!wrap.contains(e.target))menu.hidden=true});
+ setInterval(draw,800); draw();
+})();
+</script>
 </body>
 </html>
