@@ -1094,5 +1094,43 @@ setInterval(pollMsgBadge,20000);
 document.addEventListener("visibilitychange",pollMsgBadge);
 window.addEventListener("focus",pollMsgBadge);
 </script>
+
+<style>
+#quickBar{position:fixed;right:14px;bottom:92px;z-index:60;display:flex;flex-direction:column;gap:10px}
+#quickBar button{width:54px;height:54px;border-radius:18px;border:0;background:linear-gradient(135deg,#9be11d,#57b800);color:#102006;font-size:26px;box-shadow:0 10px 28px rgba(0,0,0,.28);cursor:pointer}
+#quickBar button.alt{background:var(--card,#fff);color:inherit}
+.insight{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.insight div{padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(155,225,29,.22),rgba(87,184,0,.08));border:1px solid rgba(120,180,40,.35)}
+.insight b{font-size:26px;display:block}
+.bulkBar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.bulkBar button{padding:10px 14px;border-radius:999px;border:1px solid rgba(120,180,40,.5);background:transparent;color:inherit;font-weight:700;cursor:pointer}
+</style>
+<div id="quickBar"><button title="Add listing" onclick="document.querySelectorAll('nav button')[2]?.click()">＋</button><button class="alt" title="Messages" onclick="document.querySelectorAll('nav button')[3]?.click()">✉</button><button class="alt" title="Top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button></div>
+<script>
+(function(){
+ function insights(){
+  const dash=document.getElementById('dashBody'); if(!dash||dash.dataset.enh)return; dash.dataset.enh=1;
+  try{
+   const items=(window.products||window.items||[]); 
+  }catch(e){}
+  const d=document.createElement('div'); d.className='insight';
+  d.innerHTML='<div><b>⚡ Quick</b>Use ＋ to add, ✉ for orders</div><div><b>📦 Stock</b>Tap − / + in Listings, then Publish</div><div><b>💾 Safe</b>Changes stay draft until Publish</div>';
+  dash.prepend(d);
+ }
+ function bulk(){
+  const list=document.getElementById('listBody'); if(!list||document.getElementById('bulkBar'))return;
+  const bar=document.createElement('div'); bar.id='bulkBar'; bar.className='bulkBar';
+  bar.innerHTML='<button onclick="window.print()">🖨 Print stock</button><button id="exportBtn">⬇ Export backup</button><button id="sortPrice">↕ Sort by price</button>';
+  list.parentNode.insertBefore(bar,list);
+  document.getElementById('exportBtn').onclick=async()=>{
+    const r=await fetch('products.json?v='+Date.now()); const t=await r.text();
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'application/json'})); a.download='plugadgets-backup.json'; a.click();
+  };
+  document.getElementById('sortPrice').onclick=()=>{const rows=[...list.children]; rows.sort((a,b)=>(parseFloat(a.textContent.match(/(\d+)\s*TND/)?.[1]||0)-parseFloat(b.textContent.match(/(\d+)\s*TND/)?.[1]||0))); rows.forEach(r=>list.appendChild(r));};
+ }
+ setInterval(()=>{insights();bulk();},800);
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();document.getElementById('publishTop')?.click();}});
+})();
+</script>
 </body>
 </html>
