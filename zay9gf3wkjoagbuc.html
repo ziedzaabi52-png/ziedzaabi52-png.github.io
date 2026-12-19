@@ -1230,13 +1230,55 @@ window.addEventListener("focus",pollMsgBadge);
    row.querySelector('.printLabel').onclick=()=>{
      const txt=card.innerText.replace(/Select|Print invoice label/g,'').trim();
      const w=window.open('','_blank');
-     w.document.write(`<html><head><title>Plugadgets Invoice</title><style>body{font-family:Arial;padding:40px;color:#142006}.box{border:2px solid #57b800;border-radius:24px;padding:32px;max-width:720px;margin:auto}h1{margin:0}.g{color:#57b800}pre{white-space:pre-wrap;font-family:Arial;font-size:16px;line-height:1.6}.foot{margin-top:28px;border-top:1px solid #ddd;padding-top:16px;color:#666}</style></head><body><div class="box"><h1>Plug<span class="g">adgets</span></h1><p>GEAR THAT JUST PLUGS IN • plugadgets.com • WhatsApp +216 27 010 405</p><h2>Invoice / Shipping Label</h2><pre>${txt.replace(/</g,'&lt;')}</pre><div class="foot">Delivery via post office: 5 TND • Payment in advance • Thank you for your order</div></div><script>print()<\/script></body></html>`);
+     w.document.write(`<html><head><title>Plugadgets Invoice</title><style>body{font-family:Arial;padding:40px;color:#142006}.box{border:2px solid #57b800;border-radius:24px;padding:32px;max-width:720px;margin:auto}h1{margin:0}.g{color:#57b800}pre{white-space:pre-wrap;font-family:Arial;font-size:16px;line-height:1.6}.foot{margin-top:28px;border-top:1px solid #ddd;padding-top:16px;color:#666}</style></head><body><div class="box"><h1>Plug<span class="g">adgets</span></h1><p>GEAR THAT JUST PLUGS IN • plugadgets.com • WhatsApp +216 27 010 405</p><h2>Invoice / Shipping Label</h2><pre>${txt.replace(/</g,'&lt;')}</pre><div class="foot">Delivery via post office: 5 TND • Payment in advance • Thank you for your order</div></div><script>print()<\/script>
+<script id="invoiceV2">
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.printLabel'); if(!btn)return;
+ e.stopImmediatePropagation(); e.preventDefault();
+ const card=btn.closest('.inq-card2'); const lines=card.innerText.split('\n').map(x=>x.trim()).filter(Boolean).filter(x=>!['WhatsApp','Mark read','Delete','Select','🖨 Print invoice label'].includes(x));
+ const order=lines.find(x=>x.includes('PG-'))||'';
+ const date=lines[1]||'';
+ const email=lines.find(x=>x.includes('@'))||'';
+ const phones=[...new Set(lines.filter(x=>/^\+?\d[\d ]{7,}$/.test(x)))];
+ const addr=lines.find(x=>/Tunisia|Fouchana|Street|City/i.test(x))||'';
+ const name=lines[lines.indexOf(email)-1]||'';
+ const totalIdx=lines.lastIndexOf('Total'); const total=totalIdx>=0?lines[totalIdx+1]:'';
+ const subIdx=lines.indexOf('Subtotal'); const sub=subIdx>=0?lines[subIdx+1]:'';
+ const items=[]; for(let i=2;i<(subIdx>0?subIdx:lines.length);i+=3){if(lines[i])items.push([lines[i],lines[i+1]||'',lines[i+2]||'']);}
+ const rows=items.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="text-align:right">${r[2]}</td></tr>`).join('');
+ const w=window.open('','_blank');
+ w.document.write(`<html><head><title>Plugadgets Invoice ${order}</title><style>body{font-family:Arial;padding:36px;color:#142006}.box{border:2px solid #57b800;border-radius:24px;padding:34px;max-width:760px;margin:auto}h1{margin:0;font-size:38px}.g{color:#57b800}.head{display:flex;justify-content:space-between;border-bottom:2px solid #e0e9cf;padding-bottom:18px}.sec{margin:22px 0}h3{letter-spacing:.15em;font-size:13px;color:#57b800;margin:0 0 8px}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #e8efdc;text-align:left}.tot{text-align:right;font-size:18px;line-height:1.8}.grand{font-size:26px;font-weight:bold;color:#57b800}.foot{margin-top:26px;border-top:1px solid #ddd;padding-top:14px;color:#666;text-align:center}</style></head><body><div class="box"><div class="head"><div><h1>Plug<span class="g">adgets</span></h1><p>Gear that just plugs in<br>plugadgets.com • WhatsApp +216 27 010 405</p></div><div style="text-align:right"><b>${order}</b><br>${date}</div></div><div class="sec"><h3>BUYER</h3><b style="font-size:20px">${name}</b><br>${email}<br>${phones.join('<br>')}</div><div class="sec"><h3>DELIVERY ADDRESS</h3><span style="font-size:18px">${addr}</span></div><div class="sec"><h3>ORDER</h3><table><tr><th>Product</th><th>Qty</th><th style="text-align:right">Price</th></tr>${rows}</table></div><div class="tot">Subtotal: ${sub}<br>Delivery: 5 TND<br><span class="grand">Total: ${total}</span></div><div class="foot">Delivery via post office • Payment in advance • Thank you for your order</div></div><script>print()<\/script></body></html>`);
+ w.document.close();
+},true);
+</script>
+</body></html>`);
      w.document.close();
    };
   });
  }
  setInterval(enhance,900);
 })();
+</script>
+
+<script id="invoiceV2">
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.printLabel'); if(!btn)return;
+ e.stopImmediatePropagation(); e.preventDefault();
+ const card=btn.closest('.inq-card2'); const lines=card.innerText.split('\n').map(x=>x.trim()).filter(Boolean).filter(x=>!['WhatsApp','Mark read','Delete','Select','🖨 Print invoice label'].includes(x));
+ const order=lines.find(x=>x.includes('PG-'))||'';
+ const date=lines[1]||'';
+ const email=lines.find(x=>x.includes('@'))||'';
+ const phones=[...new Set(lines.filter(x=>/^\+?\d[\d ]{7,}$/.test(x)))];
+ const addr=lines.find(x=>/Tunisia|Fouchana|Street|City/i.test(x))||'';
+ const name=lines[lines.indexOf(email)-1]||'';
+ const totalIdx=lines.lastIndexOf('Total'); const total=totalIdx>=0?lines[totalIdx+1]:'';
+ const subIdx=lines.indexOf('Subtotal'); const sub=subIdx>=0?lines[subIdx+1]:'';
+ const items=[]; for(let i=2;i<(subIdx>0?subIdx:lines.length);i+=3){if(lines[i])items.push([lines[i],lines[i+1]||'',lines[i+2]||'']);}
+ const rows=items.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="text-align:right">${r[2]}</td></tr>`).join('');
+ const w=window.open('','_blank');
+ w.document.write(`<html><head><title>Plugadgets Invoice ${order}</title><style>body{font-family:Arial;padding:36px;color:#142006}.box{border:2px solid #57b800;border-radius:24px;padding:34px;max-width:760px;margin:auto}h1{margin:0;font-size:38px}.g{color:#57b800}.head{display:flex;justify-content:space-between;border-bottom:2px solid #e0e9cf;padding-bottom:18px}.sec{margin:22px 0}h3{letter-spacing:.15em;font-size:13px;color:#57b800;margin:0 0 8px}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #e8efdc;text-align:left}.tot{text-align:right;font-size:18px;line-height:1.8}.grand{font-size:26px;font-weight:bold;color:#57b800}.foot{margin-top:26px;border-top:1px solid #ddd;padding-top:14px;color:#666;text-align:center}</style></head><body><div class="box"><div class="head"><div><h1>Plug<span class="g">adgets</span></h1><p>Gear that just plugs in<br>plugadgets.com • WhatsApp +216 27 010 405</p></div><div style="text-align:right"><b>${order}</b><br>${date}</div></div><div class="sec"><h3>BUYER</h3><b style="font-size:20px">${name}</b><br>${email}<br>${phones.join('<br>')}</div><div class="sec"><h3>DELIVERY ADDRESS</h3><span style="font-size:18px">${addr}</span></div><div class="sec"><h3>ORDER</h3><table><tr><th>Product</th><th>Qty</th><th style="text-align:right">Price</th></tr>${rows}</table></div><div class="tot">Subtotal: ${sub}<br>Delivery: 5 TND<br><span class="grand">Total: ${total}</span></div><div class="foot">Delivery via post office • Payment in advance • Thank you for your order</div></div><script>print()<\/script></body></html>`);
+ w.document.close();
+},true);
 </script>
 </body>
 </html>
