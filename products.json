@@ -50,7 +50,7 @@
   "price": 65,
   "oldPrice": 80,
   "spec": "Internal-magnetic dynamic driver · Impedance 14Ω ±5% · Sensitivity 96dB/Vrms · Frequency response 20Hz–40kHz · Detachable 0.78mm 2-pin cable, 120cm · 3.5mm L-shaped plug · Clear shells, over-ear fit",
-  "stock": false,
+  "stock": true,
   "qty": 1,
   "imgs": [
    "images/sgor-sg01-p1.jpg",
