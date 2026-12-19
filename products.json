@@ -50,7 +50,7 @@
   "price": 65,
   "oldPrice": 80,
   "spec": "Internal-magnetic dynamic driver · Impedance 14Ω ±5% · Sensitivity 96dB/Vrms · Frequency response 20Hz–40kHz · Detachable 0.78mm 2-pin cable, 120cm · 3.5mm L-shaped plug · Clear shells, over-ear fit",
-  "stock": true,
+  "stock": false,
   "qty": 1,
   "imgs": [
    "images/sgor-sg01-p1.jpg",
@@ -263,7 +263,12 @@
   "stock": true,
   "qty": 2,
   "imgs": [
-   "images/ugourd-tb5.jpg", "images/ugourd-tb5-p1.jpg", "images/ugourd-tb5-p2.jpg", "images/ugourd-tb5-p3.jpg", "images/ugourd-tb5-p4.jpg", "images/ugourd-tb5-p5.jpg"
+   "images/ugourd-tb5.jpg",
+   "images/ugourd-tb5-p1.jpg",
+   "images/ugourd-tb5-p2.jpg",
+   "images/ugourd-tb5-p3.jpg",
+   "images/ugourd-tb5-p4.jpg",
+   "images/ugourd-tb5-p5.jpg"
   ]
  },
  {
@@ -276,7 +281,9 @@
   "stock": true,
   "qty": 4,
   "imgs": [
-   "images/foldable-stand.jpg", "images/foldable-stand-p1.jpg", "images/foldable-stand-p2.jpg"
+   "images/foldable-stand.jpg",
+   "images/foldable-stand-p1.jpg",
+   "images/foldable-stand-p2.jpg"
   ]
  },
  {
@@ -305,7 +312,9 @@
   "stock": true,
   "qty": 1,
   "imgs": [
-   "images/dac-usbc-35.jpg", "images/dac-usbc-35-p1.jpg", "images/dac-usbc-35-p2.jpg"
+   "images/dac-usbc-35.jpg",
+   "images/dac-usbc-35-p1.jpg",
+   "images/dac-usbc-35-p2.jpg"
   ]
  },
  {
