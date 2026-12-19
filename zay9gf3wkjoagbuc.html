@@ -316,7 +316,7 @@
 
 
 <style id="shopPanel">
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap');
 :root{--bg:#f6f8f0;--card:#fff;--ink:#142006;--mut:#66755a;--line:#e0e9cf;--acc:#9be11d;--acc2:#57b800}
 html[data-theme="dark"]{--bg:#101408;--card:#1a2110;--ink:#eef5e2;--mut:#a9b89a;--line:#33401e}
 body{background:var(--bg)!important;color:var(--ink)!important;font-family:'Space Grotesk',system-ui,sans-serif!important;margin:0;padding-bottom:96px}
@@ -325,10 +325,10 @@ button,input,select,textarea{font-family:'Space Grotesk',sans-serif!important}
 header{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)!important;position:sticky;top:0;z-index:50}
 html[data-theme="dark"] header{background:rgba(16,20,8,.92)!important}
 .header-in{max-width:1100px;margin:auto;display:flex!important;align-items:center;gap:12px;padding:12px 18px;flex-wrap:nowrap}
-.logo{font-family:'Orbitron',sans-serif!important;font-size:22px!important;white-space:nowrap}
+.logo{font-family:'Press Start 2P',sans-serif!important;font-size:22px!important;white-space:nowrap}
 #publishTop{margin-left:auto;background:linear-gradient(135deg,var(--acc),var(--acc2))!important;color:#102006!important;border:0;border-radius:999px!important;padding:11px 20px!important;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
 main,.screen{max-width:1100px;margin:auto;padding:18px}
-h1,h2{font-family:'Orbitron',sans-serif!important;letter-spacing:.01em}
+h1,h2{font-family:'Press Start 2P',sans-serif!important;letter-spacing:.01em}
 .card,.listing,.inq-card2,.stat{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 12px 32px rgba(40,70,10,.08)!important;padding:18px;margin:12px 0}
 .cat-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
 .btn{border-radius:999px!important;padding:12px 20px!important;font-weight:700;background:linear-gradient(135deg,var(--acc),var(--acc2))!important;color:#102006!important;border:0}
@@ -1218,7 +1218,7 @@ setInterval(()=>{
   card.dataset.tools2=1;
   const row=document.createElement('div'); row.style.cssText='display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap';
   const id=(card.innerHTML.match(/deleteMsg\(['"]([^'"]+)/)||[])[1]||'';
-  row.innerHTML=`<label style="font-weight:700"><input type="checkbox" class="msgCheck" value="${id}"> Select</label><button class="btn ghost printLabel">🖨 Print invoice label</button>`;
+  row.innerHTML=`<label class="selPill"><input type="checkbox" class="msgCheck" value="${id}"><span class="selBox"></span>Select</label><style>.selPill{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1.5px solid #cfe3b8;border-radius:999px;background:#f4fbe9;font-weight:700;cursor:pointer;user-select:none}.selPill input{display:none}.selBox{width:20px;height:20px;border:2px solid #57b800;border-radius:6px;display:inline-grid;place-items:center;background:#fff;transition:.15s}.selPill:has(input:checked){background:#57b800;color:#fff;border-color:#57b800}.selPill:has(input:checked) .selBox{background:#fff}.selPill:has(input:checked) .selBox:after{content:'✓';color:#57b800;font-weight:900;font-size:14px}</style><button class="btn ghost printLabel">🖨 Print invoice label</button>`;
   card.appendChild(row);
  });
  const body=document.querySelector('.inq-card2')?.parentNode;
@@ -1226,7 +1226,7 @@ setInterval(()=>{
   const bar=document.createElement('div'); bar.id='batchBar2'; bar.className='bulkBar';
   bar.innerHTML='<button id="selAll2">☑ Select all</button><button id="delSel2" style="color:#b00020">🗑 Delete selected</button>';
   body.parentNode.insertBefore(bar,body);
-  bar.querySelector('#selAll2').onclick=()=>document.querySelectorAll('.msgCheck').forEach(c=>c.checked=true);
+  bar.querySelector('#selAll2').onclick=e=>{const cs=[...document.querySelectorAll('.msgCheck')];const all=cs.length&&cs.every(c=>c.checked);cs.forEach(c=>c.checked=!all);e.currentTarget.textContent=all?'☑ Select all':'☐ Deselect all';};document.addEventListener('change',e=>{if(e.target.classList?.contains('msgCheck')){const cs=[...document.querySelectorAll('.msgCheck')];const b=document.getElementById('selAll2');if(b)b.textContent=cs.length&&cs.every(c=>c.checked)?'☐ Deselect all':'☑ Select all';}});
   bar.querySelector('#delSel2').onclick=async()=>{const cs=[...document.querySelectorAll('.msgCheck:checked')];if(!cs.length)return alert('Select messages first');if(!confirm('Delete '+cs.length+'?'))return;const t=(localStorage.getItem('gh_token')||'').trim();for(const c of cs){await fetch('https://plugadgets-inquiries.ziedzaabi52.workers.dev/messages?id='+encodeURIComponent(c.value),{method:'DELETE',headers:{Authorization:'Bearer '+t}});c.closest('.inq-card2')?.remove();}};
  }
 },700);
