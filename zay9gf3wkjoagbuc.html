@@ -1150,5 +1150,25 @@ window.addEventListener("focus",pollMsgBadge);
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();document.getElementById('publishTop')?.click();}});
 })();
 </script>
+
+<script id="insights2">
+(function(){
+ async function build(){
+  const dash=document.getElementById('dashBody'); if(!dash||document.getElementById('insightsBox'))return;
+  try{
+   const data=await (await fetch('products.json?v='+Date.now())).json();
+   const items=Array.isArray(data)?data:(data.products||[]);
+   const cats={}; let pieces=0,value=0,low=0,out=0,sale=0;
+   items.forEach(x=>{cats[x.cat]=(cats[x.cat]||0)+1; const q=x.qty||0; pieces+=q; value+=q*(x.price||0); if(q===0)out++; else if(q<=2)low++; if(x.oldPrice>x.price)sale++;});
+   const max=Math.max(...Object.values(cats),1);
+   const bars=Object.entries(cats).map(([k,v])=>`<div style="margin:8px 0"><b>${k}</b> ${v}<div style="height:12px;background:#e6efd6;border-radius:99px"><div style="height:12px;width:${v/max*100}%;background:linear-gradient(90deg,#9be11d,#57b800);border-radius:99px"></div></div></div>`).join('');
+   const box=document.createElement('div'); box.id='insightsBox'; box.className='card'; box.style.padding='18px'; box.style.margin='14px 0';
+   box.innerHTML=`<h3>📊 Detailed insights</h3><div class="insight"><div><b>${items.length}</b>Listings</div><div><b>${pieces}</b>Pieces</div><div><b>${value} TND</b>Stock value</div><div><b>${low}</b>Low stock</div><div><b>${out}</b>Out of stock</div><div><b>${sale}</b>On sale</div></div>${bars}<p>Average price: ${Math.round(items.reduce((a,x)=>a+(x.price||0),0)/items.length)} TND</p>`;
+   dash.appendChild(box);
+  }catch(e){}
+ }
+ setInterval(build,1000);
+})();
+</script>
 </body>
 </html>
