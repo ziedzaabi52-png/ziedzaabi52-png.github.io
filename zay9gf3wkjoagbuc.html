@@ -1277,6 +1277,27 @@ document.addEventListener('click',e=>{
 },true);
 </script>
 <style>html,body{overflow-y:auto!important;height:auto!important}</style>
+
+<style>.msgCheck{width:22px!important;height:22px;accent-color:#57b800;vertical-align:middle;margin-right:8px}.printLabel{width:auto!important}</style>
+<script id="invoiceV3">
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.printLabel'); if(!btn)return;
+ e.stopImmediatePropagation(); e.preventDefault();
+ const card=btn.closest('.inq-card2'); const lines=card.innerText.split('\n').map(x=>x.trim()).filter(Boolean).filter(x=>!['WhatsApp','Mark read','Delete','Select'].includes(x)&&!x.includes('Print invoice'));
+ const order=(lines.find(x=>x.includes('PG-'))||'').replace(/[^A-Z0-9-]/gi,'');
+ const date=lines[1]||''; const email=lines.find(x=>x.includes('@'))||'';
+ const phones=[...new Set(lines.filter(x=>/^\+?\d[\d ]{7,}$/.test(x)))];
+ const addr=lines.find(x=>/Tunisia|Fouchana/i.test(x))||'';
+ const name=email?lines[lines.indexOf(email)-1]:'';
+ const ti=lines.lastIndexOf('Total'), si=lines.indexOf('Subtotal');
+ const items=[]; for(let i=2;i<(si>0?si:lines.length);i+=3) if(lines[i])items.push([lines[i],lines[i+1]||'',lines[i+2]||'']);
+ const rows=items.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="text-align:right">${r[2]}</td></tr>`).join('');
+ const html=`<html><head><title>Invoice ${order}</title><style>body{font-family:Arial;padding:36px;color:#142006}.box{border:2px solid #57b800;border-radius:24px;padding:34px;max-width:760px;margin:auto}h1{margin:0;font-size:38px}.g{color:#57b800}.head{display:flex;justify-content:space-between;border-bottom:2px solid #e0e9cf;padding-bottom:18px}h3{letter-spacing:.15em;font-size:13px;color:#57b800}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #e8efdc;text-align:left}.tot{text-align:right;font-size:18px;line-height:1.8}.grand{font-size:26px;font-weight:bold;color:#57b800}</style></head><body><div class="box"><div class="head"><div><h1>Plug<span class="g">adgets</span></h1><p>Gear that just plugs in<br>plugadgets.com • WhatsApp +216 27 010 405</p></div><div style="text-align:right"><b>${order}</b><br>${date}</div></div><h3>BUYER</h3><b style="font-size:20px">${name}</b><br>${email}<br>${phones.join('<br>')}<h3>DELIVERY ADDRESS</h3><span style="font-size:18px">${addr}</span><h3>ORDER</h3><table><tr><th>Product</th><th>Qty</th><th style="text-align:right">Price</th></tr>${rows}</table><div class="tot">Subtotal: ${si>=0?lines[si+1]:''}<br>Delivery: 5 TND<br><span class="grand">Total: ${ti>=0?lines[ti+1]:''}</span></div><p style="text-align:center;color:#666">Delivery via post office • Payment in advance • Thank you</p></div></body></html>`;
+ const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+ f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+ setTimeout(()=>{f.contentWindow.focus(); f.contentWindow.print();},400);
+},true);
+</script>
 </body></html>`);
  w.document.close();
 },true);
@@ -1311,6 +1332,27 @@ document.addEventListener('click',e=>{
 },true);
 </script>
 <style>html,body{overflow-y:auto!important;height:auto!important}</style>
+
+<style>.msgCheck{width:22px!important;height:22px;accent-color:#57b800;vertical-align:middle;margin-right:8px}.printLabel{width:auto!important}</style>
+<script id="invoiceV3">
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.printLabel'); if(!btn)return;
+ e.stopImmediatePropagation(); e.preventDefault();
+ const card=btn.closest('.inq-card2'); const lines=card.innerText.split('\n').map(x=>x.trim()).filter(Boolean).filter(x=>!['WhatsApp','Mark read','Delete','Select'].includes(x)&&!x.includes('Print invoice'));
+ const order=(lines.find(x=>x.includes('PG-'))||'').replace(/[^A-Z0-9-]/gi,'');
+ const date=lines[1]||''; const email=lines.find(x=>x.includes('@'))||'';
+ const phones=[...new Set(lines.filter(x=>/^\+?\d[\d ]{7,}$/.test(x)))];
+ const addr=lines.find(x=>/Tunisia|Fouchana/i.test(x))||'';
+ const name=email?lines[lines.indexOf(email)-1]:'';
+ const ti=lines.lastIndexOf('Total'), si=lines.indexOf('Subtotal');
+ const items=[]; for(let i=2;i<(si>0?si:lines.length);i+=3) if(lines[i])items.push([lines[i],lines[i+1]||'',lines[i+2]||'']);
+ const rows=items.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="text-align:right">${r[2]}</td></tr>`).join('');
+ const html=`<html><head><title>Invoice ${order}</title><style>body{font-family:Arial;padding:36px;color:#142006}.box{border:2px solid #57b800;border-radius:24px;padding:34px;max-width:760px;margin:auto}h1{margin:0;font-size:38px}.g{color:#57b800}.head{display:flex;justify-content:space-between;border-bottom:2px solid #e0e9cf;padding-bottom:18px}h3{letter-spacing:.15em;font-size:13px;color:#57b800}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #e8efdc;text-align:left}.tot{text-align:right;font-size:18px;line-height:1.8}.grand{font-size:26px;font-weight:bold;color:#57b800}</style></head><body><div class="box"><div class="head"><div><h1>Plug<span class="g">adgets</span></h1><p>Gear that just plugs in<br>plugadgets.com • WhatsApp +216 27 010 405</p></div><div style="text-align:right"><b>${order}</b><br>${date}</div></div><h3>BUYER</h3><b style="font-size:20px">${name}</b><br>${email}<br>${phones.join('<br>')}<h3>DELIVERY ADDRESS</h3><span style="font-size:18px">${addr}</span><h3>ORDER</h3><table><tr><th>Product</th><th>Qty</th><th style="text-align:right">Price</th></tr>${rows}</table><div class="tot">Subtotal: ${si>=0?lines[si+1]:''}<br>Delivery: 5 TND<br><span class="grand">Total: ${ti>=0?lines[ti+1]:''}</span></div><p style="text-align:center;color:#666">Delivery via post office • Payment in advance • Thank you</p></div></body></html>`;
+ const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+ f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+ setTimeout(()=>{f.contentWindow.focus(); f.contentWindow.print();},400);
+},true);
+</script>
 </body></html>`);
      w.document.close();
    };
@@ -1366,6 +1408,27 @@ document.addEventListener('click',e=>{
 },true);
 </script>
 <style>html,body{overflow-y:auto!important;height:auto!important}</style>
+
+<style>.msgCheck{width:22px!important;height:22px;accent-color:#57b800;vertical-align:middle;margin-right:8px}.printLabel{width:auto!important}</style>
+<script id="invoiceV3">
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.printLabel'); if(!btn)return;
+ e.stopImmediatePropagation(); e.preventDefault();
+ const card=btn.closest('.inq-card2'); const lines=card.innerText.split('\n').map(x=>x.trim()).filter(Boolean).filter(x=>!['WhatsApp','Mark read','Delete','Select'].includes(x)&&!x.includes('Print invoice'));
+ const order=(lines.find(x=>x.includes('PG-'))||'').replace(/[^A-Z0-9-]/gi,'');
+ const date=lines[1]||''; const email=lines.find(x=>x.includes('@'))||'';
+ const phones=[...new Set(lines.filter(x=>/^\+?\d[\d ]{7,}$/.test(x)))];
+ const addr=lines.find(x=>/Tunisia|Fouchana/i.test(x))||'';
+ const name=email?lines[lines.indexOf(email)-1]:'';
+ const ti=lines.lastIndexOf('Total'), si=lines.indexOf('Subtotal');
+ const items=[]; for(let i=2;i<(si>0?si:lines.length);i+=3) if(lines[i])items.push([lines[i],lines[i+1]||'',lines[i+2]||'']);
+ const rows=items.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="text-align:right">${r[2]}</td></tr>`).join('');
+ const html=`<html><head><title>Invoice ${order}</title><style>body{font-family:Arial;padding:36px;color:#142006}.box{border:2px solid #57b800;border-radius:24px;padding:34px;max-width:760px;margin:auto}h1{margin:0;font-size:38px}.g{color:#57b800}.head{display:flex;justify-content:space-between;border-bottom:2px solid #e0e9cf;padding-bottom:18px}h3{letter-spacing:.15em;font-size:13px;color:#57b800}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #e8efdc;text-align:left}.tot{text-align:right;font-size:18px;line-height:1.8}.grand{font-size:26px;font-weight:bold;color:#57b800}</style></head><body><div class="box"><div class="head"><div><h1>Plug<span class="g">adgets</span></h1><p>Gear that just plugs in<br>plugadgets.com • WhatsApp +216 27 010 405</p></div><div style="text-align:right"><b>${order}</b><br>${date}</div></div><h3>BUYER</h3><b style="font-size:20px">${name}</b><br>${email}<br>${phones.join('<br>')}<h3>DELIVERY ADDRESS</h3><span style="font-size:18px">${addr}</span><h3>ORDER</h3><table><tr><th>Product</th><th>Qty</th><th style="text-align:right">Price</th></tr>${rows}</table><div class="tot">Subtotal: ${si>=0?lines[si+1]:''}<br>Delivery: 5 TND<br><span class="grand">Total: ${ti>=0?lines[ti+1]:''}</span></div><p style="text-align:center;color:#666">Delivery via post office • Payment in advance • Thank you</p></div></body></html>`;
+ const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+ f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+ setTimeout(()=>{f.contentWindow.focus(); f.contentWindow.print();},400);
+},true);
+</script>
 </body></html>`);
  w.document.close();
 },true);
@@ -1400,5 +1463,26 @@ document.addEventListener('click',e=>{
 },true);
 </script>
 <style>html,body{overflow-y:auto!important;height:auto!important}</style>
+
+<style>.msgCheck{width:22px!important;height:22px;accent-color:#57b800;vertical-align:middle;margin-right:8px}.printLabel{width:auto!important}</style>
+<script id="invoiceV3">
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.printLabel'); if(!btn)return;
+ e.stopImmediatePropagation(); e.preventDefault();
+ const card=btn.closest('.inq-card2'); const lines=card.innerText.split('\n').map(x=>x.trim()).filter(Boolean).filter(x=>!['WhatsApp','Mark read','Delete','Select'].includes(x)&&!x.includes('Print invoice'));
+ const order=(lines.find(x=>x.includes('PG-'))||'').replace(/[^A-Z0-9-]/gi,'');
+ const date=lines[1]||''; const email=lines.find(x=>x.includes('@'))||'';
+ const phones=[...new Set(lines.filter(x=>/^\+?\d[\d ]{7,}$/.test(x)))];
+ const addr=lines.find(x=>/Tunisia|Fouchana/i.test(x))||'';
+ const name=email?lines[lines.indexOf(email)-1]:'';
+ const ti=lines.lastIndexOf('Total'), si=lines.indexOf('Subtotal');
+ const items=[]; for(let i=2;i<(si>0?si:lines.length);i+=3) if(lines[i])items.push([lines[i],lines[i+1]||'',lines[i+2]||'']);
+ const rows=items.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="text-align:right">${r[2]}</td></tr>`).join('');
+ const html=`<html><head><title>Invoice ${order}</title><style>body{font-family:Arial;padding:36px;color:#142006}.box{border:2px solid #57b800;border-radius:24px;padding:34px;max-width:760px;margin:auto}h1{margin:0;font-size:38px}.g{color:#57b800}.head{display:flex;justify-content:space-between;border-bottom:2px solid #e0e9cf;padding-bottom:18px}h3{letter-spacing:.15em;font-size:13px;color:#57b800}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #e8efdc;text-align:left}.tot{text-align:right;font-size:18px;line-height:1.8}.grand{font-size:26px;font-weight:bold;color:#57b800}</style></head><body><div class="box"><div class="head"><div><h1>Plug<span class="g">adgets</span></h1><p>Gear that just plugs in<br>plugadgets.com • WhatsApp +216 27 010 405</p></div><div style="text-align:right"><b>${order}</b><br>${date}</div></div><h3>BUYER</h3><b style="font-size:20px">${name}</b><br>${email}<br>${phones.join('<br>')}<h3>DELIVERY ADDRESS</h3><span style="font-size:18px">${addr}</span><h3>ORDER</h3><table><tr><th>Product</th><th>Qty</th><th style="text-align:right">Price</th></tr>${rows}</table><div class="tot">Subtotal: ${si>=0?lines[si+1]:''}<br>Delivery: 5 TND<br><span class="grand">Total: ${ti>=0?lines[ti+1]:''}</span></div><p style="text-align:center;color:#666">Delivery via post office • Payment in advance • Thank you</p></div></body></html>`;
+ const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+ f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+ setTimeout(()=>{f.contentWindow.focus(); f.contentWindow.print();},400);
+},true);
+</script>
 </body>
 </html>
