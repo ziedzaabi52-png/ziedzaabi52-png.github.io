@@ -1200,5 +1200,43 @@ window.addEventListener("focus",pollMsgBadge);
 @media(min-width:900px){nav{left:0;right:auto;top:0;bottom:0;width:220px;border-right:1px solid var(--line);border-top:0}.nav-in{grid-template-columns:1fr!important;padding:90px 14px}.nav-btn{flex-direction:row!important;justify-content:flex-start;font-size:15px!important;padding:14px}body{padding-left:220px;padding-bottom:20px}#quickBar{right:22px}}
 </style>
 <script>document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('panelHero'))return;const h=document.createElement('div');h.id='panelHero';h.innerHTML='<h1>Plug<span>adgets</span></h1><p>OWNER PANEL • GEAR THAT JUST PLUGS IN</p>';document.querySelector('header')?.after(h);});</script>
+
+<script id="msgTools">
+(function(){
+ // fix top button
+ document.addEventListener('click',e=>{if(e.target.textContent.trim()==='↑'){window.scrollTo({top:0,behavior:'smooth'});document.documentElement.scrollTop=0;document.body.scrollTop=0;}});
+ function enhance(){
+  const body=document.getElementById('msgBody'); if(!body)return;
+  if(!document.getElementById('batchBar')){
+   const bar=document.createElement('div'); bar.id='batchBar'; bar.className='bulkBar';
+   bar.innerHTML='<button id="selAll">☑ Select all</button><button id="delSel" style="color:#b00020">🗑 Delete selected</button>';
+   body.parentNode.insertBefore(bar,body);
+   bar.querySelector('#selAll').onclick=()=>body.querySelectorAll('.msgCheck').forEach(c=>c.checked=true);
+   bar.querySelector('#delSel').onclick=async()=>{
+     const checks=[...body.querySelectorAll('.msgCheck:checked')]; if(!checks.length)return alert('Select messages first');
+     if(!confirm('Delete '+checks.length+' messages?'))return;
+     const token=(localStorage.getItem('gh_token')||'').trim();
+     for(const c of checks){await fetch('https://plugadgets-inquiries.ziedzaabi52.workers.dev/messages?id='+encodeURIComponent(c.value),{method:'DELETE',headers:{Authorization:'Bearer '+token}}); c.closest('.inq-card2')?.remove();}
+   };
+  }
+  body.querySelectorAll('.inq-card2:not([data-tools])').forEach(card=>{
+   card.dataset.tools=1;
+   const del=card.querySelector('[onclick*="delete"],.del-btn,button');
+   const m=(card.innerHTML.match(/messages\?id=([^"'&]+)/)||card.innerHTML.match(/deleteMsg\(['"]([^'"]+)/)||[]);
+   const id=m[1]||'';
+   const row=document.createElement('div'); row.style.cssText='display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap';
+   row.innerHTML=`<label><input type="checkbox" class="msgCheck" value="${id}"> Select</label><button class="btn ghost printLabel">🖨 Print invoice label</button>`;
+   card.appendChild(row);
+   row.querySelector('.printLabel').onclick=()=>{
+     const txt=card.innerText.replace(/Select|Print invoice label/g,'').trim();
+     const w=window.open('','_blank');
+     w.document.write(`<html><head><title>Plugadgets Invoice</title><style>body{font-family:Arial;padding:40px;color:#142006}.box{border:2px solid #57b800;border-radius:24px;padding:32px;max-width:720px;margin:auto}h1{margin:0}.g{color:#57b800}pre{white-space:pre-wrap;font-family:Arial;font-size:16px;line-height:1.6}.foot{margin-top:28px;border-top:1px solid #ddd;padding-top:16px;color:#666}</style></head><body><div class="box"><h1>Plug<span class="g">adgets</span></h1><p>GEAR THAT JUST PLUGS IN • plugadgets.com • WhatsApp +216 27 010 405</p><h2>Invoice / Shipping Label</h2><pre>${txt.replace(/</g,'&lt;')}</pre><div class="foot">Delivery via post office: 5 TND • Payment in advance • Thank you for your order</div></div><script>print()<\/script></body></html>`);
+     w.document.close();
+   };
+  });
+ }
+ setInterval(enhance,900);
+})();
+</script>
 </body>
 </html>
