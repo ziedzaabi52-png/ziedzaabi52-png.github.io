@@ -1242,7 +1242,7 @@ document.addEventListener('click',e=>{
  const ti=lines.lastIndexOf('Total'), si=lines.indexOf('Subtotal'); const items=[];
  for(let i=2;i<(si>0?si:lines.length);i+=3) if(lines[i])items.push([lines[i],lines[i+1]||'',lines[i+2]||'']);
  const provAr={'Tunis':'تونس','Ariana':'أريانة','Ben Arous':'بن عروس','Manouba':'منوبة','Nabeul':'نابل','Zaghouan':'زغوان','Bizerte':'بنزرت','Béja':'باجة','Jendouba':'جندوبة','Kef':'الكاف','Siliana':'سليانة','Sousse':'سوسة','Monastir':'المنستير','Mahdia':'المهدية','Sfax':'صفاقس','Kairouan':'القيروان','Kasserine':'القصرين','Sidi Bouzid':'سيدي بوزيد','Gabès':'قابس','Médenine':'مدنين','Tataouine':'تطاوين','Gafsa':'قفصة','Tozeur':'توزر','Kebili':'قبلي'};
- const addrLines=addr.split(',').map(x=>x.trim().replace(/\s*\([^)]*\)/g,'')).map(x=>((/Lang:\s*ar/.test(lines.join(' '))||/[\u0600-\u06FF]/.test(name))&&provAr[x])?provAr[x]:x).filter(Boolean).join('<br>');
+ const addrLines=addr.split(',').map(x=>x.trim().split('(')[0].trim()).map(x=>((/Lang:\s*ar/.test(lines.join(' '))||/[\u0600-\u06FF]/.test(name))&&provAr[x])?provAr[x]:x).filter(Boolean).join('<br>');
  const langLine=lines.find(x=>x.startsWith('Lang:'))||'';
  const isAr=/ar/.test(langLine)||/[\u0600-\u06FF]/.test(name);
  const isFr=/fr/.test(langLine);
