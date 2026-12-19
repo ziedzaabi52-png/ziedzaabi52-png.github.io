@@ -3287,7 +3287,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
  function lang(){return localStorage.getItem('lang')||'en'}
  function init(){
   var city=document.getElementById('coCity'),postal=document.getElementById('coPostal'),prov=document.getElementById('coCountry');
-  if(!city||!prov||city.dataset.picker)return; city.dataset.picker=1;
+  if(!city||!prov||city.type==='hidden'||document.querySelector('.cityBtn'))return;
   // move province field before city/postal row
   var provWrap=prov.closest('.provWrap'),provLabel=provWrap&&provWrap.previousElementSibling;
   var row=city.closest('.co-2col');
