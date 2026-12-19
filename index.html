@@ -3274,7 +3274,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
    b.onclick=function(){hidden.value=EN[i];menu.hidden=true;search.value='';draw();};
    list.appendChild(b);});
  }
- btn.onclick=function(e){e.stopPropagation();menu.hidden=!menu.hidden;if(!menu.hidden){draw();search.focus();}};
+ btn.onclick=function(e){e.stopPropagation();document.querySelectorAll('.provMenu').forEach(function(m){if(m!==menu)m.hidden=true});menu.hidden=!menu.hidden;if(!menu.hidden){draw();search.focus();}};
  search.oninput=draw; search.onclick=function(e){e.stopPropagation()};
  document.addEventListener('click',function(e){if(!wrap.contains(e.target))menu.hidden=true});
  setInterval(draw,800); draw();
@@ -3313,7 +3313,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     b.onclick=function(){hidden.value=c[0];if(postal)postal.value=c[1];menu.hidden=true;search.value='';draw();};
     list.appendChild(b);});
   }
-  btn.onclick=function(e){e.stopPropagation();if(btn.disabled)return;menu.hidden=!menu.hidden;if(!menu.hidden){draw();search.focus();}};
+  btn.onclick=function(e){e.stopPropagation();if(btn.disabled)return;document.querySelectorAll('.provMenu').forEach(function(m){if(m!==menu)m.hidden=true});menu.hidden=!menu.hidden;if(!menu.hidden){draw();search.focus();}};
   search.oninput=draw;search.onclick=function(e){e.stopPropagation()};
   document.addEventListener('click',function(e){if(!wrap.contains(e.target))menu.hidden=true});
   // province choice flag
