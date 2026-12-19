@@ -3281,47 +3281,6 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 })();
 </script>
 
-<script id="cityPicker">
-(function(){
- var CITIES={"Tunis": [["Tunis", "1000", "تونس"], ["La Marsa", "2070", "المرسى"], ["Carthage", "2016", "قرطاج"], ["Le Bardo", "2000", "باردو"], ["La Goulette", "2060", "حلق الوادي"]], "Ariana": [["Ariana", "2080", "أريانة"], ["Raoued", "2056", "رواد"], ["Soukra", "2036", "سكرة"], ["Mnihla", "2094", "المنيهلة"]], "Ben Arous": [["Ben Arous", "2013", "بن عروس"], ["Fouchana", "2082", "فوشانة"], ["Hammam Lif", "2050", "حمام الأنف"], ["Mégrine", "2033", "مقرين"], ["Radès", "2040", "رادس"], ["Mornag", "2090", "مرناق"]], "Manouba": [["Manouba", "2010", "منوبة"], ["Den Den", "2011", "الدندان"], ["Douar Hicher", "2086", "دوار هيشر"], ["Oued Ellil", "2021", "وادي الليل"]], "Nabeul": [["Nabeul", "8000", "نابل"], ["Hammamet", "8050", "الحمامات"], ["Kelibia", "8090", "قليبية"], ["Korba", "8070", "قربة"], ["Menzel Temime", "8080", "منزل تميم"]], "Zaghouan": [["Zaghouan", "1100", "زغوان"], ["El Fahs", "1140", "الفحص"], ["Nadhour", "1160", "الناظور"]], "Bizerte": [["Bizerte", "7000", "بنزرت"], ["Menzel Bourguiba", "7050", "منزل بورقيبة"], ["Mateur", "7030", "ماطر"], ["Ras Jebel", "7070", "رأس الجبل"]], "Béja": [["Béja", "9000", "باجة"], ["Medjez el-Bab", "9070", "مجاز الباب"], ["Testour", "9060", "تستور"]], "Jendouba": [["Jendouba", "8100", "جندوبة"], ["Tabarka", "8110", "طبرقة"], ["Aïn Draham", "8130", "عين دراهم"], ["Bou Salem", "8170", "بوسالم"]], "Kef": [["Kef", "7100", "الكاف"], ["Tajerouine", "7150", "تاجروين"], ["Dahmani", "7170", "الدهماني"]], "Siliana": [["Siliana", "6100", "سليانة"], ["Makthar", "6140", "مكثر"], ["Gaâfour", "6110", "قعفور"]], "Sousse": [["Sousse", "4000", "سوسة"], ["Msaken", "4070", "مساكن"], ["Hammam Sousse", "4011", "حمام سوسة"], ["Akouda", "4022", "أكودة"], ["Enfidha", "4030", "النفيضة"]], "Monastir": [["Monastir", "5000", "المنستير"], ["Moknine", "5050", "المكنين"], ["Jemmal", "5020", "جمال"], ["Ksar Hellal", "5070", "قصر هلال"]], "Mahdia": [["Mahdia", "5100", "المهدية"], ["Ksour Essef", "5180", "قصور الساف"], ["Chebba", "5170", "الشابة"], ["El Jem", "5160", "الجم"]], "Sfax": [["Sfax", "3000", "صفاقس"], ["Sakiet Ezzit", "3021", "ساقية الزيت"], ["Sakiet Eddaïer", "3011", "ساقية الداير"], ["Mahres", "3060", "المحرس"]], "Kairouan": [["Kairouan", "3100", "القيروان"], ["Haffouz", "3130", "حفوز"], ["Sbikha", "3110", "السبيخة"], ["Nasrallah", "3170", "نصر الله"]], "Kasserine": [["Kasserine", "1200", "القصرين"], ["Sbeitla", "1250", "سبيطلة"], ["Feriana", "1240", "فريانة"], ["Thala", "1210", "تالة"]], "Sidi Bouzid": [["Sidi Bouzid", "9100", "سيدي بوزيد"], ["Regueb", "9170", "الرقاب"], ["Meknassy", "9140", "المكناسي"]], "Gabès": [["Gabès", "6000", "قابس"], ["El Hamma", "6020", "الحامة"], ["Mareth", "6080", "مارث"], ["Matmata", "6070", "مطماطة"]], "Médenine": [["Médenine", "4100", "مدنين"], ["Houmt Souk", "4180", "حومة السوق"], ["Zarzis", "4170", "جرجيس"], ["Ben Guerdane", "4160", "بن قردان"]], "Tataouine": [["Tataouine", "3200", "تطاوين"], ["Ghomrassen", "3220", "غمراسن"], ["Remada", "3240", "رمادة"]], "Gafsa": [["Gafsa", "2100", "قفصة"], ["Métlaoui", "2130", "المتلوي"], ["Redeyef", "2120", "الرديف"], ["El Guettar", "2180", "القطار"]], "Tozeur": [["Tozeur", "2200", "توزر"], ["Nefta", "2240", "نفطة"], ["Degache", "2260", "دقاش"]], "Kebili": [["Kebili", "4200", "قبلي"], ["Douz", "4260", "دوز"], ["Souk Lahad", "4230", "سوق الأحد"]]};
- function lang(){return localStorage.getItem('lang')||'en'}
- function init(){
-  var city=document.getElementById('coCity'),postal=document.getElementById('coPostal'),prov=document.getElementById('coCountry');
-  if(!city||!prov||city.type==='hidden'||document.querySelector('.cityBtn'))return;
-  // move province field before city/postal row
-  var provWrap=prov.closest('.provWrap'),provLabel=provWrap&&provWrap.previousElementSibling;
-  var row=city.closest('.co-2col');
-  if(provWrap&&row){row.parentNode.insertBefore(provLabel,row);row.parentNode.insertBefore(provWrap,row);}
-  // province starts unselected
-  if(!window.__provChosen){prov.value='';}
-  var wrap=document.createElement('div');wrap.className='provWrap';
-  wrap.innerHTML='<input type="hidden" id="coCity" value=""><button type="button" class="provBtn cityBtn" disabled><span class="provLabel"></span><span class="material-symbols-rounded">expand_more</span></button><div class="provMenu" hidden><input class="provSearch" type="search"><div class="provList"></div></div>';
-  city.replaceWith(wrap);
-  var btn=wrap.querySelector('.cityBtn'),menu=wrap.querySelector('.provMenu'),search=wrap.querySelector('.provSearch'),list=wrap.querySelector('.provList'),label=wrap.querySelector('.provLabel'),hidden=wrap.querySelector('#coCity');
-  var lastProv='';
-  function draw(){
-   var p=prov.value;
-   if(p!==lastProv){lastProv=p;hidden.value='';if(postal)postal.value='';}
-   btn.disabled=!p; btn.style.opacity=p?'1':'.55';
-   var cs=window.__apiCities&&window.__apiCities[p]||CITIES[p]||[]; if(p&&!(window.__apiCities&&window.__apiCities[p])&&!window.__apiLoading){window.__apiLoading=p;fetch('https://plugadgets-inquiries.ziedzaabi52.workers.dev/cities?gov='+encodeURIComponent(p)).then(function(r){return r.json()}).then(function(d){window.__apiCities=window.__apiCities||{};var seen={};window.__apiCities[p]=(d.cities||[]).filter(function(c){var k=c.name.split('(')[0].trim().toLowerCase();if(seen[k])return false;seen[k]=1;return true}).map(function(c){var clean=function(x){x=(x||'').split('(')[0].trim();var parts=x.split(/[,،]/).map(function(y){return y.trim()}).filter(Boolean);return parts.filter(function(y,i){return parts.indexOf(y)===i}).join('، ')};return [clean(c.name),c.postal,clean(c.nameAr)]});window.__apiLoading=null;draw();}).catch(function(){window.__apiLoading=null;});}
-   var cur=cs.filter(function(c){return c[0]===hidden.value||c[2]===hidden.value})[0];
-   label.textContent=cur?(lang()==='ar'?cur[2]:cur[0]):(p?(lang()==='ar'?'اختر المدينة':lang()==='fr'?'Choisir la ville':'Select city'):(lang()==='ar'?'اختر الولاية أولاً':lang()==='fr'?"Choisir d'abord le gouvernorat":'Select province first'));
-   search.placeholder=lang()==='ar'?'ابحث عن مدينة…':lang()==='fr'?'Rechercher une ville…':'Search city…';
-   var q=search.value.trim().toLowerCase();list.innerHTML='';
-   cs.forEach(function(c){var n=lang()==='ar'?c[2]:c[0];if(q&&n.toLowerCase().indexOf(q)<0&&c[0].toLowerCase().indexOf(q)<0)return;
-    var b=document.createElement('button');b.type='button';b.className='provOpt'+((c[0]===hidden.value||c[2]===hidden.value)?' sel':'');b.textContent=n+' · '+c[1];
-    b.onclick=function(){hidden.value=(lang()==='ar'&&c[2])?c[2]:c[0];if(postal)postal.value=c[1];menu.hidden=true;search.value='';draw();};
-    list.appendChild(b);});
-  }
-  btn.onclick=function(e){e.stopPropagation();if(btn.disabled)return;document.querySelectorAll('.provMenu').forEach(function(m){if(m!==menu)m.hidden=true});menu.hidden=!menu.hidden;if(!menu.hidden){draw();search.focus();}};
-  search.oninput=draw;search.onclick=function(e){e.stopPropagation()};
-  document.addEventListener('click',function(e){if(!wrap.contains(e.target))menu.hidden=true});
-  // province choice flag
-  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.provOpt')&&prov.value)window.__provChosen=1;});
-  setInterval(draw,700);draw();
- }
- setInterval(init,700);init();
-})();
-</script>
+
 </body>
 </html>
