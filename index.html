@@ -3292,6 +3292,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
  function init(){
   var city=document.getElementById('coCity'),postal=document.getElementById('coPostal'),prov=document.getElementById('coCountry');
   if(!city||!prov||city.type==='hidden'||document.querySelector('.cityBtn'))return;
+  if(!window.__provChosen)prov.value='';document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.provOpt'))window.__provChosen=1;});
   var wrap=document.createElement('div');wrap.className='provWrap';
   wrap.innerHTML='<input type="hidden" id="coCity" value=""><button type="button" class="provBtn cityBtn" disabled><span class="provLabel"></span><span class="material-symbols-rounded">expand_more</span></button><div class="provMenu" hidden><input class="provSearch" type="search"><div class="provList"></div></div>';
   city.replaceWith(wrap);
@@ -3301,7 +3302,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
    if(p!==lastProv){lastProv=p;hidden.value='';if(postal)postal.value='';}
    btn.disabled=!p;btn.style.opacity=p?'1':'.55';
    var cs=(window.__apiCities&&window.__apiCities[p])||[];
-   if(p&&!cs.length&&window.__apiLoading!==p){window.__apiLoading=p;fetch('https://plugadgets-inquiries.ziedzaabi52.workers.dev/cities?gov='+encodeURIComponent(p)).then(function(r){return r.json()}).then(function(d){var seen={};window.__apiCities=window.__apiCities||{};window.__apiCities[p]=(d.cities||[]).filter(function(c){var k=clean(c.name).toLowerCase();if(seen[k])return false;seen[k]=1;return true}).map(function(c){return [clean(c.name),c.postal,clean(c.nameAr)]});window.__apiLoading=null;draw();}).catch(function(){window.__apiLoading=null;});}
+   if(p&&!cs.length&&window.__apiLoading!==p){window.__apiLoading=p;fetch('https://plugadgets-inquiries.ziedzaabi52.workers.dev/cities?gov='+encodeURIComponent(p)).then(function(r){return r.json()}).then(function(d){var seen={};window.__apiCities=window.__apiCities||{};window.__apiCities[p]=(d.cities||[]).map(function(c){return [c.name,c.postal,c.nameAr]});window.__apiLoading=null;draw();}).catch(function(){window.__apiLoading=null;});}
    var cur=cs.filter(function(c){return c[0]===hidden.value||c[2]===hidden.value})[0];
    label.textContent=cur?(lang()==='ar'?cur[2]:cur[0]):(p?(lang()==='ar'?'اختر المدينة':lang()==='fr'?'Choisir la ville':'Select city'):(lang()==='ar'?'اختر الولاية أولاً':lang()==='fr'?"Choisir d'abord le gouvernorat":'Select province first'));
    search.placeholder=lang()==='ar'?'ابحث عن مدينة…':lang()==='fr'?'Rechercher une ville…':'Search city…';
