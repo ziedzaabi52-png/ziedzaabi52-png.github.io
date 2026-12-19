@@ -315,7 +315,7 @@
 
 <style id="shopDesign">
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@700;800&display=swap');
-*{font-family:'Space Grotesk',system-ui,sans-serif!important}
+body,button,input,select,textarea{font-family:'Space Grotesk',system-ui,sans-serif!important}.material-symbols-rounded,.material-symbols-outlined{font-family:'Material Symbols Rounded'!important}
 body{background:#f6f8f0!important;color:#142006!important}
 html[data-theme="dark"] body{background:#101408!important;color:#eef5e2!important}
 header,.topbar{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(14px);border-bottom:1px solid #dfe8cf!important}
@@ -330,7 +330,13 @@ nav button.active{background:#9be11d!important;color:#102006!important}
 input,select,textarea{border-radius:16px!important;border:1.5px solid #d5e2bd!important;padding:13px 15px!important;background:#fff!important;color:#142006!important}
 #publishTop{background:linear-gradient(135deg,#9be11d,#57b800)!important;color:#102006!important}
 </style>
-</head>
+<style id="fixHeader">
+header{display:flex!important;align-items:center;gap:10px;flex-wrap:nowrap}
+header h1,header .brand{font-size:20px!important;white-space:nowrap}
+#publishTop{margin-left:auto;padding:10px 18px!important;font-size:15px!important;white-space:nowrap}
+#quickBar{bottom:110px!important}
+nav button{font-size:12px!important}
+</style></head>
 <body>
 
 <header>
