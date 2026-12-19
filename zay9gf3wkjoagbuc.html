@@ -1267,6 +1267,16 @@ setInterval(()=>{
  }
 },700);
 </script>
+
+<script id="topFix">
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#quickBar button:last-child'); if(!b)return;
+ e.preventDefault();
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);},50);
+},true);
+</script>
+<style>html,body{overflow-y:auto!important;height:auto!important}</style>
 </body></html>`);
  w.document.close();
 },true);
@@ -1291,6 +1301,16 @@ setInterval(()=>{
  }
 },700);
 </script>
+
+<script id="topFix">
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#quickBar button:last-child'); if(!b)return;
+ e.preventDefault();
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);},50);
+},true);
+</script>
+<style>html,body{overflow-y:auto!important;height:auto!important}</style>
 </body></html>`);
      w.document.close();
    };
@@ -1336,6 +1356,16 @@ setInterval(()=>{
  }
 },700);
 </script>
+
+<script id="topFix">
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#quickBar button:last-child'); if(!b)return;
+ e.preventDefault();
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);},50);
+},true);
+</script>
+<style>html,body{overflow-y:auto!important;height:auto!important}</style>
 </body></html>`);
  w.document.close();
 },true);
@@ -1360,5 +1390,15 @@ setInterval(()=>{
  }
 },700);
 </script>
+
+<script id="topFix">
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#quickBar button:last-child'); if(!b)return;
+ e.preventDefault();
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);},50);
+},true);
+</script>
+<style>html,body{overflow-y:auto!important;height:auto!important}</style>
 </body>
 </html>
