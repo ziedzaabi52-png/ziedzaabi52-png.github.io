@@ -1764,14 +1764,14 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           <h2 class="co-title" data-i18n="details">Details</h2>
           <label><span data-i18n="coName">Your name</span> *</label><input id="coName" required autocomplete="name">
           <div class="co-2col">
-            <div><label><span data-i18n="coEmail">E-mail</span> *</label><input id="coEmail" type="email" required autocomplete="email"></div>
-            <div><label><span data-i18n="coPhone">Phone</span> *</label><input id="coPhone" required inputmode="tel" autocomplete="tel"></div>
+            <div><label><span data-i18n="coEmail">E-mail</span> *</label><input id="coEmail" type="email" dir="ltr" style="text-align:left" required autocomplete="email"></div>
+            <div><label><span data-i18n="coPhone">Phone</span> *</label><input id="coPhone" dir="ltr" style="text-align:left" required inputmode="tel" autocomplete="tel"></div>
           </div>
           <label><span data-i18n="coStreet">Street and number</span> *</label><input id="coStreet" required autocomplete="street-address">
           <label><span data-i18n="coApt">Apartment, suite, etc.</span></label><input id="coApt">
           <div class="co-2col">
             <div><label><span data-i18n="coCity">City</span> *</label><input id="coCity" required autocomplete="address-level2"></div>
-            <div><label><span data-i18n="coPostal">Postal code</span> *</label><input id="coPostal" required inputmode="numeric" autocomplete="postal-code"></div>
+            <div><label><span data-i18n="coPostal">Postal code</span> *</label><input id="coPostal" dir="ltr" style="text-align:left" required inputmode="numeric" autocomplete="postal-code"></div>
           </div>
           <label><span data-i18n="coCountry">Province</span> *</label>
           <select id="coCountry"><option>Tunis</option><option>Ariana</option><option>Ben Arous</option><option>Manouba</option><option>Nabeul</option><option>Zaghouan</option><option>Bizerte</option><option>Béja</option><option>Jendouba</option><option>Kef</option><option>Siliana</option><option>Sousse</option><option>Monastir</option><option>Mahdia</option><option>Sfax</option><option>Kairouan</option><option>Kasserine</option><option>Sidi Bouzid</option><option>Gabès</option><option>Médenine</option><option>Tataouine</option><option>Gafsa</option><option>Tozeur</option><option>Kebili</option></select>
@@ -3282,5 +3282,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
 </script>
 
 
+
+<script id="provMove">(function(){function m(){var prov=document.getElementById('coCountry'),city=document.getElementById('coCity');if(!prov||!city)return;var wrap=prov.closest('.provWrap');if(!wrap)return;var label=wrap.previousElementSibling,row=city.closest('.co-2col');if(row&&wrap.compareDocumentPosition(row)&Node.DOCUMENT_POSITION_PRECEDING){row.parentNode.insertBefore(label,row);row.parentNode.insertBefore(wrap,row);}}setInterval(m,700);m();})();</script>
 </body>
 </html>
