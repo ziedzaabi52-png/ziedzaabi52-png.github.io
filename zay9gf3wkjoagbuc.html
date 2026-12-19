@@ -734,7 +734,7 @@ function stepQty(id, delta){
   }else{
     p.qty = Math.max(0, p.qty + delta);
   }
-  if (p.qty > 0 && p.stock === false) p.stock = true;
+  
   pinnedId = id;
   setDirty(true);
   const y = window.scrollY;
