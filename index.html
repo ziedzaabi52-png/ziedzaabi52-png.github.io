@@ -3303,14 +3303,14 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
    var p=prov.value;
    if(p!==lastProv){lastProv=p;hidden.value='';if(postal)postal.value='';}
    btn.disabled=!p; btn.style.opacity=p?'1':'.55';
-   var cs=window.__apiCities&&window.__apiCities[p]||CITIES[p]||[]; if(p&&!(window.__apiCities&&window.__apiCities[p])&&!window.__apiLoading){window.__apiLoading=p;fetch('https://plugadgets-inquiries.ziedzaabi52.workers.dev/cities?gov='+encodeURIComponent(p)).then(function(r){return r.json()}).then(function(d){window.__apiCities=window.__apiCities||{};window.__apiCities[p]=(d.cities||[]).map(function(c){return [c.name,c.postal,c.nameAr]});window.__apiLoading=null;draw();}).catch(function(){window.__apiLoading=null;});}
-   var cur=cs.filter(function(c){return c[0]===hidden.value})[0];
+   var cs=window.__apiCities&&window.__apiCities[p]||CITIES[p]||[]; if(p&&!(window.__apiCities&&window.__apiCities[p])&&!window.__apiLoading){window.__apiLoading=p;fetch('https://plugadgets-inquiries.ziedzaabi52.workers.dev/cities?gov='+encodeURIComponent(p)).then(function(r){return r.json()}).then(function(d){window.__apiCities=window.__apiCities||{};window.__apiCities[p]=(d.cities||[]).map(function(c){return [c.name.replace(/\s*\([^)]*\)/g,''),c.postal,(c.nameAr||'').replace(/\s*\([^)]*\)/g,'')]});window.__apiLoading=null;draw();}).catch(function(){window.__apiLoading=null;});}
+   var cur=cs.filter(function(c){return c[0]===hidden.value||c[2]===hidden.value})[0];
    label.textContent=cur?(lang()==='ar'?cur[2]:cur[0]):(p?(lang()==='ar'?'اختر المدينة':lang()==='fr'?'Choisir la ville':'Select city'):(lang()==='ar'?'اختر الولاية أولاً':lang()==='fr'?"Choisir d'abord le gouvernorat":'Select province first'));
    search.placeholder=lang()==='ar'?'ابحث عن مدينة…':lang()==='fr'?'Rechercher une ville…':'Search city…';
    var q=search.value.trim().toLowerCase();list.innerHTML='';
    cs.forEach(function(c){var n=lang()==='ar'?c[2]:c[0];if(q&&n.toLowerCase().indexOf(q)<0&&c[0].toLowerCase().indexOf(q)<0)return;
-    var b=document.createElement('button');b.type='button';b.className='provOpt'+(c[0]===hidden.value?' sel':'');b.textContent=n+' · '+c[1];
-    b.onclick=function(){hidden.value=c[0];if(postal)postal.value=c[1];menu.hidden=true;search.value='';draw();};
+    var b=document.createElement('button');b.type='button';b.className='provOpt'+((c[0]===hidden.value||c[2]===hidden.value)?' sel':'');b.textContent=n+' · '+c[1];
+    b.onclick=function(){hidden.value=(lang()==='ar'&&c[2])?c[2]:c[0];if(postal)postal.value=c[1];menu.hidden=true;search.value='';draw();};
     list.appendChild(b);});
   }
   btn.onclick=function(e){e.stopPropagation();if(btn.disabled)return;document.querySelectorAll('.provMenu').forEach(function(m){if(m!==menu)m.hidden=true});menu.hidden=!menu.hidden;if(!menu.hidden){draw();search.focus();}};
