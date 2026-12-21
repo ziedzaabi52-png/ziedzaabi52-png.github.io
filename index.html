@@ -1813,8 +1813,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     </div>
     <div class="total-row"><span class="lbl" data-i18n="total">Total</span><span class="amt" id="cartTotal">0 TND</span></div>
     <p class="drawer-note" data-i18n="drawerNote">Copy your order and send it to the seller to confirm availability and delivery. Nothing is charged here.</p>
-    <button class="checkout-btn" id="openCheckout" type="button" data-i18n="checkout">Checkout</button>
-    <a class="wa-btn" id="waOrder" href="#" target="_blank" rel="noopener" aria-disabled="true"><span class="material-symbols-rounded" aria-hidden="true">chat</span><span data-i18n="sendWa">Send order on WhatsApp</span></a>
+    <button class="checkout-btn" id="openCheckout" type="button"><span class="material-symbols-rounded" aria-hidden="true">shopping_cart</span><span data-i18n="checkout">Checkout</span></button>
     <button class="clear-btn" id="clearCart" type="button" data-i18n="clearList">Clear list</button>
   </div>
 </aside>
@@ -2279,7 +2278,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
     if(_cs)_cs.innerHTML=fmtPrice(_sum); if(_cd)_cd.innerHTML=fmtPrice(_del); if(_cdd)_cdd.innerHTML=(discountAmt()?"−":"")+fmtPrice(discountAmt());
     cartTotal.innerHTML = fmtPrice(Math.max(0,_sum+_del-discountAmt()));
     if(copyBtn) copyBtn.disabled = entries.length===0;
-    var waBtn = document.getElementById("waOrder");
+    var waBtn = document.getElementById("waOrder"); if(!waBtn){} else 
     if (waBtn){
       if (entries.length){
         waBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(orderText());
@@ -2760,9 +2759,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
               '</span>' +
               '<button class="detail-add" type="button" data-detail-add'+(out?' disabled':'')+'>'+(out?t("out"):t("addOrder"))+'</button>' +
             '</div>' +
-            '<button class="checkout-btn" type="button" data-buy-now'+(out?' disabled':'')+'><span class="material-symbols-rounded" aria-hidden="true">bolt</span>'+t("checkout")+'</button>' +
-            '<a class="wa-btn" href="'+waLink(p, detailQty)+'" target="_blank" rel="noopener">' +
-              '<span class="material-symbols-rounded" aria-hidden="true">chat</span>'+t("buyWa")+'</a>' +
+            '<button class="checkout-btn" type="button" data-buy-now'+(out?' disabled':'')+'><span class="material-symbols-rounded" aria-hidden="true">shopping_cart</span>'+t("checkout")+'</button>' +
             '<button class="inq-btn" type="button" data-inquiry="'+esc(p.name)+'"><span class="material-symbols-rounded" aria-hidden="true">mail</span>'+t("sendInq")+'</button>' +
             '<div class="share-row"><span class="share-lbl">'+t("share")+':</span>' +
               '<a class="share-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(p.name+' — '+p.price+' TND https://plugadgets.com/#product/'+p.id)+'"><span class="material-symbols-rounded" aria-hidden="true">chat</span>WhatsApp</a>' +
@@ -2789,8 +2786,6 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
       '<div class="detail-foot">' +
         '<div class="detail-foot-price">'+fmtPrice(p.price*detailQty)+'</div>' +
         '<button class="detail-add" type="button" data-detail-add'+(out?' disabled':'')+'>'+(out?t("out"):t("addList"))+'</button>' +
-        '<a class="wa-btn" href="'+waLink(p, detailQty)+'" target="_blank" rel="noopener">' +
-          '<span class="material-symbols-rounded" aria-hidden="true">chat</span>WhatsApp</a>' +
       '</div>';
   }
 
