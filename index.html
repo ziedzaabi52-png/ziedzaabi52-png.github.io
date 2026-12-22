@@ -902,9 +902,13 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   .tile .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;padding:10px}
   .tile .cat{z-index:2}
   .photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;
-    width:34px;height:34px;border:0;border-radius:50%;cursor:pointer;
-    background:rgba(15,17,21,.55);color:#fff;font-size:20px;font-weight:800;
-    display:grid;place-items:center;line-height:1;padding:0}
+    width:36px;height:36px;border:1px solid rgba(20,33,10,.12);border-radius:50%;cursor:pointer;
+    background:rgba(255,255,255,.88);color:#14210a;backdrop-filter:blur(8px);
+    box-shadow:0 4px 14px rgba(20,33,10,.18);
+    display:grid;place-items:center;line-height:1;padding:0;transition:background .18s,color .18s,transform .18s}
+  .photo-nav .material-symbols-rounded{font-size:24px;font-variation-settings:'wght' 600}
+  .photo-nav:hover{background:#57b800;color:#fff;transform:translateY(-50%) scale(1.07)}
+  .photo-nav:active{transform:translateY(-50%) scale(.96)}
   .photo-nav.prev{left:8px}
   .photo-nav.next{right:8px}
   .photo-dots{position:absolute;left:0;right:0;bottom:9px;z-index:2;
@@ -2106,8 +2110,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
           '<span class="cat">'+t('cat_'+p.cat)+'</span>' +
           '<img class="photo" src="'+esc(imgs[idx])+'" alt="'+esc(p.name)+'" loading="lazy">' +
           (imgs.length>1 ?
-            '<button class="photo-nav prev" type="button" data-photo-nav="-1" data-photo-id="'+p.id+'" aria-label="Previous photo of '+esc(p.name)+'">‹</button>' +
-            '<button class="photo-nav next" type="button" data-photo-nav="1" data-photo-id="'+p.id+'" aria-label="Next photo of '+esc(p.name)+'">›</button>' +
+            '<button class="photo-nav prev" type="button" data-photo-nav="-1" data-photo-id="'+p.id+'" aria-label="Previous photo of '+esc(p.name)+'"><span class="material-symbols-rounded">chevron_left</span></button>' +
+            '<button class="photo-nav next" type="button" data-photo-nav="1" data-photo-id="'+p.id+'" aria-label="Next photo of '+esc(p.name)+'"><span class="material-symbols-rounded">chevron_right</span></button>' +
             '<span class="photo-dots">' + imgs.map(function(_,i){
               return '<button type="button" data-photo-dot="'+i+'" data-photo-id="'+p.id+'" class="'+(i===idx?"on":"")+'" aria-label="Photo '+(i+1)+' of '+imgs.length+'"></button>';
             }).join("") + '</span>'
@@ -2714,8 +2718,8 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
             (imgs.length
               ? '<img src="'+esc(imgs[idx])+'" alt="'+esc(p.name)+'">' +
                 (imgs.length>1
-                  ? '<button class="photo-nav prev" type="button" data-detail-nav="-1" aria-label="Previous photo">‹</button>' +
-                    '<button class="photo-nav next" type="button" data-detail-nav="1" aria-label="Next photo">›</button>'
+                  ? '<button class="photo-nav prev" type="button" data-detail-nav="-1" aria-label="Previous photo"><span class="material-symbols-rounded">chevron_left</span></button>' +
+                    '<button class="photo-nav next" type="button" data-detail-nav="1" aria-label="Next photo"><span class="material-symbols-rounded">chevron_right</span></button>'
                   : '')
               : '<span class="no-photo" style="color:var(--muted)">'+ICONS[p.cat]+'</span>') +
           '</div>' +
