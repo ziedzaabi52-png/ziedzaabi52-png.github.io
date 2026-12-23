@@ -2535,7 +2535,7 @@ document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});
   coOverlay.addEventListener("click",function(ev){
     var inc=ev.target.closest("[data-co-inc]"), dec=ev.target.closest("[data-co-dec]"),
         rem=ev.target.closest("[data-co-remove]"), sav=ev.target.closest("[data-co-save]");
-    if(coDirect&&(inc||dec||rem)){ if(inc)coDirect.qty++; if(dec)coDirect.qty=Math.max(1,coDirect.qty-1); if(rem)coDirect=null; renderCheckout(); return; }
+    if(coDirect&&(inc||dec||rem)){ var dp=byId(coDirect.id); if(inc){ if(dp&&typeof dp.qty==="number"&&coDirect.qty>=dp.qty) showToast(t("onlyLeft",dp.qty)); else coDirect.qty++; } if(dec)coDirect.qty=Math.max(1,coDirect.qty-1); if(rem)coDirect=null; renderCheckout(); return; }
     if(inc){var i=inc.getAttribute("data-co-inc"),ip=byId(i);
       if(ip&&typeof ip.qty==="number"&&(cart[i]||0)>=ip.qty) showToast(t("onlyLeft",ip.qty));
       else cart[i]=(cart[i]||0)+1;}
